@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "data_date": "2026-12-02",
+  "data_date": "2026-12-03",
   "publication_status": "interim",
   "selection_policy": "api-or-calculated-maximum-v1",
   "equipped_validation_policy": "equipped-exact-v1",
@@ -19,55 +19,55 @@
     "데몬어벤져"
   ],
   "candidate_discovery": "ranking/overall API for names only; includes level 289 as a date-boundary buffer",
-  "candidates": 253159,
+  "candidates": 253574,
   "candidate_groups": {
-    "eos-helios": 14387,
-    "regular": 238772
+    "eos-helios": 14406,
+    "regular": 239168
   },
   "per_level_candidate_cap": null,
   "display_level_min": 290,
   "display_level_max": 300,
-  "published_characters": 197244,
+  "published_characters": 198275,
   "api_verified_groups": {
-    "regular": 185102,
-    "eos-helios": 12142
+    "regular": 186094,
+    "eos-helios": 12181
   },
   "collection": {
     "state": "scanned",
-    "candidates": 253159,
-    "processed": 253159,
+    "candidates": 253574,
+    "processed": 253574,
     "pending": 0,
-    "failed": 61,
+    "failed": 57,
     "skipped": 0,
-    "outside": 34830,
-    "unavailable": 21024,
-    "verified": 197244,
+    "outside": 34215,
+    "unavailable": 21027,
+    "verified": 198275,
     "unverified": 0,
     "calculating": 0,
     "scope_excluded": 0,
     "duplicate_verified_rows": 0,
-    "as_of": "2026-12-03T03:26:46.641555+00:00",
+    "as_of": "2026-12-04T03:19:10.845457+00:00",
     "selected_sources": {
-      "api": 81912,
-      "preset": 115332
+      "api": 80677,
+      "preset": 117598
     },
-    "api_only_from_partial": 5928,
+    "api_only_from_partial": 5354,
     "equipped_validation": {
-      "matched": 153985,
-      "mismatch": 8171,
-      "unavailable": 35088
+      "matched": 156579,
+      "mismatch": 6585,
+      "unavailable": 35111
     },
     "error_breakdown": {
       "character/basic:OPENAPI00003": 18,
-      "character/basic:OPENAPI00004": 10,
-      "id:OPENAPI00004": 33
+      "character/basic:OPENAPI00004": 7,
+      "id:OPENAPI00004": 32
     }
   },
   "discovery_coverage": [
     {
       "world_type": 0,
       "world_name": "",
-      "last_page": 1125,
+      "last_page": 1127,
       "last_level": 288,
       "max_pages": 1600,
       "initial_limit": 100,
@@ -87,8 +87,8 @@
   ],
   "error_breakdown": {
     "character/basic:OPENAPI00003": 18,
-    "character/basic:OPENAPI00004": 10,
-    "id:OPENAPI00004": 33
+    "character/basic:OPENAPI00004": 7,
+    "id:OPENAPI00004": 32
   },
   "notes": [
     "equipped-exact-v1: only an exact independent equipped baseline with consistent sources permits a preset candidate; unobserved ammunition remains API-only.",
