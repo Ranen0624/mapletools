@@ -1,7 +1,14 @@
 {
   "schema_version": 1,
-  "latest": "2026-12-03",
+  "latest": "2026-12-04",
   "dates": [
+    {
+      "date": "2026-12-04",
+      "index": "data/mystery-history/2026-12-04/3311c3b53b21ceae6119597898734de032d39fb174fd1186675cdefcadf45ade.json",
+      "verified": 198905,
+      "updated_at": "2026-12-05T06:10:13.444Z",
+      "api_mode": "dated"
+    },
     {
       "date": "2026-12-03",
       "index": "data/mystery-history/2026-12-03/a72aa538e302b12d464f9e7cc8a7ee13b6ccc84542e3fc08c95aad655fc88a77.json",
@@ -43,15 +50,8 @@
       "verified": 195395,
       "updated_at": "2026-11-29T12:54:31.636Z",
       "api_mode": "dated"
-    },
-    {
-      "date": "2026-11-27",
-      "index": "data/mystery-history/2026-11-27/1c48b34d24276fa467c3f226ece80cd8bf3a6c4aa83b7fbcac94fe25247425b8.json",
-      "verified": 194524,
-      "updated_at": "2026-11-28T11:27:46.098Z",
-      "api_mode": "dated"
     }
   ],
   "retention_days": 7,
-  "latest_dated": "2026-12-03"
+  "latest_dated": "2026-12-04"
 }
