@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "data_date": "2026-12-09",
+  "data_date": "2026-12-10",
   "publication_status": "interim",
   "selection_policy": "api-or-calculated-maximum-v1",
   "equipped_validation_policy": "equipped-exact-v1",
@@ -19,47 +19,47 @@
     "데몬어벤져"
   ],
   "candidate_discovery": "ranking/overall API for names only; includes level 289 as a date-boundary buffer",
-  "candidates": 256899,
+  "candidates": 257318,
   "candidate_groups": {
-    "eos-helios": 14534,
-    "regular": 242365
+    "eos-helios": 14544,
+    "regular": 242774
   },
   "per_level_candidate_cap": null,
   "display_level_min": 290,
   "display_level_max": 300,
-  "published_characters": 202054,
+  "published_characters": 203104,
   "api_verified_groups": {
-    "regular": 189731,
-    "eos-helios": 12323
+    "regular": 190742,
+    "eos-helios": 12362
   },
   "collection": {
     "state": "scanned",
-    "candidates": 256899,
-    "processed": 256899,
+    "candidates": 257318,
+    "processed": 257318,
     "pending": 0,
-    "failed": 49,
+    "failed": 48,
     "skipped": 0,
-    "outside": 33660,
-    "unavailable": 21136,
-    "verified": 202054,
+    "outside": 32999,
+    "unavailable": 21167,
+    "verified": 203104,
     "unverified": 0,
     "calculating": 0,
     "scope_excluded": 0,
     "duplicate_verified_rows": 0,
-    "as_of": "2026-12-10T03:14:30.120794+00:00",
+    "as_of": "2026-12-11T06:11:39.900601+00:00",
     "selected_sources": {
-      "api": 82889,
-      "preset": 119165
+      "api": 82237,
+      "preset": 120867
     },
-    "api_only_from_partial": 4767,
+    "api_only_from_partial": 4798,
     "equipped_validation": {
-      "matched": 159137,
-      "mismatch": 8123,
-      "unavailable": 34794
+      "matched": 161430,
+      "mismatch": 6514,
+      "unavailable": 35160
     },
     "error_breakdown": {
       "character/basic:OPENAPI00003": 17,
-      "character/basic:OPENAPI00004": 4,
+      "character/basic:OPENAPI00004": 3,
       "id:OPENAPI00004": 28
     }
   },
@@ -67,7 +67,7 @@
     {
       "world_type": 0,
       "world_name": "",
-      "last_page": 1143,
+      "last_page": 1145,
       "last_level": 288,
       "max_pages": 1600,
       "initial_limit": 100,
@@ -87,7 +87,7 @@
   ],
   "error_breakdown": {
     "character/basic:OPENAPI00003": 17,
-    "character/basic:OPENAPI00004": 4,
+    "character/basic:OPENAPI00004": 3,
     "id:OPENAPI00004": 28
   },
   "notes": [
