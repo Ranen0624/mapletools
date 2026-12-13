@@ -1,0 +1,227 @@
+/* Shared reading rhythm and narrow layouts */
+html[data-time] body :is(h1,h2,h3,h4):not(.map-info h1,.phone h3){line-height:1.42;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+html[data-time] body :is(p,li,summary,dd,dt,small,.text-link,.download-footer,.feature-nav button,.site-footer a):not(.phone *,#mission){line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+html[data-time] body .section-description,html[data-time] body .document-main :is(p,li,td),html[data-time] body .changelog li{line-height:1.82}
+html[data-time] .renew :is(#guide,#features,#download,#android,#about-mapletools,#data-playground) :is(h2,h3,h4):not(.phone h3){line-height:1.42}
+#features .feature-nav button span{white-space:nowrap;flex:none}
+#features .feature-nav button{line-height:1.5;word-break:keep-all}
+#features .feature-facts>div{align-items:baseline}
+#features .feature-facts p{margin:0}
+#features .feature-panel .eyebrow,.renew #android .eyebrow,#about-mapletools .eyebrow{font-size:12px;line-height:1.55;margin-bottom:10px}
+#features .feature-panel h3{margin-bottom:14px}
+#features .feature-panel .text-link{font-size:15px}
+#features .hint{margin:0 0 20px}
+#features .row-title{margin-bottom:12px}
+#data-playground .hint{margin:0 0 20px}
+#data-playground .mate-line{display:block}
+#data-playground .csv-summary,.renew .android-specs{align-items:start}
+.renew #guide .faq h3{line-height:1.45;padding-top:16px}
+.renew #guide .faq summary{line-height:1.6}
+.renew #guide .faq details p{line-height:1.8;font-size:14px}
+#android .android-section{padding:0}
+#android .android-art{min-width:0;max-width:100%;min-height:540px}
+#android .phone-orbit{width:min(90%,420px);height:auto;aspect-ratio:1}
+#android .android-art .phone{--accent:#ffbe5e;--muted:#cfdaf4;--mint:#9be5df;--line:#34445e;--ink:#fff;color:#fff;box-shadow:9px 18px 40px #0a163633}
+#android .android-art .phone .phone-button{background:#ffad4f;color:#44280d}
+#android .android-specs>div{align-items:baseline;gap:12px}
+#android .android-specs dd{margin:0}
+#android .subtle-note{font-size:13px}
+#about-mapletools .about-start{padding:20px 26px;margin-top:18px;gap:18px}
+#about-mapletools .about-topic p:not(.about-topic-note){margin-bottom:16px}
+#about-mapletools .about-topic .about-topic-note{padding-top:0;font-size:14px}
+#about-mapletools .about-topic-note:before{width:100%;border-color:var(--edge);margin-bottom:14px}
+#about-mapletools .about-topic h3{margin-bottom:10px}
+#about-mapletools .about-links{gap:6px 18px}
+.site-footer p,.site-footer nav,.site-footer .creator-credit{font-size:12px;line-height:1.75}
+.site-footer nav{gap:9px 14px}
+.site-footer nav a{display:inline-flex;align-items:center;min-height:32px}
+.site-footer .shared-motion-toggle{height:34px;white-space:nowrap;align-self:start}
+body.daylight .site-footer .shared-motion-toggle{background:#fff;color:#374155;border-color:#aab9cc}
+html[data-time] .document-main{padding-block:clamp(28px,4vw,56px) 50px}
+html[data-time] .document-main h1{font-size:clamp(30px,4vw,38px);margin:8px 0 16px}
+.document-main :is(p,li){font-size:15px}
+.document-main .eyebrow{margin-bottom:12px;font-size:12px}
+.document-main section{padding:26px 0}
+.document-main section :is(p,ul,table)+:is(p,ul,table){margin-top:14px}
+.document-main li+li,.changelog li+li{margin-top:9px}
+.document-main .callout{margin:22px 0;padding:18px 22px}
+.document-main table{font-size:14px}
+.document-main :is(th,td){line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}
+.document-main th{min-width:100px}
+.document-main .callout+p{margin-bottom:20px}
+.changelog main{padding-top:clamp(26px,4vw,50px)}
+.changelog main h1{margin:0 0 12px}
+.changelog main>p+.notice,.changelog main>.notice{margin-top:18px;border-radius:8px}
+.changelog main h2{margin:36px 0 16px}
+.changelog main h3{margin:12px 0;font-size:20px}
+.changelog article ul{margin:0;padding-left:20px}
+.changelog main li{line-height:1.78;font-size:15px}
+.changelog .meta{gap:6px 12px;line-height:1.55}
+.changelog main nav{flex-wrap:wrap}
+.changelog main nav a{padding:8px 14px}
+.changelog main :is(p,li),.document-main :is(li,p){text-wrap:pretty}
+.masthead .lead{margin-top:10px}
+.wrap .character-info,.wrap .combat-caption,.wrap .preset-info{line-height:1.6}
+.wrap .character-name{line-height:1.4;min-height:0}
+.wrap .character-name button{word-break:keep-all}
+.wrap .lower-ranks .name-button{white-space:nowrap}
+.wrap .lower-ranks table{font-size:14px}
+.wrap .lower-ranks th{font-size:13px}
+.wrap .lower-ranks :is(th,td){padding:12px clamp(9px,1.4vw,20px)}
+.wrap .lower-ranks .preset-info{font-size:12px;line-height:1.65;white-space:normal}
+.wrap .lower-ranks td:last-child{white-space:nowrap}
+.wrap .lower-ranks td.empty-table{white-space:normal;text-align:center;padding-block:22px}
+@media(min-width:741px) and (max-width:970px){
+ .renew .android-section{gap:24px}
+ .renew .os-heading h3{font-size:21px}
+ .renew .download-card{padding:20px}
+ .renew .steps li{padding:16px}
+ .renew .steps p{font-size:14px}
+ #about-mapletools .about-start{flex-wrap:wrap}
+}
+@media(max-width:820px){
+ .site-header .header-inner #main-nav.is-open{align-items:stretch;gap:0;padding:12px 20px;box-shadow:0 14px 24px #00132c24}
+ .site-header .header-inner #main-nav a{font-size:16px;padding:12px 8px;text-align:center}
+ .site-header .header-inner #main-nav a[aria-current]{border-radius:10px;background:#ea942817}
+ .document-main table{table-layout:fixed}
+ .document-main :is(td,th){padding:14px 9px;font-size:13px}
+ .document-main th{min-width:0;width:26%}
+
+ .renew #guide .faq h3{padding-top:0}
+ .renew #guide .faq{display:block}
+ .renew #guide .faq h3{margin-bottom:6px}
+ .renew #guide .faq summary{font-size:15px;padding:15px 26px 15px 0}
+ .renew #guide .faq details p{padding-bottom:15px}
+ #about-mapletools .about-start{padding:19px;gap:10px;flex-wrap:wrap}
+ .document-main .callout{padding:16px}
+ .site-footer nav{gap:6px 14px}
+ .site-footer p,.site-footer nav{font-size:12px}
+ .site-footer{gap:16px}
+}
+@media(max-width:740px){
+ .renew .section-heading,.renew .row-title{flex-wrap:wrap;gap:8px}
+ #features .feature-nav{padding:10px;gap:4px}
+ #features .feature-facts>div{grid-template-columns:70px minmax(0,1fr);gap:10px;font-size:13px}
+ #features .feature-panel h3{font-size:22px}
+ .renew .android-section{gap:12px}
+ #android .android-art{min-height:510px}
+ #android .android-specs>div{grid-template-columns:77px minmax(0,1fr)}
+ #android .android-specs dd span{display:block;margin:4px 0 0}
+ .document-main p,.document-main li{font-size:14px}
+ .changelog main{padding-inline:18px}
+ .changelog main article{padding:17px}
+ .changelog main h3{font-size:18px}
+ .changelog main h2{font-size:23px}
+ .changelog main li{font-size:14px}
+ .site-footer .shared-motion-toggle{margin:0}
+ .wrap .lower-ranks table,.wrap .lower-ranks tbody{display:block;width:100%}
+ .wrap .lower-ranks thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #rank-rows tr{display:grid;grid-template-columns:27px minmax(0,1fr) auto auto;gap:4px 7px;align-items:baseline;border-top:1px solid var(--line);padding:14px}
+ #rank-rows tr td{display:block;min-width:0;padding:0;border:0;white-space:normal;line-height:1.55;font-size:13px;text-align:left;overflow-wrap:anywhere}
+ #rank-rows tr td:first-child{grid-area:1/1;font-size:15px;font-weight:700}
+ #rank-rows tr td:nth-child(2){grid-area:1/2/2/4}
+ #rank-rows tr td:nth-child(3){grid-area:2/2;color:var(--muted)}
+ #rank-rows tr td:nth-child(4){grid-area:2/3;color:var(--muted)}
+ #rank-rows tr td:nth-child(5){grid-area:2/4;color:var(--muted);text-align:right}
+ #rank-rows tr td:nth-child(5):before{content:"Lv. "}
+ #rank-rows tr td:last-child{grid-area:1/4;text-align:right;font-size:15px;white-space:nowrap;font-weight:700}
+ #rank-rows tr td:last-child .preset-info{font-size:10px;margin:2px 0;max-width:125px;font-weight:400;text-align:right}
+ #rank-rows tr td.empty-table{grid-column:1/-1;white-space:normal;text-align:center;font-weight:400}
+ #rank-rows td .name-button{padding:0;white-space:normal;min-height:30px;font-size:15px;line-height:1.55}
+ .wrap .lower-head:after{content:"전투력";font-size:13px;color:var(--muted)}
+ .wrap .lower-head{display:flex;align-items:center;justify-content:space-between;padding:16px 14px}
+}
+@media(max-width:480px){
+ #features .feature-nav button span{display:none}
+ #features .feature-nav button{font-size:14px;justify-content:center;padding:8px 3px;line-height:1.45}
+ #features .feature-nav button:last-child{grid-column:1/-1}
+ #features .feature-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .renew .steps li{padding:20px}
+ .renew .step-art svg{width:36px;height:36px}
+ .renew .steps a{margin-top:12px}
+ .renew .steps h3{margin:10px 0 6px}
+ #about-mapletools .about-start{padding:18px}
+ #about-mapletools .about-links{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:0 8px}
+ #about-mapletools .about-links a{font-size:13px;gap:3px;min-height:38px}
+ #about-mapletools .about-links a:last-child{grid-column:1/-1}
+ #data-playground .csv-summary dt,#data-playground .csv-summary dd{font-size:12px}
+ .wrap .ceremony-spot{grid-template-columns:40% minmax(0,1fr);padding:18px 10px}
+ .wrap .ceremony-spot .portrait{height:158px}
+ .wrap .ceremony-spot .portrait img{width:300px;height:300px;max-width:none}
+ .wrap .ceremony-spot .combat{margin-top:6px}
+ .wrap .ceremony-spot .name-button{min-height:36px}
+ .wrap .ceremony-spot .preset-info{margin-top:5px}
+}
+@media(max-width:365px){
+ #android .android-art{min-height:480px}
+ #android .phone{transform:rotate(-3deg) scale(.92)}
+ .renew #data-playground .row-title{align-items:flex-start;flex-direction:column}
+ .renew .file-panel .csv-picker{padding-inline:16px}
+ .wrap #rank-rows tr{padding:12px 10px;grid-template-columns:20px minmax(0,1fr) auto auto;gap:4px}
+ #rank-rows tr td:last-child{font-size:14px}
+ .site-header .maple-brand{flex-shrink:0}
+}
+
+
+/* Closing illustration and credits */
+footer.village-end{--sky:#0e1934;--fg:#f1f5ff;--fg2:#c3cee4;--link:#ffca77;--border:#3b4b69;--endbtn:#1a2b4f;position:relative;background:var(--sky);margin:0;padding:0;color:var(--fg);border-top:1px solid var(--border);font-size:14px;isolation:isolate}
+.daylight footer.village-end{--sky:#edf8ff;--fg:#233b56;--fg2:#425a72;--link:#944015;--border:#c5ddeb;--endbtn:#fff}
+.village-end .town-credits{padding:28px 0 0;display:grid;grid-template-columns:minmax(225px,1fr) minmax(0,2fr) auto;gap:clamp(16px,3vw,48px);align-items:center}
+.village-end .maple-brand{display:inline-flex;gap:4px;align-items:center;margin-bottom:8px}
+.village-end .maple-brand svg{width:32px;height:32px}
+html[data-time] .village-end .maple-brand span{font-size:25px;font-weight:700;line-height:1.25;color:#ffc755;paint-order:stroke fill;-webkit-text-stroke:3px #653419;text-shadow:0 2px 0 #802f13;transform:rotate(-3deg)}
+html[data-time] .village-end :is(p,small){display:block;color:var(--fg2);font-size:13px;line-height:1.72;margin:0}
+html[data-time] .village-end small{font-size:12px;margin-top:3px}
+.village-end .town-owner b{color:var(--fg)}
+.village-end p span{margin-inline:4px}
+.village-end .town-notice nav{display:flex;gap:0 22px;flex-wrap:wrap;margin:0 0 7px}
+.village-end nav a,.town-up a{display:inline-flex;align-items:center;color:var(--fg);font-size:15px;font-weight:700;text-decoration:none;min-height:36px}
+.village-end nav a:hover{color:var(--link);text-decoration:underline;text-underline-offset:4px}
+.town-up a,.village-end .shared-motion-toggle{display:inline-flex;justify-content:center;gap:6px;align-items:center;border-radius:22px;background:var(--endbtn);border:1px solid var(--border);padding:7px 14px;font-size:13px;color:var(--fg);white-space:nowrap}
+.town-up a:hover,.village-end .shared-motion-toggle:hover{color:var(--link);border-color:currentColor}
+.village-end .shared-motion-toggle{position:absolute;right:max(calc((100% - var(--max))/2),25px);bottom:12px;color:white;background:#142038d9;border-color:#ffffff88;z-index:2}
+.village-end .shared-motion-toggle:hover{color:#ffdc89}
+.hills{height:clamp(135px,15.75vw,340px);background:url(hills-night.webp) center bottom/100% auto no-repeat;mask-image:linear-gradient(transparent,#000 33%);pointer-events:none}
+.daylight .hills{background-image:url(hills-day.webp);height:clamp(142px,18.8vw,390px);mask-image:linear-gradient(transparent,#000 31%)}
+@media(max-width:1020px){
+ .village-end .town-credits{grid-template-columns:1fr auto;gap:15px 10px}
+ .village-end .town-notice{grid-column:1/-1}
+ .village-end .town-up{grid-row:1;grid-column:2;align-self:start}
+ .village-end .town-notice nav{margin-bottom:6px}
+}
+@media(max-width:740px){
+ .hills,.daylight .hills{background-size:auto 182%;background-position:72% bottom;height:130px}
+ .village-end .town-credits{display:block;position:relative;padding-top:22px}
+ .village-end .town-up{position:absolute;top:22px;right:0}
+ .town-up a{padding:6px 10px}
+ .village-end .town-notice nav{gap:0 14px;margin:13px 0 9px}
+ .village-end .town-notice nav a{font-size:14px}
+ html[data-time] .village-end :is(small,p){font-size:12px}
+ .village-end .town-notice p+p{margin-top:5px}
+ .village-end .shared-motion-toggle{right:12px}
+}
+@media(max-width:440px){
+ .village-end .town-notice nav{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;border-block:1px solid var(--border);padding-block:6px}
+ .village-end .maple-brand{margin-bottom:12px}
+}
+@media(max-width:365px){
+ #android .android-art .phone{animation:none!important;transform:rotate(-2deg) scale(.9)}
+ #android .android-art{overflow:clip;padding-block:25px}
+ #android .android-specs>div{gap:6px}
+}
+@media(min-width:2180px){.hills,.daylight .hills{background-size:100% 184%}}
+@media(max-width:740px){
+ html[data-time] #features .feature-nav{gap:5px;min-width:0;padding:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ html[data-time] #features .feature-nav button{padding:9px 5px;min-height:44px;font-size:14px;line-height:1.4;min-width:0}
+ html[data-time] #features .feature-nav #feature-tab-save{grid-column:1/-1;justify-content:center}
+ #features .feature-nav .feature-selection-marker{display:none}
+ html[data-time] #features .feature-nav button span{display:none}
+ html[data-time] #features .feature-nav button{justify-content:center}
+ html[data-time] #features .feature-nav button[aria-selected=true]{background:var(--soft)}
+}
+@media(max-width:365px){
+ html[data-time] #features .feature-nav button{font-size:13px;padding-inline:3px}
+}
+@media(min-width:1021px) and (max-width:1140px){
+ .village-end .town-credits{grid-template-columns:minmax(259px,1fr) minmax(0,2fr) auto;gap:16px}
+}

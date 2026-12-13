@@ -1,0 +1,227 @@
+/* Hall of Fame. Keep the public data, filter IDs and detail dialog intact. */
+html[data-time] body.hall{
+ --bg:#0d1528;--panel:#17243d;--soft:#1d304f;--field:#111d34;--line:#354866;--text:#f3f7ff;--ink:var(--text);--muted:#bdcce5;
+ --gold:#ffca65;--silver:#bfddff;--bronze:#ffad79;--accent:#ffbd68;--warning:#ffda95;--notice:#2c2b36;--temple:url(v3-night.webp);
+ background:var(--bg);color:var(--text);line-height:1.55
+}
+html[data-time=day] body.hall{
+ --bg:#fffaf1;--panel:#fff;--soft:#fff3dc;--field:#fffcf6;--line:#e5d7c3;--text:#3b302c;--muted:#6a5d57;--accent:#ab470a;
+ --gold:#a85706;--silver:#395c8e;--bronze:#a54a22;--warning:#754513;--notice:#fff7e7;--temple:url(v3-day.webp)
+}
+.hall .temple{
+ --height:clamp(184px,16.5vw,250px);
+ height:var(--height);position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(165deg,#0b1e59,#284bae 85%);
+}
+.hall.daylight .temple{background:linear-gradient(#49a6ef,#b6edff)}
+.hall .temple:after,.hall .temple:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hall .temple:before{background:var(--temple) left 30%/235% auto no-repeat;opacity:.72}
+.hall .temple:after{background:var(--temple) right 30%/auto 119% no-repeat;left:auto;width:calc(var(--height)*3.59);mask-image:linear-gradient(90deg,transparent 0%,#000 37%);right:max(0px,calc((100% - 1360px)/2))}
+@media(min-width:1361px){.hall .temple:after{mask-image:linear-gradient(90deg,transparent,#000 36%,#000 94%,transparent)}}
+.hall .temple-inner{position:relative;height:100%;display:flex;align-items:center;z-index:1;padding:0 0 7px 10px}
+html[data-time] body.hall .temple h1{font-size:clamp(40px,4.4vw,63px);line-height:1.25;margin:0;transform:rotate(-3deg);width:max-content;position:relative;filter:drop-shadow(0 3px 0 #55280d);color:#ffad2a}
+html[data-time] body.hall .temple h1 :is(span,strong){display:inline-block;position:relative;letter-spacing:-.045em;line-height:1.28;paint-order:stroke fill;-webkit-text-stroke:.13em #673219;text-shadow:0 .055em #f17518}
+.hall .temple h1 span{color:#fffada;margin-right:.18em}
+.hall .temple h1 span:before,.hall .temple h1 strong:before{content:attr(data-text);position:absolute;inset:0;z-index:-1;-webkit-text-stroke:.205em #fff3ce;text-shadow:0 .045em #fff5d7}
+.hall .temple h1 span:before{content:"전투력"}
+.hall .temple h1 strong:after{content:attr(data-text);color:#ffea88;position:absolute;inset:0;clip-path:inset(0 0 52%);text-shadow:none;-webkit-text-stroke:0}
+.hall .temple p{font-size:clamp(15px,1.4vw,19px);margin:16px 0 0 2px;text-shadow:0 2px 4px #102059;color:#fff}
+.hall.daylight .temple p{color:#20324c;text-shadow:0 1px 3px #fff,0 0 9px #fffe}
+.hall .container.wrap{padding:0 0 24px;position:relative;margin-top:-12px;z-index:1;max-width:1180px}
+.hall .wrap :is(.filter-card,.lower-ranks,.import-card,.local-analysis,.data-details){background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 0 #24150b0b}
+.hall .filter-card{padding:16px 22px 12px;scroll-margin-top:90px}
+.hall .filter-head{margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hall .filter-head h2,.hall #results-title{display:flex;align-items:center;gap:8px;line-height:1.4;margin:0;font-size:21px}
+.hall .filter-head h2 svg,.hall .result-title svg{color:#e78b24}
+.hall .actions{margin:0;display:flex;gap:6px;align-items:center}
+.hall .btn{border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;font-size:14px}
+.hall .btn.subtle{color:var(--text);border:1px solid var(--line);background:var(--panel);padding:6px 12px;min-height:34px;font-weight:400;font-size:13px}
+.hall .btn.subtle:hover{background:var(--soft);color:var(--accent)}
+.hall .actions svg{color:var(--accent)}
+.hall .filter-grid{display:grid;grid-template-columns:1.35fr .77fr .77fr 1.08fr 1.2fr 1.15fr minmax(128px,1fr);align-items:end;gap:12px}
+.hall .filter-grid .field{min-width:0;grid-column:auto}
+.hall .field label,.hall .field>span{font-size:13px;color:var(--muted);line-height:1.35;margin-bottom:6px;display:block}
+.hall .field input,.hall .field select,.hall #share-url{color:var(--text);background:var(--field);border:1px solid var(--line);min-height:42px;padding:8px 10px;font-size:14px;border-radius:9px;min-width:0}
+.hall .field input::placeholder{color:var(--muted)}
+.hall .field :is(input,select):focus{outline:2px solid #ef912b;outline-offset:1px}
+.hall .btn.primary{background:linear-gradient(#ffb13b,#ff9427 48%,#ff791c 49%,#ed6211);border:2px solid #904311;box-shadow:inset 0 0 0 2px #ffd47d,0 2px #6d3012;color:white;text-shadow:0 1px 2px #8c370c;font-size:16px;font-weight:700;border-radius:11px;min-height:42px;line-height:1.3;padding:8px 12px;white-space:nowrap}
+.hall .btn.primary:hover{filter:brightness(1.07)}
+.hall .btn:disabled{cursor:wait;opacity:.6}
+.hall .criteria-notes{display:flex;align-items:baseline;justify-content:space-between;gap:4px 14px;margin-top:12px;flex-wrap:wrap}
+.hall .snapshot-warning{display:flex;align-items:baseline;gap:6px;padding:0;margin:0;border:0;background:none;flex:1 1 520px;font-size:12px}
+.hall .snapshot-warning p{line-height:1.55;color:var(--muted)}
+.hall .snapshot-warning-mark{color:var(--warning);width:16px;height:16px;flex-basis:16px;background:var(--notice)}
+.hall .scope-explanation{margin:0;color:var(--muted);font-size:12px}
+.hall .scope-explanation[open]{flex-basis:100%;max-width:none}
+.hall .scope-explanation summary{color:var(--accent);min-height:25px;line-height:1.5;display:flex;width:fit-content}
+.hall .feedback:empty{display:none}
+.hall .feedback{margin-top:8px}
+.hall .collection-strip{padding:12px 2px;gap:3px 15px;font-size:13px;color:var(--muted)}
+.hall .collection-strip strong{color:var(--text)}
+.hall .result-section{padding:12px 0 0}
+.hall .result-title{flex-direction:row;align-items:center;justify-content:space-between;gap:8px;margin-bottom:0;flex-wrap:wrap}
+.hall #results-title{font-size:25px}
+.hall #results-title em{color:var(--accent)}
+.hall #result-subtitle{font-size:14px;color:var(--muted);margin:5px 0 0;line-height:1.6}
+.hall .result-tip{margin:3px 0 0;font-size:12px}
+.hall .data-status{color:var(--accent);background:var(--soft);border-color:var(--line);font-size:13px;padding:6px 12px}
+.hall .data-status[data-state=error]{color:#ffb09b;border-color:#dc5940}
+.hall.daylight .data-status[data-state=error]{color:#972616}
+.hall .ceremony-board{padding:21px 0 0;gap:16px;border:0;background:none;display:grid;grid-template-columns:1fr 1.06fr 1fr;align-items:end}
+.hall .ceremony-board .ceremony-spot{position:relative;min-width:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;border:1px solid var(--rim);border-radius:18px;text-align:center;padding:8px 14px 15px;background:linear-gradient(to bottom,var(--mist),var(--panel) 61%);box-shadow:0 3px var(--rim),inset 0 0 0 4px var(--panel);isolation:isolate;overflow:hidden}
+.hall .ceremony-spot.silver{--medal:var(--silver);--rim:#8cabc9;--mist:#253f61;--ribbon:#6288b6;--badge:#d5edff}
+.hall .ceremony-spot.gold{--medal:var(--gold);--rim:#daa142;--mist:#574021;--ribbon:#d78b21;--badge:#ffdb6d}
+.hall .ceremony-spot.bronze{--medal:var(--bronze);--rim:#be8261;--mist:#543539;--ribbon:#b66543;--badge:#ffbf89}
+.hall.daylight .ceremony-spot.silver{--mist:#e1f0ff}
+.hall.daylight .ceremony-spot.gold{--mist:#fff0c2}
+.hall.daylight .ceremony-spot.bronze{--mist:#ffe5d5}
+.hall .ceremony-spot:not(.uncollected):before,.hall .ceremony-spot:not(.uncollected):after{display:none}
+.hall .ceremony-spot .medal{position:absolute;top:14px;left:14px;z-index:1;display:grid;place-items:center;font-size:0;pointer-events:none}
+.hall .medal:before{content:'';position:absolute;width:28px;height:33px;top:17px;background:var(--ribbon);clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%);z-index:-1}
+.hall .medal:after{content:var(--rank);width:34px;height:34px;display:grid;place-items:center;font-size:21px;line-height:1;font-weight:700;border-radius:50%;border:2px solid var(--ribbon);box-shadow:inset 0 0 0 2px #fff7daab,0 2px 3px #361c142f;background:linear-gradient(#fff9db,var(--badge) 60%);color:#5d381e}
+.hall .gold{--rank:'1'}.hall .silver{--rank:'2'}.hall .bronze{--rank:'3'}
+.hall .ceremony-spot .portrait{position:relative;display:grid;place-items:center;margin:0 auto 2px;width:100%;height:150px;isolation:isolate;background:none;border-radius:12px;overflow:hidden}
+.hall .ceremony-spot.gold .portrait{height:168px}
+.hall .ceremony-spot .portrait:before{content:'';position:absolute;inset:0 0 1px;background:radial-gradient(ellipse 30% 6% at 50% 88%,color-mix(in srgb,var(--rim) 54%,transparent),transparent 90%),radial-gradient(ellipse 44% 60% at 50% 54%,#ffffed52,transparent);pointer-events:none;z-index:-1}
+.hall .ceremony-spot .portrait img{width:365px;height:365px;max-width:none;top:48%}
+.hall .ceremony-spot.gold .portrait img{width:410px;height:410px}
+.hall .ceremony-spot .image-missing{color:var(--muted);font-size:13px}
+.hall .wrap .ceremony-spot .character-name{font-size:20px;line-height:1.32;min-height:0}
+.hall .ceremony-spot .name-button{padding:1px 5px;min-height:30px;line-height:1.32;text-decoration:none;font-size:inherit}
+.hall .ceremony-spot .name-button:hover,.hall .lower-ranks .name-button:hover{color:var(--accent);text-decoration:underline}
+.hall .ceremony-spot .character-info{font-size:13px;min-height:0;margin:1px 0 0;color:var(--muted)}
+.hall .ceremony-spot .combat{font-size:clamp(20px,2vw,27px);color:var(--medal);line-height:1.25;margin:10px 0 3px}
+.hall .ceremony-spot .combat-caption,.hall .ceremony-spot .preset-info{font-size:12px;color:var(--muted);line-height:1.55;margin:0}
+.hall .ceremony-spot .preset-info{margin-top:3px;min-height:18px}
+.hall .ceremony-spot .podium-base{display:none}
+.hall .coverage-note{font-size:13px;padding:17px 0 20px}
+.hall .wrap .lower-head{padding:16px 22px;align-items:center}
+.hall .lower-head h2{font-size:20px;line-height:1.35;margin:0}
+.hall .lower-head p{font-size:13px;color:var(--muted)}
+.hall .lower-ranks table th{background:var(--field)}
+.hall .lower-ranks td:first-child{font-weight:700;color:var(--accent)}
+.hall .lower-ranks td:last-child{font-weight:700}
+.hall .lower-ranks td .preset-info{color:var(--muted)}
+.hall .lower-ranks .name-button{font-size:15px;min-height:34px;padding:3px 0}
+.hall .lower-ranks tbody tr:hover{background:var(--soft)}
+.hall .wrap .import-card,.hall .wrap .data-details{margin-top:14px;padding:0 20px}
+.hall .wrap :is(.import-card,.data-details) summary{font-size:15px;font-weight:700;padding:14px 0;color:var(--text)}
+.hall .wrap :is(.import-card,.data-details)[open]{padding-bottom:16px}
+.hall .wrap :is(.import-card,.data-details) p{font-size:13px;color:var(--muted)}
+.hall #outfit-dialog{border:1px solid var(--line);background:var(--panel);color:var(--text)}
+.hall #outfit-dialog .profile-kicker,.hall #outfit-dialog #profile-power,.hall .outfit-label{color:var(--accent)}
+.hall #outfit-dialog .outfit-large{border:1px solid var(--line);border-radius:14px;background:radial-gradient(ellipse,var(--soft),var(--field))}
+.hall :is(.wrap,.temple) :focus-visible{outline:3px solid #fba42e;outline-offset:2px}
+
+@media(max-width:1050px){
+ .hall .filter-grid{grid-template-columns:1.24fr .75fr .75fr 1fr 1.05fr 1.1fr 112px;gap:7px}
+ .hall .field :is(input,select){font-size:13px;padding-inline:6px}
+ .hall .btn.primary{padding-inline:7px;font-size:15px}
+ .hall .criteria-notes{display:block}
+ .hall .scope-explanation{margin-top:3px}
+ .hall .temple:after{mask-image:linear-gradient(90deg,transparent 15%,#000 50%)}
+}
+@media(max-width:925px){
+ .hall .container.wrap{width:calc(100% - 36px)}
+ .hall .filter-grid{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(120px,.88fr);gap:9px 12px}
+ .hall .filter-grid .field:nth-child(4){grid-row:2;grid-column:1}
+ .hall .filter-grid .field:nth-child(5){grid-row:2;grid-column:2}
+ .hall .filter-grid .field:nth-child(6){grid-row:2;grid-column:3}
+ .hall #search-btn{grid-area:1/4/3/5;align-self:stretch;margin-block:22px 2px}
+ .hall .temple{--height:163px}
+ .hall .wrap .ceremony-board{gap:10px}
+ .hall .ceremony-board .ceremony-spot{padding-inline:8px}
+ .hall .ceremony-spot .medal{top:11px;left:11px}
+ .hall .medal:after{width:27px;height:27px;font-size:17px}
+ .hall .medal:before{width:23px;height:23px}
+ .hall .ceremony-spot .character-info,.hall .ceremony-spot .preset-info{font-size:11px}
+}
+@media(max-width:740px){
+ .hall .temple{--height:144px}
+ .hall .temple:after{background-size:auto 110%;background-position:right 3%;width:calc(var(--height)*3.33);mask-image:linear-gradient(90deg,transparent 37%,#000 61%)}
+ .hall .temple-inner{padding:0 0 6px 5px}
+ html[data-time] body.hall .temple h1{font-size:clamp(25px,5vw,37px)}
+ .hall .temple p{font-size:13px;margin-top:11px}
+ .hall .container.wrap{margin-top:-9px;width:calc(100% - 28px)}
+ .hall .filter-card{padding:14px 15px 11px}
+ .hall .filter-head h2{font-size:18px}
+ .hall .actions .btn.subtle{font-size:12px;padding:5px 8px;gap:4px;flex:none}
+ .hall .filter-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .hall #search-btn{grid-area:auto;margin:1px 0 2px;grid-column:1/-1}
+ .hall .field :is(input,select){min-height:39px}
+ .hall .field label{font-size:12px;margin-bottom:4px}
+ .hall .collection-strip{font-size:12px}
+ .hall .result-section{padding-top:6px}
+ .hall #results-title{font-size:22px}
+ .hall #result-subtitle{font-size:13px}
+ .hall .data-status{font-size:12px;padding:4px 10px}
+ .hall .wrap .ceremony-board{grid-template-columns:1fr;gap:13px;padding-top:15px}
+ .hall .wrap .ceremony-board .ceremony-spot{display:grid;grid-template-columns:42% minmax(0,1fr);grid-template-rows:auto;align-items:center;padding:10px;grid-auto-flow:row;align-content:center;min-height:158px}
+ .hall .ceremony-spot.gold{grid-row:1}.hall .ceremony-spot.silver{grid-row:2}.hall .ceremony-spot.bronze{grid-row:3}
+ .hall .wrap .ceremony-spot :is(.portrait,.portrait img){margin:0}
+ .hall .wrap .ceremony-spot .portrait{grid-area:1/1/6/2;height:141px}
+ .hall .wrap .ceremony-spot .portrait img{width:315px;height:315px}
+ .hall .wrap .ceremony-spot :is(.character-name,.character-info,.combat,.combat-caption,.preset-info){grid-column:2}
+ .hall .wrap .ceremony-spot .character-name{font-size:18px;align-self:end}
+ .hall .wrap .ceremony-spot .name-button{min-height:29px}
+ .hall .wrap .ceremony-spot .character-info{margin:0;font-size:12px}
+ .hall .wrap .ceremony-spot .combat{margin:6px 0 1px;font-size:19px}
+ .hall .wrap .ceremony-spot :is(.combat-caption,.preset-info){font-size:11px;min-height:0}
+ .hall .wrap .lower-head{padding:13px 14px}
+ .hall .lower-head p{display:none}
+ .hall .import-card summary span{display:block;margin:3px 0 0}
+}
+@media(max-width:560px){
+ .hall .temple{--height:141px}
+ .hall .temple:after{right:-42px;mask-image:linear-gradient(90deg,transparent 48%,#000 65%)}
+ .hall .temple-inner{padding-left:2px}
+ html[data-time] body.hall .temple h1{font-size:clamp(26px,6.8vw,34px)}
+ html[data-time] .hall .temple h1 span{display:block;width:max-content;font-size:.72em}
+ .hall .temple p{font-size:12px}
+ .hall .filter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .hall .filter-grid .field:nth-child(4){grid-area:1/2}
+ .hall .filter-grid .field:nth-child(5){grid-area:3/1}
+ .hall .filter-grid .field:nth-child(6){grid-area:3/2}
+ .hall .filter-head{gap:6px}
+ .hall .filter-head h2{font-size:17px}
+ .hall .filter-head h2 svg{display:none}
+ .hall .actions{gap:5px}
+ .hall .actions .btn.subtle{min-height:32px;font-size:12px;padding:5px 7px}
+ .hall .actions svg{display:none}
+ .hall .criteria-notes{margin-top:9px}
+ .hall .snapshot-warning{font-size:12px}
+ .hall .scope-explanation summary{min-height:28px}
+ .hall .wrap .import-card,.hall .wrap .data-details{padding-inline:14px}
+ .hall .result-title{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px}
+ .hall .result-title>div:first-child{display:contents}
+ .hall .result-title #result-subtitle{grid-area:2/1/3/-1;margin:0}
+ .hall .result-title .data-status{grid-area:1/2;max-width:41vw;word-break:keep-all}
+ .hall .result-title .data-status[data-state=error]{grid-area:auto;grid-column:1/-1;max-width:none}
+}
+@media(max-width:400px){
+ .hall .temple{--height:125px}
+ .hall .temple:after{right:-41px;mask-image:linear-gradient(90deg,transparent 51%,#000 65%)}
+ .hall .temple p{font-size:11px}
+ .hall .container.wrap{width:calc(100% - 20px)}
+ .hall .filter-card{padding:10px}
+ .hall .actions .btn.subtle{font-size:11px;padding:5px 6px}
+ .hall .field :is(input,select){font-size:12px;padding:6px}
+ .hall .wrap .ceremony-spot .portrait img{width:286px;height:286px}
+ .hall .wrap .ceremony-spot .combat{font-size:17px}
+ .hall .wrap .ceremony-spot .medal{top:8px;left:8px}
+ .hall .wrap .ceremony-spot .character-info{font-size:11px}
+ .hall #results-title{font-size:19px}
+}
+@media(max-width:355px){
+ .hall .filter-head{gap:2px}.hall .filter-head h2{font-size:15px}
+ .hall .actions{gap:3px}.hall .actions .btn.subtle{padding:4px}
+ .hall .temple:after{right:-55px}
+ .hall .result-title .data-status{font-size:11px}
+ .hall .wrap .ceremony-spot .portrait img{width:248px;height:248px}
+}
+@media(min-width:741px) and (max-width:925px){
+ .hall .filter-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .hall .filter-grid .field:nth-child(4){grid-area:1/4}
+ .hall .filter-grid .field:nth-child(5){grid-area:2/1}
+ .hall .filter-grid .field:nth-child(6){grid-area:2/2}
+ .hall #search-btn{grid-area:2/3/3/5;align-self:end;margin:0 0 2px}
+}
