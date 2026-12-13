@@ -7,6 +7,20 @@ const page = name => new JSDOM(fs.readFileSync(path.join(root,name),'utf8'),{
   url:'https://mapletools.kr/'+name,runScripts:'outside-only'
 }).window;
 const home = page('index.html');
+const favicon = fs.readFileSync(path.join(root,'favicon.ico'));
+for (const name of fs.readdirSync(root).filter(name=>name.endsWith('.html'))) {
+  const current=page(name);
+  for (const size of [16,32]) {
+    const leaf=current.document.querySelector('link[rel="icon"][type="image/png"][sizes="'+size+'x'+size+'"]');
+    const png=fs.readFileSync(path.join(root,leaf.getAttribute('href')));
+    assert.equal(png.readUInt32BE(16),size);
+    assert.equal(png.readUInt32BE(20),size);
+    assert(favicon.includes(png));
+  }
+  assert(!current.document.querySelector('footer .hills'));
+  current.close();
+}
+pass('All site pages use the same small maple icons as the root favicon');
 const menuLinks = doc => [...doc.querySelectorAll('#main-nav a')].map(a=>[a.textContent,a.href]);
 for(const file of ['index.html','demo.html','coordi.html','terms.html','privacy.html','updates.html','mystery.html']){
   const trial = page(file);
