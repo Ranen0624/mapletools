@@ -1,0 +1,58 @@
+/* Shared compact footer. The notice itself stays with the original fonts. */
+footer.village-end{margin:0;--sky:#101d36}
+.daylight footer.village-end{--sky:#f0f7fa}
+.village-end .town-credits{padding:15px 0 8px;gap:10px clamp(16px,3vw,40px);grid-template-columns:minmax(251px,.85fr) minmax(0,2fr) auto;align-items:center}
+.village-end .town-owner{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center}
+.village-end .town-owner .maple-brand{margin:0}
+html[data-time] .village-end .town-owner .maple-brand span{font-size:21px}
+.village-end .maple-brand svg{width:26px;height:26px}
+.village-end .town-owner p{grid-area:2/1/3/-1}
+html[data-time] .village-end .town-owner small{grid-area:1/2;margin:0;white-space:nowrap}
+.village-end .town-notice nav{display:flex;gap:0 18px;margin:0 0 3px;border:none;padding:0}
+.village-end .town-notice nav a{font-size:14px;min-height:28px}
+html[data-time] footer.village-end :is(p,small){font-size:12px;line-height:1.56;margin:0}
+.village-end .town-up{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.village-end .town-up a{min-height:34px;padding:5px 12px}
+body .village-end .hills{height:clamp(44px,4.5vw,70px);background-size:100% auto;background-position:center 99%;mask-image:linear-gradient(transparent,#000 68%)}
+body .village-end .shared-motion-toggle{right:1.5%;bottom:7px;font-size:12px;min-height:29px;padding:4px 10px}
+@media(max-width:1020px){
+ .village-end .town-notice{grid-column:2}
+ .village-end .town-up{grid-row:auto;grid-column:auto}
+ .village-end .town-credits{grid-template-columns:250px minmax(0,1fr) auto;gap:14px}
+}
+@media(max-width:840px){
+ .village-end .town-credits{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ .village-end .town-up{grid-area:1/2;align-self:center}
+ .village-end .town-notice{grid-area:2/1/3/-1}
+ .village-end .town-owner{display:flex;align-items:center;flex-wrap:wrap;gap:2px 12px}
+ .village-end .town-notice nav{gap:4px 18px}
+}
+@media(max-width:740px){
+ .village-end .town-credits{display:block;padding:16px 0 6px}
+ .village-end .town-owner{display:grid;grid-template-columns:auto 1fr;column-gap:8px}
+ .village-end .town-owner p{margin-top:4px}
+ .village-end .town-up{top:14px}
+ .village-end .town-up a{font-size:12px;gap:4px;padding:5px 9px}
+ .village-end .town-notice nav{margin:6px 0 5px;gap:0 15px}
+ .village-end .town-notice nav a{font-size:13px;min-height:32px}
+ body .village-end .hills{height:43px;background-size:max(100%,540px) auto;background-position:center bottom}
+}
+@media(max-width:400px){
+ .village-end .town-owner{display:flex;flex-wrap:wrap;gap:7px}
+ .village-end .town-owner p{width:100%}
+ .village-end .town-owner small{order:0}
+ html[data-time] footer.village-end .town-owner small{font-size:10px}
+ .village-end .town-notice nav{gap:0 12px}
+ .village-end .town-notice nav a{font-size:12px}
+}
+@media(max-width:355px){.village-end .town-owner small{order:2}.village-end .town-owner{row-gap:2px}}
+
+
+.village-end .font-rights{display:inline-block;color:inherit;font-size:inherit;font-weight:inherit;text-decoration:none;text-underline-offset:3px}
+.village-end .font-rights:hover,.village-end .font-rights:focus-visible{color:var(--link);text-decoration:underline}
+#font-notice{scroll-margin-top:92px}
+#font-notice:target{border-top:2px solid #ed9932}
+@media(max-width:470px){
+ .village-end .town-notice p:has(.font-rights) span{display:none}
+ .village-end .font-rights{display:block;width:fit-content;margin:2px 0 4px}
+}

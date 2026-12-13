@@ -1,0 +1,135 @@
+/* The enhanced navigation stays off on desktop. */
+body :is(.fold-key,.pocket-launch,.pocket-date,.pocket-note,.pocket-os){display:none}
+@media(min-width:741px){.hall .temple:after{background-position:right 15%}}
+@media(max-width:740px){
+ .pocket-ready{--phone-line:#344864;--phone-ink:#f8faff;--phone-dim:#becee3;--phone-panel:#17243d;--phone-hot:#ffc577}
+ .daylight.pocket-ready{--phone-line:#eadcca;--phone-ink:#3f332e;--phone-dim:#645851;--phone-panel:white;--phone-hot:#a34a14}
+ body .fold-key{display:flex;align-items:center;text-align:left;gap:10px;padding:0 3px;min-height:50px;width:100%;cursor:pointer;color:var(--phone-ink);background:transparent;border:none;font-size:16px;font-weight:700;scroll-margin-top:73px;line-height:1.45}
+ .fold-key svg{color:var(--phone-hot);flex:none}
+ .fold-key:after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;margin:-3px 5px 0 auto;transform:rotate(45deg);flex:none}
+ .fold-key[aria-expanded=true]:after{transform:rotate(225deg);margin-top:4px}
+ .fold-key[aria-expanded=false]+.pocket-body,.pocket-topic:has(.fold-key[aria-expanded=false])>:not(h2,h3,.meta){display:none}
+ .pocket-topic .topic-desktop{display:none}
+ .pocket-topic{scroll-margin-top:75px}
+ html[data-time] .pocket-topic :is(h2,h3):has(.fold-key){font-size:0;margin:0}
+ html[data-time] body .document-main .pocket-topic{padding-block:4px;margin-block:0;border-bottom:1px solid var(--phone-line)}
+ .pocket-topic .fold-key{min-height:54px;padding-block:8px}
+ html[data-time] .changelog main section .pocket-topic{padding:15px;margin-block:10px}
+ .pocket-topic .meta{margin:0}
+ .pocket-ready #home.map{height:clamp(300px,78vw,380px)}
+ .pocket-ready .map-info{top:17%;pointer-events:none}
+ .pocket-ready .map-info h1{font-size:clamp(39px,10.5vw,52px)}
+ .pocket-ready .map-info :is(.choose,#mission){display:none}
+ .pocket-ready .map .scene-controls{right:10px;bottom:6px}
+ .pocket-ready .map .map-switch button{width:34px;height:32px}
+ .pocket-ready .map .scene-controls :is(.map-switch,.motion-toggle){height:38px}
+ .pocket-ready .map .theatre{height:clamp(219px,49vw,310px);width:clamp(660px,148vw,934px);right:min(calc(50% - clamp(198px,44.4vw,280px)),calc(100% - 395px))}
+ .pocket-ready .pocket-launch{display:grid;grid-template-columns:repeat(4,1fr);padding:17px 0 6px;background:var(--paperbox)}
+ .pocket-launch a{display:grid;justify-items:center;gap:6px;color:var(--ink);font-size:clamp(12px,3.55vw,16px);font-weight:700;text-decoration:none;white-space:nowrap}
+ .pocket-launch .item{width:46px;filter:drop-shadow(0 3px 4px #91593738)}
+ .pocket-launch a:active .item{transform:translateY(2px)}
+ .pocket-launch .i0{background:url(equipment.webp) center/contain no-repeat}
+ .pocket-launch .i1{background:url(union.webp) center/contain no-repeat}
+ .pocket-launch .i2{background:url(coordi.webp) center/contain no-repeat}
+ .renew .pocket-note{display:block;text-align:center;font-size:12px;color:var(--muted);padding:5px 0 12px;margin:0;background:var(--paperbox);border-bottom:1px solid var(--edge)}
+ .renew main>.fold-key{width:calc(100% - 36px);margin:auto;border-bottom:1px solid var(--edge);min-height:55px}
+ .renew main>.fold-key:last-of-type{border:none;margin-bottom:6px}
+ html[data-time] .renew main .pocket-body{padding-block:18px}
+ html[data-time] .renew #download{padding:16px 0 20px}
+ .renew .pocket-os{display:flex;padding:4px;background:var(--edge);border-radius:13px;margin-bottom:10px}
+ .pocket-os button{flex:1;padding:10px 0;border:none;border-radius:10px;background:transparent;font-size:14px;font-weight:700;color:var(--text-main);cursor:pointer}
+ .pocket-os button[aria-pressed=true]{background:var(--paperbox);color:var(--highlight);box-shadow:0 2px 3px #44230a18}
+ .renew.pocket-ready #download .download-heading,.renew.pocket-ready #download .download-card:not(.current-os),.pocket-ready .download-footer a{display:none}
+ .renew.pocket-ready #download .download-card{padding:14px 17px}
+ .renew.pocket-ready #download .download-card p{font-size:13px;line-height:1.5;margin:10px 0 14px}
+ .renew.pocket-ready #download .download-card small{margin-top:12px}
+ .renew.pocket-ready #download .download-footer{padding-top:9px;text-align:center;font-size:12px}
+ .renew.pocket-ready .os-heading .os-art{zoom:.8}
+ .hall .filter-key{color:var(--text);min-height:38px;font-size:15px;gap:7px}
+ .filter-key .filter-values{font-size:13px;color:var(--muted);margin-left:auto;text-align:right;font-weight:400;max-width:64%;word-break:keep-all;overflow-wrap:anywhere}
+ .hall .filter-label{white-space:nowrap}
+ .filter-key:after{margin-left:4px;color:var(--accent)}
+ .hall .filter-key[aria-expanded=false]+form,.hall.pocket-ready .filter-head h2,.hall.pocket-ready .result-tip,.hall.pocket-ready .temple p{display:none}
+ .hall.pocket-ready .filter-head{justify-content:center}
+ .hall.pocket-ready .actions{flex-wrap:wrap;justify-content:center}
+ .hall.pocket-ready .actions .btn.subtle{font-size:13px;min-height:39px;padding:6px 10px}
+ .hall.pocket-ready .field :is(input,select){font-size:15px;min-height:43px}
+ .hall.pocket-ready .filter-card{padding:7px 12px}
+ .hall.pocket-ready .filter-card:has(.filter-key[aria-expanded=true]){padding-bottom:14px}
+ html[data-time] body.hall.pocket-ready .temple h1 span{display:block;width:max-content;font-size:.72em}
+ html[data-time] body.hall.pocket-ready .temple h1{font-size:clamp(28px,8.6vw,44px)}
+ .hall .pocket-date{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px;padding-inline:4px}
+ .hall .basis-key{font-size:13px;min-height:40px;color:var(--accent);width:auto;white-space:nowrap}
+ .hall .basis-key:after{width:6px;height:6px}
+ .hall .wrap:has(.basis-key[aria-expanded=false]) :is(.collection-strip,#result-subtitle,#coverage-note){display:none}
+ .hall.pocket-ready .result-section{padding-top:2px}
+ .hall.pocket-ready .wrap .ceremony-board{display:grid;gap:12px 9px;grid-template-columns:repeat(2,minmax(0,1fr));padding-top:10px}
+ .hall.pocket-ready .wrap .ceremony-board .ceremony-spot{min-height:0;padding:7px 4px 11px;grid-row:auto;grid-column:auto;display:flex;gap:1px;justify-content:center;cursor:pointer}
+ .hall.pocket-ready .wrap .ceremony-board .gold{order:-1;grid-column:1/-1;display:grid;grid-template-columns:42% 58%;grid-template-rows:auto auto auto;padding:6px 8px}
+ .hall.pocket-ready .wrap .ceremony-board .gold .portrait{grid-area:1/1/4/2;height:116px}
+ .hall.pocket-ready .wrap .ceremony-board .gold .portrait img{width:284px;height:284px}
+ .hall.pocket-ready .wrap .ceremony-spot .portrait{height:94px}
+ .hall.pocket-ready .wrap .ceremony-spot .portrait img{width:230px;height:230px}
+ .hall.pocket-ready .wrap .ceremony-spot:not(.gold) .character-name{align-self:center;font-size:16px}
+ .hall.pocket-ready .wrap .ceremony-spot .character-info{font-size:12px;line-height:1.5;word-break:keep-all}
+ .hall.pocket-ready .wrap .ceremony-spot .combat{font-size:clamp(15px,4.5vw,20px);margin-top:4px;align-self:start}
+ .hall.pocket-ready .wrap .ceremony-spot:not(.gold) .combat{align-self:center}
+ .hall.pocket-ready .wrap .ceremony-spot.gold .combat{font-size:clamp(17px,5vw,22px)}
+ .hall.pocket-ready .wrap .ceremony-spot .medal{left:6px;top:6px;transform:scale(.8);transform-origin:top left}
+ .hall.pocket-ready .wrap :is(.preset-info,.combat-caption){display:none}
+ .hall.pocket-ready .wrap #rank-rows tr{grid-template-columns:22px minmax(0,1fr) minmax(0,1.25fr) 109px;gap:0 4px;padding:8px 11px;align-items:center}
+ .hall.pocket-ready .wrap #rank-rows td:nth-child(n+3):not(:last-child){font-size:12px}
+ .hall.pocket-ready .wrap .lower-head{padding:11px 14px}
+ .hall.pocket-ready .wrap .lower-ranks{margin-top:20px}
+ .hall.pocket-ready .wrap .ceremony-spot.uncollected{cursor:auto;min-height:105px;display:flex}
+ html[data-time] .village-end .town-credits{padding-top:12px}
+ .village-end .town-up{top:10px}
+ html[data-time] footer.village-end .town-notice p{font-size:12px;line-height:1.48}
+ .village-end .town-notice .font-rights{margin-block:0}
+ .village-end .town-owner{display:flex;flex-wrap:wrap;gap:4px 10px}
+ .village-end .town-owner p{width:100%;order:2}
+ html[data-time] .village-end .town-owner small{font-size:11px}
+}
+@media(max-width:365px){
+ .hall .filter-key{font-size:14px;gap:4px}
+ .hall .filter-key .filter-values{font-size:12px}
+ .hall.pocket-ready .actions .btn.subtle{padding-inline:6px;font-size:12px}
+ .hall.pocket-ready .wrap .ceremony-spot .character-info{font-size:11px}
+ .hall.pocket-ready .wrap #rank-rows tr{grid-template-columns:18px minmax(0,1fr) minmax(0,1.25fr) 99px;gap:0 3px;padding-inline:8px}
+ .village-end .town-owner small{order:3}
+}
+@media(max-width:740px){
+ .hall.pocket-ready #feedback.applied{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+ .hall.pocket-ready .wrap .ceremony-board:has(.gold.uncollected) .ceremony-spot:not(.gold){display:none}
+ .hall.pocket-ready .wrap:has(.gold.uncollected) #coverage-note{display:block}
+ .hall.pocket-ready .wrap .ceremony-spot.uncollected :is(.portrait,.combat,.character-info){display:none}
+ .hall.pocket-ready .wrap .ceremony-spot.uncollected .character-name{align-self:center}
+ .hall.pocket-ready .wrap .ceremony-spot:not(.gold) .character-info{margin-inline:2px}
+ .hall.pocket-ready .wrap #rank-rows tr{grid-template-columns:22px 1fr 1.45fr 80px}
+ .hall.pocket-ready .wrap #rank-rows tr td:nth-child(2){grid-area:1/2/2/5;padding-right:104px}
+ .hall.pocket-ready .wrap #rank-rows tr td:last-child:not(.empty-table){grid-column:3/5;justify-self:end;pointer-events:none}
+ .hall.pocket-ready .wrap #rank-rows tr td:nth-child(4){text-align:center}
+ .pocket-ready .village-end .town-notice nav{margin:2px 0;gap:0 15px}
+ .pocket-ready .village-end .town-notice nav a{font-size:13px}
+ .pocket-ready .village-end .town-credits{padding-bottom:0}
+ .pocket-ready .village-end .hills{height:39px}
+ .pocket-ready .village-end .shared-motion-toggle{bottom:4px}
+ .pocket-ready .village-end .town-owner{gap:0 9px}
+ .pocket-ready .village-end .town-owner .maple-brand{margin:0 0 4px}
+ .pocket-ready .village-end .town-notice p:last-child{text-wrap:balance}
+ .pocket-ready .village-end .town-notice p:has(.font-rights){display:flex;gap:0 7px;flex-wrap:wrap}
+ .pocket-ready .village-end .town-notice p:has(.font-rights) span{display:none}
+ html[data-time] .pocket-ready .village-end .town-notice p:has(.font-rights){font-size:11.5px}
+ html[data-time] .pocket-ready .document-main h1{font-size:28px}
+}
+@media(max-width:365px){
+ .hall.pocket-ready .wrap #rank-rows tr{grid-template-columns:18px 1fr 1.5fr 56px}
+ .pocket-ready .village-end .town-notice nav{gap:0 9px}
+ .pocket-ready .village-end .town-notice nav a{font-size:12px}
+ .hall .filter-key .filter-values{line-height:1.6;max-width:59%}
+}
+@media print{
+ .fold-key,.pocket-launch,.pocket-date,.pocket-note,.pocket-os{display:none!important}
+ .pocket-topic>:not(.meta),.pocket-topic .topic-desktop{display:block!important}
+ html[data-time] .pocket-topic :is(h2,h3):has(.fold-key){font-size:16pt}
+}

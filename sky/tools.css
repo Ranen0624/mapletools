@@ -1,0 +1,10 @@
+@font-face{font-family:Sky;src:url(PretendardVariable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+body .pc-home{min-height:calc(100dvh - 39px);background:linear-gradient(0deg,#080e24fa,#080e2444 66%),linear-gradient(150deg,#466a85,#1c294e)}
+.pc-home .home-hub{min-height:inherit;justify-content:center;align-items:center;gap:42px;padding:62px 20px;pointer-events:auto;font-family:Sky,sans-serif}
+.pc-home .home-apps{pointer-events:auto;max-width:1060px;margin-inline:auto;width:100%}
+.pc-home .field-logo{display:inline-flex;align-items:center;gap:10px;color:#fff;font:750 32px Inter,Pretendard,"Segoe UI",sans-serif;letter-spacing:-1px;text-decoration:none;filter:drop-shadow(0 3px 12px #090e25)}
+.field-logo .brand-light{font-weight:400}.field-logo img{width:51px;height:51px}
+.pc-home .home-apps article{background:#101733ed;backdrop-filter:blur(12px)}
+.pc-home .home-apps h2{color:#f1f3ff}
+body #module-art,body .coordi-art>img{object-fit:contain!important;object-position:center 45%!important;width:78%!important;left:11%!important;max-height:100%;mask:none!important;filter:drop-shadow(0 5px 15px #939aff44)!important}
+@media(max-width:760px){.pc-home .home-hub{gap:22px;padding:30px 15px}.pc-home .home-apps{display:grid;grid-template-columns:1fr;max-width:410px}.pc-home .home-apps article{grid-column:1;width:100%}}

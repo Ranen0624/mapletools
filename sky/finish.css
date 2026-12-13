@@ -1,0 +1,105 @@
+/* Shared website typography and palette. Embedded program previews keep their own styles. */
+html[data-time] body,html[data-time] body :is(h1,h2,h3,h4,p,a,b,button,summary,input,label,select,textarea,td,th,small,dt,dd,legend,li,span,strong,code,em):not(.phone *){
+ font-family:Maple,Sky,"Malgun Gothic",sans-serif;letter-spacing:normal
+}
+html[data-time] body .map-info h1 span{letter-spacing:-.065em}
+html[data-time] body .maple-brand span{letter-spacing:-.06em}
+html[data-time] body :is(h2,h3,h4,strong,b){font-weight:700}
+body.renew{--base:#0d1528;--paperbox:#17243d;--soft:#1e304e;--edge:#314461;--text-main:#f4f7ff;--secondary:#c2cde1;--highlight:#ffc474;--ink:var(--text-main);--line:var(--edge);--muted:var(--secondary);--accent:var(--highlight);background:var(--base)}
+body.renew.daylight{--base:#fffaf1;--paperbox:#fff;--soft:#fff0d6;--edge:#eadbc5;--text-main:#3c302a;--secondary:#64574f;--highlight:#ac4512}
+html[data-time] .renew :is(#guide,#android,#download,#about-mapletools,#data-playground,#features){
+ background:var(--base);color:var(--text-main);--muted:var(--secondary);--accent:var(--highlight);--line:var(--edge);--surface:var(--paperbox);--ink:var(--text-main);border-color:var(--edge);word-break:keep-all;overflow-wrap:anywhere
+}
+html[data-time] .renew :is(#features,#guide,#android,#download,#data-playground,#about-mapletools) h2{
+ color:var(--text-main);font-size:clamp(23px,2.2vw,31px);line-height:1.3;letter-spacing:-.035em
+}
+html[data-time] .renew :is(#features,#guide,#android,#download,#data-playground,#about-mapletools) :is(h3,h4,summary):not(.phone *){color:var(--text-main)}
+html[data-time] .renew :is(#features,#guide,#android,#download,#data-playground,#about-mapletools) :is(p,small,dd,dt,code,.download-footer):not(.phone *,.csv-local,.csv-status,.csv-note,.eyebrow){color:var(--secondary)}
+html[data-time] .renew :is(#features,#guide,#android,#download,#data-playground,#about-mapletools) :is(.text-link,.eyebrow,.row-title a,.row-title button,.download-footer a,.steps a,.download-card small a,.feature-facts span){color:var(--highlight)}
+html[data-time] .renew :is(.row-title,.section-heading,.download-heading){align-items:center;margin-bottom:21px;gap:12px}
+html[data-time] .renew :is(.section,.download-section){padding-block:clamp(36px,4vw,58px)}
+html[data-time] .renew #features{padding-top:clamp(25px,3vw,43px)}
+html[data-time] .renew #data-playground{padding-top:0}
+html[data-time] .renew #data-playground .row-title{margin-bottom:9px}
+html[data-time] #features .feature-explorer,html[data-time] .renew :is(#download,#guide,#about-mapletools,#data-playground) :is(.csv-workspace,.steps li,.download-card,.about-topic,.about-start){
+ background:var(--paperbox);border:1px solid var(--edge);border-radius:18px;box-shadow:0 4px 0 #28170b0c;overflow:hidden
+}
+html[data-time] #features .feature-explorer{padding:0;min-height:auto}
+html[data-time] #features .feature-nav{padding:14px;gap:4px}
+html[data-time] #features .feature-nav button{color:var(--secondary);min-height:44px;font-size:15px;border-radius:10px;padding:12px}
+html[data-time] #features .feature-nav button span{color:var(--highlight);font-size:12px}
+html[data-time] #features .feature-nav button:is(:hover,[aria-selected=true]){background:var(--soft);color:var(--highlight)}
+#features .feature-panel{padding:clamp(25px,3vw,40px);min-height:0}
+#features .feature-panel:after{display:none}
+#features .feature-panel h3{font-size:clamp(22px,2.2vw,28px)}
+#features .feature-panel .eyebrow{font-size:12px}
+#features .feature-facts>div{font-size:14px}
+#features .inline-demo{background:var(--paperbox);border-color:var(--edge)}
+#features .inline-demo summary{color:var(--highlight);font-size:15px}
+.renew .android-section{padding-block:0;gap:42px}
+.renew .android-specs :is(dt,dd){font-size:14px}
+.renew .about-topic{padding:24px}
+.renew .steps,.renew .download-grid{gap:18px}
+.renew .download-card,.renew .steps li{padding:clamp(20px,2.25vw,32px);display:flex;flex-direction:column;align-items:flex-start}
+.os-heading{display:flex;align-items:center;gap:18px}
+.os-art{display:grid;place-items:center;width:72px;height:68px;position:relative;flex:none}
+.os-art i{display:block;width:70px;height:46px;position:relative;background:url(v0-day.webp) 80% center/cover;border:4px solid #36435c;border-radius:7px;box-shadow:0 0 0 2px #92a6c2}
+[data-time=night] .os-art i{background-image:url(v0-night.webp)}
+.monitor i{margin-bottom:10px}
+.monitor:before,.monitor:after{content:"";position:absolute;background:#92a6c2;border:1px solid #39465c;bottom:3px;width:15px;height:12px}
+.monitor:after{height:4px;width:40px;bottom:1px;border-radius:8px}
+.mobile-os i{width:36px;height:62px;background-position:77% center;border-radius:8px}
+.mobile-os i:before{content:"";width:12px;height:3px;background:#36435c;position:absolute;left:8px;top:0;border-radius:0 0 4px 4px}
+.renew .os-heading h3{margin:0 0 6px;font-size:24px;line-height:1.2}
+.renew .os-heading span{font-size:15px;color:var(--highlight)}
+.renew .download-card>p{font-size:15px;line-height:1.75;margin:18px 0 20px;flex:1}
+html[data-time] .renew #download .download-card .button.primary{display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(#ffae34,#ff961f 47%,#ff7a16 48%,#eb5c13);border:2px solid #924610;box-shadow:inset 0 0 0 2px #ffd77c,0 3px #68300f;border-radius:12px;font-size:17px;min-height:50px;color:white;text-shadow:0 1px 2px #913009;font-weight:700}
+html[data-time] .renew #download .download-card .button.primary:hover{filter:brightness(1.065);transform:translateY(-2px)}
+.renew .download-card>small{font-size:13px;margin:18px auto 0}
+.renew .download-footer{font-size:14px;line-height:1.6;gap:10px;padding-top:20px;flex-wrap:wrap}
+.renew .step-art{display:flex;align-items:center;justify-content:space-between;align-self:stretch}
+.renew .step-art span{background:var(--soft);color:var(--highlight);font-size:16px;font-weight:700;border-radius:20px;padding:5px 12px}
+.renew .steps h3{margin:13px 0 9px;font-size:20px}
+.renew .steps p{font-size:15px;line-height:1.7;flex:1}
+.renew .steps a{font-size:14px;margin-top:18px}
+.renew .faq{margin-top:36px;padding-top:30px;gap:25px}
+.renew .faq summary{font-size:16px}
+.renew .faq details p{font-size:14px}
+#experience{scroll-margin-top:85px}
+.map .scene-controls{position:absolute;right:1.7%;bottom:2%;display:flex;gap:9px;align-items:center}
+.map .scene-controls .motion-toggle,.map .map-switch{
+ display:flex;align-items:center;justify-content:center;gap:6px;position:static;background:#171528dd;border:1px solid #fff8e657;
+ height:36px;border-radius:10px;box-shadow:0 2px 4px #0002;color:white
+}
+.map .map-switch{padding:3px;gap:3px}
+.map .scene-controls .motion-toggle{padding:0 12px;font-size:13px}
+.map .map-switch button{background:transparent;border:0;color:#fff;font-size:15px;font-weight:700;width:31px;height:28px;border-radius:7px;line-height:1;padding:0;cursor:pointer}
+.map .map-switch button:hover{background:#ffffff29}
+.map .map-switch button[aria-pressed=true]{background:linear-gradient(#ffe598,#ffac36);color:#64320b;box-shadow:inset 0 0 0 1px #ffe3ad}
+.map .map-switch button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+@media(max-width:840px){
+ .renew .steps{gap:12px}.renew .steps li{padding:18px}
+ #features .feature-panel{padding:20px}
+ .renew .os-heading h3{font-size:21px}
+}
+@media(max-width:740px){
+ .map .scene-controls{bottom:4px;right:8px;gap:6px}
+ .map .scene-controls .motion-toggle,.map .map-switch{height:34px}
+ .map .scene-controls .motion-toggle{padding:0 9px;font-size:12px}
+ .map .map-switch button{width:30px;height:27px}
+ .renew .steps,.renew .download-grid{grid-template-columns:1fr}
+ #features .feature-nav button{font-size:14px;gap:6px;padding:9px}
+ .renew .section-heading{display:flex;flex-wrap:wrap}
+ .renew .section-heading .text-link{margin-top:0}
+ .renew .download-footer{flex-direction:column}
+ .renew .download-footer,.renew .download-card>p,.renew .steps p{font-size:14px}
+ .renew .steps li{padding:20px}.renew .step-art svg{width:38px;height:38px}
+ .renew .faq{grid-template-columns:1fr}
+ .renew .os-heading{gap:13px}
+}
+@media(max-width:390px){
+ .renew .row-title{flex-wrap:wrap}
+ .renew .row-title a,.renew .row-title button{font-size:12px}
+ #features .feature-nav button{padding:6px;gap:4px;font-size:13px}
+ .renew .download-card{padding:17px}
+}
