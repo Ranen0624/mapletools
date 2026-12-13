@@ -1,0 +1,13 @@
+#android .android-art{padding-block:28px}
+#android .phone{width:min(254px,76vw);padding:8px}
+#android .phone-island{left:50%;transform:translateX(-50%);top:14px}
+#android .app-capture{background:#0d1528;overflow:hidden;border-radius:23px;padding-top:18px}
+#android .app-capture img{display:block;width:100%;height:auto}
+[data-time=day] #android .app-capture{background:#fff9ef}
+[data-time=day] #android .capture-night,html:not([data-time=day]) #android .capture-day{display:none}
+.renew #guide .faq{display:block;margin:clamp(32px,4vw,56px) auto 0;padding-top:clamp(24px,3vw,36px)}
+.renew #guide .faq h3{padding:0;margin:0 0 14px;font-size:clamp(19px,2vw,23px)}
+.renew #guide .faq details:first-child{border-top:1px solid var(--line)}
+.renew #guide .faq details p{max-width:54em;word-break:keep-all;overflow-wrap:anywhere}
+.renew #guide .faq summary{padding-block:16px;word-break:keep-all}
+.renew #guide .faq summary:hover,.renew #guide .faq details[open] summary{color:var(--accent)}

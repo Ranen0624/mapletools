@@ -3,6 +3,33 @@ const {JSDOM}=require('jsdom'),postcss=require('postcss'),fs=require('fs'),path=
 const root=path.resolve(__dirname,'..');
 (async()=>{const checks=[];const pass=s=>{checks.push(s);console.log('PASS '+s);};
 for(const name of ['styles.css','demo.css']){const ast=postcss.parse(fs.readFileSync(path.join(root,name),'utf8'));assert(ast.nodes.some(n=>n.type==='atrule'&&n.name==='media'));}pass('CSS syntax, responsive and reduced-motion rules');
+const page = name => new JSDOM(fs.readFileSync(path.join(root,name),'utf8'),{
+  url:'https://mapletools.kr/'+name,runScripts:'outside-only'
+}).window;
+const home = page('index.html');
+const menuLinks = doc => [...doc.querySelectorAll('#main-nav a')].map(a=>[a.textContent,a.href]);
+for(const file of ['demo.html','coordi.html']){
+  const trial = page(file);
+  trial.matchMedia = () => ({addEventListener(){}});
+  trial.eval(fs.readFileSync(path.join(root,'sky/trial-nav.js'),'utf8'));
+  const doc = trial.document;
+  assert.deepEqual(menuLinks(doc),menuLinks(home.document));
+  assert.equal(doc.querySelector('#main-nav [aria-current]').textContent,'웹 체험');
+  assert.equal(doc.querySelector('.header-cta').href,home.document.querySelector('.header-cta').href);
+  const toggle = doc.querySelector('.menu-toggle');
+  toggle.click();
+  assert.equal(toggle.getAttribute('aria-expanded'),'true');
+  doc.dispatchEvent(new trial.KeyboardEvent('keydown',{key:'Escape'}));
+  assert.equal(toggle.getAttribute('aria-expanded'),'false');
+  assert.equal(doc.activeElement,toggle);
+  trial.close();
+}
+for(const mode of ['day','night']){
+  const img = home.document.querySelector('#android .app-capture .capture-'+mode);
+  assert(fs.existsSync(path.join(root,img.getAttribute('src'))));
+}
+home.close();
+pass('Trial navigation matches home and Android previews cover both themes');
 let dom=new JSDOM(fs.readFileSync(path.join(root,'index.html'),'utf8'),{url:'https://ranen0624.github.io/mapletools/',runScripts:'outside-only',pretendToBeVisual:true}),w=dom.window;
 let mq={matches:false,addEventListener(type,fn){this.change=fn;}};w.matchMedia=()=>mq;const observers=[];w.IntersectionObserver=class{constructor(fn){this.fn=fn;observers.push(this);}observe(el){this.el=el;}unobserve(){}};
 w.eval(fs.readFileSync(path.join(root,'app.js'),'utf8'));const menu=w.document.querySelector('.menu-toggle'),nav=w.document.getElementById('main-nav');menu.click();assert.equal(menu.getAttribute('aria-expanded'),'true');nav.querySelector('a').click();assert.equal(menu.getAttribute('aria-expanded'),'false');menu.click();w.document.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape'}));assert.equal(menu.getAttribute('aria-expanded'),'false');pass('Mobile menu navigation and Escape');
