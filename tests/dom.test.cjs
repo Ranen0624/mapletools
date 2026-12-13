@@ -10,6 +10,7 @@ const home = page('index.html');
 const favicon = fs.readFileSync(path.join(root,'favicon.ico'));
 for (const name of fs.readdirSync(root).filter(name=>name.endsWith('.html'))) {
   const current=page(name);
+  assert.match(current.document.title,/^[가-힣 ]+ \| 메이플툴즈$/,name);
   for (const size of [16,32]) {
     const leaf=current.document.querySelector('link[rel="icon"][type="image/png"][sizes="'+size+'x'+size+'"]');
     const png=fs.readFileSync(path.join(root,leaf.getAttribute('href')));
