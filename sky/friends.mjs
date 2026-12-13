@@ -40,15 +40,27 @@ function mount(){
        const x=sign*7.7
        dot(sign*12,4,3.8,2.2,'#fa7392bb')
        dot(sign*12+1,3.6,.8,.6,'#ffdecc')
-       if(pose.hit)joint(x,0,0,()=>{c.scale(sign,1);path('M2 -3 L-2 0 2 3',null,brown,2.2)})
-       else if(happy||blink)joint(x,0,0,()=>path(happy?'M-3 1 Q0 -4.2 3 1':'M-2.6 0 Q0 1 2.6 0',null,brown,2))
+       if(pose.mood==='dizzy')joint(x,0,pose.wave,()=>{
+         path('M0 0 Q2 -1 1 1 C0 4 -4 2 -3 -1 C-2 -5 4 -4 4 1',null,brown,1.6)
+       })
+       else if(pose.mood==='sleep')path(sign<0?'M-11 0 Q-8 3 -5 0':'M5 0 Q8 3 11 0',null,brown,2)
+       else if(pose.mood==='wink'&&sign===1)path('M5 1 Q8 -3 11 1',null,brown,2.3)
+       else if(pose.mood==='surprise'){
+         oval(x,0,3.8,4.5,'#fff',brown,1.3)
+         dot(x,0,1.6,2,brown)
+       }
+       else if(pose.mood==='crown')joint(x,0,0,()=>path('M0 -5 L1.6 -1.5 5 -1 2.5 1.5 3 5 0 3 -3 5 -2.5 1.5 -5 -1 -1.6 -1.5Z','#ffda44',brown,1.15))
+       else if(pose.hit)joint(x,0,0,()=>{c.scale(sign,1);path('M2 -3 L-2 0 2 3',null,brown,2.2)})
+       else if((happy||blink)&&pose.mood!=='wink')joint(x,0,0,()=>path(happy?'M-3 1 Q0 -4.2 3 1':'M-2.6 0 Q0 1 2.6 0',null,brown,2))
        else{
          if(pose.strike>.1)joint(x,-5,0,()=>{c.scale(sign,1);path('M-3 1 L3 -1.4',null,brown,1.9)})
          dot(x,0,2.6,3.65,'#351d37');dot(x+.35,1.55,1.65,1.25,'#a05559')
          dot(x-.75,-1.45,1,1.2,'#fff')
        }
      }
-     if(pose.hit||pose.surprise)oval(0,4,2.2,2.8,'#ec6577',ink,1.4)
+     if(pose.mood==='sleep')oval(0,4,1.5,1.5,'#ea8195',ink,1)
+     else if(pose.mood==='dizzy')path('M-4 4 Q-2 1 0 4 Q2 7 4 4',null,brown,1.5)
+     else if(pose.hit||pose.surprise)oval(0,4,2.2,2.8,'#ec6577',ink,1.4)
      else if(pose.laugh){
        path('M-4.5 1.4 Q0 2 4.5 1.4 C4 10 -4 10 -4.5 1.4Z','#982949',brown,1.4)
        dot(0,5.5,2.3,1.35,'#ff9f9c')
@@ -147,9 +159,18 @@ function mount(){
    [4.8,2.1,.84,40],[8.4,3,1.05,57]
  ].map(([period,offset,size,h])=>({period,offset,size,h,next:rnd(1.6,4.3),giggle:rnd(2,10),dir:1}))
  const names=['다람쥐','꽃토끼','새싹 공룡','작은 새','구름양']
+ const reactions=['signature','wink','surprise','sleep','dizzy','crown']
+ // Each friend gets a complete random set. Avoid a repeat at the boundary too.
+ function nextReaction(pet){
+   if(!pet.remaining?.length)pet.remaining=reactions.slice()
+   const mood=pick(pet.remaining.filter(name=>name!==pet.previousMood))
+   pet.remaining.splice(pet.remaining.indexOf(mood),1)
+   pet.previousMood=mood
+   return mood
+ }
  function greet(pet){
    clearTimeout(pet.expiry)
-   pet.greeting={begin:t,side:pick([-1,1]),still:!running()}
+   pet.greeting={begin:t,side:pick([-1,1]),still:!running(),mood:nextReaction(pet)}
    if(pet.greeting.still){
      pet.expiry=setTimeout(()=>{
        pet.greeting=null
@@ -194,23 +215,94 @@ function mount(){
    const z=greeting.still ? .36 : t-greeting.begin
    if(z>=1){pet.greeting=null;return}
    p.emote=z
-   p.hit=p.surprise=false
-   p.laugh=.4
+   p.mood=greeting.mood
+   p.hit=false
+   p.strike=0
+   p.surprise=p.mood==='surprise'
+   p.laugh=p.mood==='signature'||p.mood==='crown' ? .4 : 0
    if(greeting.still)return
-   const bounce=arc((z-.065)/.47)
    const wag=sin(z*PI*6)*(1-z)
-   p.squash+=.72*pulse(z-.045,.085,.06)+.52*pulse(z-.55,.045,.12)
-   p.tilt+=greeting.side*wag*[.19,.11,.17,.08,.2][i]
-   p.wave=sin(z*(i===3?44:26))
+   const sway=sin(PI*z)
+   let bounce=0,lift=0
+   switch(p.mood){
+     case 'wink':
+       p.tilt+=greeting.side*.27*sway
+       p.wave=sin(9*z)
+       p.squash+=.55*pulse(z-.25,.24,.27)
+       break
+     case 'surprise':
+       bounce=arc((z-.045)/.55)
+       lift=44
+       p.tilt+=.13*wag
+       p.wave=sin(z*38)
+       p.squash+=.95*pulse(z-.62,.07,.16)
+       break
+     case 'sleep':
+       p.tilt+=greeting.side*.19*sway
+       p.squash+=sway*(1.04+.17*cos(z*13))
+       p.wave=-sway
+       break
+     case 'dizzy':
+       p.wave=sin(z*23)
+       p.tilt+=.31*sin(z*PI*5)*sway
+       p.squash+=.48*abs(wag)
+       break
+     case 'crown':
+       bounce=arc((z-.035)/.36)+arc((z-.46)/.39)
+       lift=25
+       p.squash+=.64*(pulse(z-.42,.07,.08)+pulse(z-.88,.055,.11))
+       p.wave=sin(z*24)
+       break
+     default:
+       bounce=arc((z-.065)/.47)
+       lift=[19,37,19,26,16][i]
+       p.squash+=.72*pulse(z-.045,.085,.06)+.52*pulse(z-.55,.045,.12)
+       p.tilt+=greeting.side*wag*[.19,.11,.17,.08,.2][i]
+       p.wave=sin(z*(i===3?44:26))
+   }
    p.air=max(p.air,bounce)
-   p.lift+=bounce*max(0,min([19,37,19,26,16][i],p.floor-p.lift-emoteTop-44))
+   p.lift+=bounce*max(0,min(lift,p.floor-p.lift-emoteTop-44))
  }
- function emote(i,x,y,z,still){
+ function emote(i,x,y,z,{still,mood}){
    const pop=still?1:.82+.34*pulse(z-.14,.14,.26)
    joint(x,max(y-(still?0:8*smooth(z/.6)),emoteTop),0,()=>{
      c.globalAlpha=clamp((1-z)/.23)
      c.scale(pop,pop)
-     if(i===0){
+     if(mood==='wink'){
+       for(let n=0;n<5;n++)joint(0,0,n*.4*PI+(still?0:z*1.4),()=>{
+         oval(0,-7,5.4,6.8,'#ff99cb','#8e345b',1.4)
+       })
+       oval(0,0,5.5,5.5,'#ffda48','#8e345b',1.4)
+       dot(-1.4,-1.6,1.6,1.3,cream)
+     }else if(mood==='surprise'){
+       joint(0,0,.13,()=>{
+         path('M-3 3 L-6 -10 Q-6 -15 0 -15 Q6 -15 6 -10 L3 3Z','#ffda39','#743323',2)
+         oval(0,10,3.8,3.8,'#ffda39','#743323',2)
+         dot(-2,-10,1.1,2.2,cream)
+       })
+     }else if(mood==='sleep'){
+       for(const d of [-1,1])joint(d*7,-d*6,-.17,()=>{
+         const glyph='M-4 -5 H4 L-4 5 H4'
+         path(glyph,null,'#373267',5.4)
+         path(glyph,null,'#c4eeff',2.8)
+       })
+       return
+     }else if(mood==='dizzy'){
+       joint(0,0,still?-.2:sin(z*8)*.35,()=>{
+         oval(0,0,14,6,null,'#79429f',4)
+         oval(0,0,14,6,null,'#ffcefb',2)
+         for(let n=0;n<3;n++){
+           const angle=n*PI*2/3+(still?0:z*7)
+           star(14*cos(angle),6*sin(angle),1.25,'#ffe04c')
+         }
+       })
+       return
+     }else if(mood==='crown'){
+       path('M-10 9 L-14 -8 -6 -2 0 -12 6 -2 14 -8 10 9Z','#ffce32','#843824',1.9)
+       for(const d of [-1,0,1])oval(13*d,d?-8:-12,2.1,2.1,'#fff5b1','#843824',1.3)
+       path('M0 -3 L3 1 0 5 -3 1Z','#fe4960','#983140',1.2)
+       path('M-9 6 H9',null,'#fff4ac',1.6)
+     }else if(i===0){
        joint(0,0,.38,()=>{
          path('M-9 -4 Q-11 7 0 12 Q11 7 9 -4Z','#ffc267',ink,1.7)
          path('M0 -7 Q-2 -12 2 -14',null,ink,3)
@@ -418,7 +510,7 @@ function mount(){
        c.scale(p.dir*scale*width,scale*height)
        draw(i,walk,air,wave,(t+i*.76)%3.8<.125,air>.64||laugh>0,p)
      })
-     if(pet.greeting)emote(i,x,floor-bob-44*scale-14,p.emote,pet.greeting.still)
+     if(pet.greeting)emote(i,x,floor-bob-44*scale-14,p.emote,pet.greeting)
      else if(laugh&&air<.05)giggle(x,floor-bob-38*(scale-1),laugh)
      else if(air>.3)for(const j of [-1,1])star(x+scale*j*(24+clamp(u)*6),floor-bob-scale*(j===1?34:13)+clamp(u)*8,air*(j===1?1.05:.72),j===1?'#fff8a9':'#fff')
    }
