@@ -43,10 +43,17 @@ html[data-time] .renew #guide .steps .step-art {width:100%}
 html[data-time] .renew #guide .steps li>a {margin-top:auto;padding-top:12px}
 html[data-time] .renew #guide .steps li p {margin-bottom:0}
 html[data-time] body.trial {--max:var(--site-width);--bg:var(--page);--panel:var(--card)}
-html[data-time] .trial .trial-box {width:min(100%,var(--site-width))}
+html[data-time] .trial .trial-box {width:min(var(--site-width),100% - 2 * var(--edge-space))}
+/* Reserve the scrollbar once, including on the short launcher and collapsed guides. */
+html[data-time]:not(.trial-framed):has(.trial-home:not([hidden]),body[data-book],body.hall) {
+  scrollbar-gutter:stable;
+  background:var(--page);
+}
+html[data-time]:not(.trial-framed):has(.trial-home:not([hidden]),body[data-book],body.hall) #site-header :is(.nav-viewport,#main-nav.is-open) {
+  width:100%;
+  scrollbar-gutter:auto;
+}
 @media(min-width:901px){
-  .trial .trial-home {padding:clamp(24px,4vh,44px) var(--edge-space)}
-  .trial .trial-panorama {aspect-ratio:3.5}
   .trial .pc-titlebar {padding-inline:max(var(--edge-space),calc((100% - var(--site-width))/2))}
   .trial .pc-app .pc-layout>.demo-main {padding-inline:var(--edge-space);max-width:calc(var(--site-width) + 2 * var(--edge-space))}
 }
@@ -62,32 +69,60 @@ html[data-time=night] body[data-book=terms] {--scene:url(v1-night.webp)}
 html[data-time=day] body[data-book=terms] {--scene:url(v1-day.webp)}
 html[data-time=night] body[data-book=updates] {--scene:url(v2-night.webp)}
 html[data-time=day] body[data-book=updates] {--scene:url(v2-day.webp)}
-html[data-time] main.reading {flex:1 0 auto;padding:26px 0 30px;max-width:none;word-break:keep-all;overflow-wrap:anywhere}
-.reading .book-cover {
-  border-radius:18px;
-  padding:28px clamp(22px,3vw,40px);
-  isolation:isolate;
-  position:relative;
-  overflow:hidden;
-  background:var(--card);
-  border:1px solid var(--rule);
+html[data-time] main.reading {flex:1 0 auto;max-width:none;word-break:keep-all;overflow-wrap:anywhere}
+html[data-time] :is(main.reading,.trial-home,.hall main) {
+  --cover-gap:24px;
+  --cover-size:clamp(154px,15vw,178px);
+  padding:var(--cover-gap) 0 30px;
 }
-.reading .book-cover::before {
+html[data-time] .hall main {padding-bottom:0}
+html[data-time] body .page-cover {
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-height:var(--cover-size);
+  padding:20px clamp(24px,3.3vw,42px);
+  margin-bottom:var(--cover-gap);
+  overflow:hidden;
+  background:linear-gradient(100deg,var(--card) 12%,#172e59 75%);
+  border:1px solid var(--rule);
+  border-radius:18px;
+}
+html[data-time=day] body .page-cover {background:linear-gradient(100deg,var(--card) 12%,#ddf3ff 75%)}
+.page-cover::before {
   content:"";
   position:absolute;
-  inset:0 0 0 26%;
-  background:var(--scene) right 58% / cover no-repeat;
-  mask-image:linear-gradient(to right,transparent,#000 56%);
+  inset:0 0 0 auto;
+  width:min(100%,var(--cover-size) * 3.29);
+  background:var(--scene) 78% 54% / cover no-repeat;
+  mask-image:linear-gradient(90deg,transparent,#000 43%);
   z-index:-1;
 }
-html[data-time] .reading .book-cover h1 {font-size:clamp(28px,3vw,36px);line-height:1.3;margin:0;color:var(--heading)}
-html[data-time] .reading .book-cover p {font-size:14px;line-height:1.6;margin:9px 0 0;color:var(--copy)}
+html[data-time] body .page-cover h1 {
+  font:700 clamp(30px,3.1vw,38px)/1.42 var(--map);
+  color:var(--heading);
+  letter-spacing:-.03em;
+  margin:0;
+}
+html[data-time] body .page-cover p {
+  font:400 15px/1.7 var(--map);
+  color:var(--copy);
+  margin:9px 0 0;
+  word-break:keep-all;
+  text-wrap:balance;
+}
+@media(max-width:510px){
+  html[data-time] body .page-cover p {min-height:3.4em}
+  body .page-cover::before {mask-image:linear-gradient(90deg,transparent 9%,#000 54%)}
+}
 .reading .book-body {
   display:grid;
   align-items:start;
   grid-template-columns:clamp(220px,21vw,260px) minmax(0,1fr);
   gap:clamp(22px,3vw,40px);
-  margin-top:24px;
+  margin-top:0;
 }
 .reading .book-index {
   position:sticky;
@@ -156,21 +191,22 @@ html[data-time] .reading .versions .meta b {font-size:17px;color:var(--action)}
 html[data-time] .reading .versions .meta span {color:var(--copy)}
 .reading .versions h3 {margin:12px 0}
 @media(max-width:900px){
-  .reading .book-body {grid-template-columns:1fr;gap:16px;margin-top:16px}
+  .reading .book-body {grid-template-columns:1fr;gap:16px}
   .reading .book-index {position:static;display:flex;flex-wrap:wrap;max-height:none;gap:4px}
   .reading .book-index a::after {display:none}
   html[data-time] .reading .book-index a {padding:8px 12px;font-size:14px}
-  .reading .book-cover::before {left:36%}
+  html[data-time] :is(main.reading,.trial-home,.hall main) {--cover-gap:16px}
+  .page-cover::before {width:63%;mask-image:linear-gradient(90deg,transparent,#000 51%)}
 }
 @media(max-width:740px){
   html[data-time] .renew #download .download-footer .key-link {display:block;margin:0;padding:6px 0}
   html[data-time] .renew #download .download-footer {justify-content:center}
   html[data-time] .renew #download .download-footer span {font-size:13px}
-  html[data-time] main.reading {padding:16px 0 22px}
-  .reading .book-cover {padding:20px 15px;border-radius:14px}
-  .reading .book-cover::before {left:52%;background-position:78% 65%;mask-image:linear-gradient(to right,transparent,#000 66%)}
-  html[data-time] .reading .book-cover h1 {font-size:clamp(21px,5.9vw,27px)}
-  html[data-time] .reading .book-cover p {font-size:12px;line-height:1.6;margin-top:5px}
+  html[data-time] :is(main.reading,.trial-home,.hall main) {--cover-size:clamp(116px,23vw,144px)}
+  html[data-time] body .page-cover {padding:14px 16px;border-radius:14px}
+  .page-cover::before {width:55%;background-position:79% 56%;mask-image:linear-gradient(90deg,transparent,#000 37%)}
+  html[data-time] body .page-cover h1 {font-size:clamp(21px,5.75vw,28px)}
+  html[data-time] body .page-cover p {font-size:13px;margin-top:5px;max-width:52%}
   .reading .book-body {display:block}
   .reading .book-body .pocket-topic {scroll-margin-top:0}
   .reading .book-index {display:none}
@@ -199,6 +235,6 @@ html[data-time] .reading .document-main .api-guide .api-compare tr>:nth-child(2)
 html[data-time] .reading .document-main .api-guide .api-compare :is(th,td) {text-wrap:balance}
 html[data-time] .reading .api-guide .usage-example h3 {line-height:1.45}
 @media(max-width:375px){
-  html[data-time] .reading .book-cover p {font-size:11px}
-  .reading .book-cover::before {left:54%}
+  html[data-time] body .page-cover {padding-inline:12px}
+  html[data-time] body .page-cover p {font-size:12px}
 }

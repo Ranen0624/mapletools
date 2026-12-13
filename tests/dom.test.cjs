@@ -31,7 +31,12 @@ for(const file of ['index.html','demo.html','coordi.html','terms.html','privacy.
   assert.deepEqual(menuLinks(doc),menuLinks(home.document));
   assert(doc.querySelector('#site-header > .nav-viewport > .header-inner #main-nav'));
   assert(doc.querySelector('link[href="sky/navigation.css"]'));
-  assert(doc.querySelector('link[href="sky/layout.css"]'));
+  assert(doc.querySelector('link[href^="sky/layout.css"]'));
+  if(['terms.html','privacy.html','updates.html','demo.html','mystery.html'].includes(file)){
+    const title=doc.querySelector('.page-cover > h1');
+    assert.equal(title.textContent,doc.title.split(' | ')[0],file);
+    assert(title.nextElementSibling.matches('p'));
+  }
   for(const link of doc.querySelectorAll('.book-index a'))assert(doc.getElementById(link.hash.slice(1)));
   if(file==='terms.html'){
     const rows=[...doc.querySelectorAll('#api .api-compare tbody tr')];
