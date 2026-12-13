@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <defs>
+    <linearGradient id="roof" x2="0" y2="1">
+      <stop stop-color="#ffca43"/><stop offset=".5" stop-color="#ff8322"/><stop offset="1" stop-color="#e64518"/>
+    </linearGradient>
+    <linearGradient id="wall" x2="0" y2="1">
+      <stop stop-color="#c8742d"/><stop offset=".55" stop-color="#fff0b0"/><stop offset="1" stop-color="#f4b864"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="18" cy="32" rx="15" ry="2.1" fill="#704628" opacity=".25"/>
+  <g stroke="#793818" stroke-linejoin="round" stroke-width="1.55">
+    <path fill="#c97146" d="M24 12V4h5v12"/><rect x="23" y="2.6" width="7" height="3.5" rx="1" fill="#ef935c"/>
+    <path fill="url(#wall)" d="M7 17h22l1 12q0 3-4 3H10q-4 0-4-3z"/>
+    <path fill="#995629" d="M11 32v-7a4 4 0 0 1 8 0v7z"/>
+    <path d="M13 30v-5q0-2 2-2" fill="none" stroke="#d89246"/>
+    <rect x="22" y="21" width="5" height="6" rx="2" fill="#62d3ed"/>
+    <path d="M21 28h7" stroke="#a35520" stroke-linecap="round"/>
+    <path d="M2 17C2 10 9 4 18 4s16 6 16 13c0 6-7 2-12 1q-6-1-12 1-8 3-8-2Z" fill="url(#roof)"/>
+  </g>
+  <g fill="#fff2bf"><ellipse cx="10" cy="12" rx="3.7" ry="2.7" transform="rotate(-34 10 12)"/><ellipse cx="20" cy="8" rx="3.7" ry="2.3"/><circle cx="28" cy="14" r="2.5"/></g>
+  <circle cx="16.6" cy="27.3" r="1" fill="#ffe454"/>
+  <path fill="#b2e748" stroke="#537420" stroke-linejoin="round" d="M3 32l-1-4 3 1 1-4 2 4 3-1-1 4zm23 0 1-4 2 1 2-4 1 4 3-1-2 4z"/>
+</svg>
