@@ -35,7 +35,7 @@ function home(){
  $('#home').after(nav)
  const note=document.createElement('p')
  note.className='pocket-note'
- note.textContent='웹 체험은 예시 데이터로 진행해요.'
+ note.textContent='웹 체험에서는 예시 데이터를 사용합니다.'
  nav.after(note)
  fold($('#features'),'기능별 사용법 · 웹 체험','M4 4h6l2 2 2-2h6v15h-6l-2 2-2-2H4zM12 6v15')
  fold($('#data-playground'),'내 검색 결과 분석 · CSV','M3 4v16h18M8 16v-5m5 5V5m5 11V9')

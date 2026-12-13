@@ -28,6 +28,7 @@ function switchTo(idx,redraw=false){
   const old=active;active=idx;
   const b=choices[idx],title=b.dataset.action;
   choices.forEach((el,n)=>el.setAttribute('aria-pressed',String(n===idx)));
+  sheet.style.setProperty("--panorama", `url("${image.src}")`);
   layers.replaceChildren(sheet);stage.dataset.map=idx;
   layers.dataset.time=dark?'night':'day';
   action.href=door.href=b.dataset.href;door.setAttribute('aria-label',title+' 포털');door.querySelector('span').textContent=title;
