@@ -1,10 +1,4 @@
 'use strict';
-const menu=document.querySelector('.menu-toggle'),nav=document.getElementById('main-nav');
-function closeMenu(){nav.classList.remove('is-open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','메뉴 열기');}
-menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';nav.classList.toggle('is-open',open);menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기');});
-nav.addEventListener('click',event=>{if(event.target.closest('a'))closeMenu();});
-document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){closeMenu();menu.focus();}});
-document.addEventListener('click',event=>{if(!event.target.closest('.site-header'))closeMenu();});
 const features={
  "search": [
   "EQUIPMENT FINDER",
