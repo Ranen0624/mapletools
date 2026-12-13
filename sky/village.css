@@ -135,3 +135,17 @@
 @media(max-width:520px) {
   .pocket-ready #home.map .scene-controls { bottom:2px }
 }
+
+/* Only the sprites are interactive. Keep menu, map and motion controls above them. */
+#home .friend-hit {
+  position:absolute; top:0; left:0; border:0; background:transparent;
+  padding:0; margin:0; min-width:28px; min-height:28px; border-radius:50%;
+  cursor:pointer; transition:none; touch-action:pan-y pinch-zoom;
+  -webkit-tap-highlight-color:transparent; user-select:none;
+}
+#home .friend-hit:focus-visible {
+  outline:2px solid #fff; outline-offset:2px; box-shadow:0 0 0 5px #823908;
+}
+@media (any-pointer:coarse) {
+  #home .friend-hit { min-width:44px; min-height:44px }
+}
