@@ -106,6 +106,23 @@ scene.onpointermove({pointerType:'mouse',clientX:w.innerWidth});
 await new Promise(r=>setTimeout(r,60));
 assert.equal(scene.querySelector('.theatre').style.getPropertyValue('--dx'),'5px');
 pass('Four villages, timed and manual switching, stale image isolation and bounded parallax');
+const friend=w.document.createElement('button');
+friend.className='friend-hit';
+scene.append(friend);
+function touch(target,type,x){
+  const e=new w.Event(type,{bubbles:true}),point={clientX:x,clientY:110};
+  Object.assign(e,{touches:type==='touchstart'?[point]:[],changedTouches:[point]});
+  target.dispatchEvent(e);
+}
+const nImgs=imgs.length;
+touch(friend,'touchstart',200);touch(friend,'touchend',197);
+assert.equal(imgs.length,nImgs,'A tap on a friend must keep the village');
+touch(villages[0],'touchstart',200);touch(villages[0],'touchend',110);
+assert.equal(imgs.length,nImgs,'The village menu still ignores swipes');
+touch(friend,'touchstart',200);touch(friend,'touchend',110);
+assert.equal(imgs.length,nImgs+1);load();assert.equal(scene.dataset.map,'0');
+friend.remove();
+pass('A swipe starting on a friend changes villages and a tap does not');
 const watch=observers.find(o=>o.el===scene);
 watch.fn([{isIntersecting:false}]);assert(!scheduled());
 watch.fn([{isIntersecting:true}]);assert(scheduled());

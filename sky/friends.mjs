@@ -1,4 +1,4 @@
-// Decorative overlay. Navigation, gestures and motion controls belong to the banner.
+// The canvas stays transparent to input. Each friend has its own moving button.
 const stage=document.getElementById('home')
 const canvas=stage.querySelector('.village-friends')
 const c=canvas.getContext('2d')
@@ -10,7 +10,7 @@ function mount(){
  const layers=stage.querySelector('#layers')
  const actions=stage.querySelector('.choose')
  const first=actions.querySelector('a'),lastLink=actions.querySelector('a:last-child')
- let width,height,baseY,artHeight,controlTop,centers
+ let width,height,baseY,artHeight,controlTop,centers,unit,emoteTop
  const {sin,cos,PI,abs,max,min,sqrt}=Math,ink='#45253c',cream='#fff9df',brown='#4d2938'
  let night=true,map=0,t=0
  function paint(fill,stroke=ink,width=1.9){
@@ -146,6 +146,93 @@ function mount(){
    [5.3,.2,.94,36],[7.3,1,1.16,72],[7.3,1.17,.98,50],
    [4.8,2.1,.84,40],[8.4,3,1.05,57]
  ].map(([period,offset,size,h])=>({period,offset,size,h,next:rnd(1.6,4.3),giggle:rnd(2,10),dir:1}))
+ const names=['다람쥐','꽃토끼','새싹 공룡','작은 새','구름양']
+ function greet(pet){
+   clearTimeout(pet.expiry)
+   pet.greeting={begin:t,side:pick([-1,1]),still:!running()}
+   if(pet.greeting.still){
+     pet.expiry=setTimeout(()=>{
+       pet.greeting=null
+       scene()
+     },900)
+   }
+   scene()
+ }
+ function createTarget(pet,i){
+   const button=document.createElement('button')
+   button.type='button'
+   button.className='friend-hit'
+   button.hidden=true
+   button.setAttribute('aria-label',names[i]+'에게 인사하기')
+   // Keep the original target as it walks under the pointer. Do not turn
+   // a drag, a cancelled touch or a swipe to another village into a tap.
+   let press=null
+   button.addEventListener('pointerdown',e=>{
+     if(!e.isPrimary||e.button!==0){press=null;return}
+     press={id:e.pointerId,x:e.clientX,y:e.clientY}
+     button.setPointerCapture(e.pointerId)
+   })
+   const check=e=>{
+     if(press&&(e.pointerId!==press.id||Math.hypot(e.clientX-press.x,e.clientY-press.y)>10))press=null
+   }
+   button.addEventListener('pointermove',check)
+   button.addEventListener('pointercancel',()=>{press=null})
+   button.addEventListener('pointerup',e=>{
+     check(e)
+     if(press)greet(pet)
+     press=null
+   })
+   // Keyboard and assistive technology activate the native button directly.
+   button.addEventListener('click',e=>{if(e.detail===0)greet(pet)})
+   controls.before(button)
+   pet.button=button
+ }
+ pets.forEach(createTarget)
+ function react(pet,i,p){
+   const greeting=pet.greeting
+   if(!greeting)return
+   const z=greeting.still ? .36 : t-greeting.begin
+   if(z>=1){pet.greeting=null;return}
+   p.emote=z
+   p.hit=p.surprise=false
+   p.laugh=.4
+   if(greeting.still)return
+   const bounce=arc((z-.065)/.47)
+   const wag=sin(z*PI*6)*(1-z)
+   p.squash+=.72*pulse(z-.045,.085,.06)+.52*pulse(z-.55,.045,.12)
+   p.tilt+=greeting.side*wag*[.19,.11,.17,.08,.2][i]
+   p.wave=sin(z*(i===3?44:26))
+   p.air=max(p.air,bounce)
+   p.lift+=bounce*max(0,min([19,37,19,26,16][i],p.floor-p.lift-emoteTop-44))
+ }
+ function emote(i,x,y,z,still){
+   const pop=still?1:.82+.34*pulse(z-.14,.14,.26)
+   joint(x,max(y-(still?0:8*smooth(z/.6)),emoteTop),0,()=>{
+     c.globalAlpha=clamp((1-z)/.23)
+     c.scale(pop,pop)
+     if(i===0){
+       joint(0,0,.38,()=>{
+         path('M-9 -4 Q-11 7 0 12 Q11 7 9 -4Z','#ffc267',ink,1.7)
+         path('M0 -7 Q-2 -12 2 -14',null,ink,3)
+         path('M-11 -1 Q-11 -10 0 -10 Q11 -10 11 -1 Q0 3 -11 -1Z','#ae5732',ink,1.7)
+         dot(-5,4,1.2,2.2,cream,-.45)
+       })
+     }else if(i===1){
+       path('M0 11 C-26 -5 -8 -19 0 -8 C8 -19 26 -5 0 11Z','#ff477a','#fffbea',2)
+       dot(-6,-6,2.8,1.6,'#fff',-.55)
+     }else if(i===2){
+       path('M0 10 Q-2 3 1 -2',null,'#394d22',3.5)
+       path('M0 1 Q-15 4 -15 -10 Q-2 -12 0 1 Q2 -13 16 -11 Q15 2 0 1Z','#affb63','#38532d',1.8)
+       dot(9,-7,3,1.4,'#fffbc1',-.5)
+     }else if(i===3){
+       path('M-6 4 V-9 L9 -13 V4 C9 11 -2 11 -1 5 Q0 1 5 2 V-6 L-2 -4 V7 C-3 15 -14 13 -12 7 Q-11 3 -6 4Z','#63e8ff','#472869',1.8)
+     }else{
+       path('M0 -14 L4 -5 14 -4 7 3 9 13 0 8 -9 13 -7 3 -14 -4 -4 -5Z','#ffdb41','#994323',1.8)
+       star(-3,-3,.8,'white')
+     }
+     for(const d of [-1,1])star(18*d,6*d,still ? .85 : 1.1-z*.55,d===1?'#fff':'#fff497')
+   })
+ }
  let play=null,again=rnd(.35,.85),previous='',previousPair=''
  function start(){
    const options=[[1,2,0],[2,3,1],[2,4,2],[3,4,3]]
@@ -315,9 +402,12 @@ function mount(){
        walk:sin(leg*(i===1||i===2?12:8)*PI)*v*(1-arc(u)),wave:sin(t*5+i),tilt:0,air:arc(u),lift:h*arc(u),
        squash:max(0,1-abs(u+.095)*10)+max(0,1-abs(u-1.08)*9),strike:0,laugh:0}
      act(i,p,ground)
+     react(pet,i,p)
      const {x,floor,air,wave,walk,laugh}=p
-     const chuckle=laugh?sin(22*laugh+i):0
+     const chuckle=pet.greeting?.still?0:laugh?sin(22*laugh+i):0
      const bob=abs(walk)*3.6+p.lift+abs(chuckle)*5,scale=size
+     if(pet.button.hidden)pet.button.hidden=false
+     pet.button.style.transform='translate('+x*unit+'px,'+(floor-bob-19*scale)*unit+'px) translate(-50%,-50%)'
      const width=1+.13*p.squash-.045*air,height=1-.19*p.squash+.075*air+.028*wave+chuckle*.075
      dot(x,floor,scale*(19-8*air),scale*3.7,night?'#10073688':'#301b4b55')
      if(u>1&&u<1.42)for(const sign of [-1,1]){
@@ -328,7 +418,8 @@ function mount(){
        c.scale(p.dir*scale*width,scale*height)
        draw(i,walk,air,wave,(t+i*.76)%3.8<.125,air>.64||laugh>0,p)
      })
-     if(laugh&&air<.05)giggle(x,floor-bob-38*(scale-1),laugh)
+     if(pet.greeting)emote(i,x,floor-bob-44*scale-14,p.emote,pet.greeting.still)
+     else if(laugh&&air<.05)giggle(x,floor-bob-38*(scale-1),laugh)
      else if(air>.3)for(const j of [-1,1])star(x+scale*j*(24+clamp(u)*6),floor-bob-scale*(j===1?34:13)+clamp(u)*8,air*(j===1?1.05:.72),j===1?'#fff8a9':'#fff')
    }
    effects(ground)
@@ -340,7 +431,7 @@ function mount(){
    const w=stage.clientWidth,h=stage.clientHeight
    if(!w||!h)return
    const small=matchMedia('(max-width:740px)').matches
-   const unit=small?min(w/532,theatre.clientHeight/300):w/1180
+   unit=small?min(w/532,theatre.clientHeight/300):w/1180
    const ratio=min(2,window.devicePixelRatio||1)
    width=w/unit;height=h/unit
    canvas.width=Math.round(w*ratio)
@@ -351,6 +442,7 @@ function mount(){
    artHeight=theatre.clientHeight/unit
    controlTop=controls.offsetTop/unit
    const left=stage.getBoundingClientRect().left
+   emoteTop=small?(stage.querySelector('h1').getBoundingClientRect().bottom-stage.getBoundingClientRect().top)/unit+30:24
    const rightEdge=(lastLink.getBoundingClientRect().right-left)/unit
    const island=max((theatre.offsetLeft+theatre.clientWidth*.48)/unit,small?0:rightEdge+65)
    const startX=small?width*.23:max(476,rightEdge+56)
@@ -363,7 +455,11 @@ function mount(){
      [startX,startX+span],[endX-span,endX],
      [island-21,island+21],[width*.85,width-44]
    ]
-   pets.forEach((pet,i)=>{[pet.a,pet.b]=routes[i]})
+   pets.forEach((pet,i)=>{
+     [pet.a,pet.b]=routes[i]
+     pet.button.style.width=(i===1?54:48)*unit*pet.size+'px'
+     pet.button.style.height=44*unit*pet.size+'px'
+   })
    centers=small?[width*.39,width*.52,width*.67,width*.735]:
      [startX+109,startX+255,startX+366,width-163]
    sync()
@@ -385,6 +481,7 @@ function mount(){
    cancelAnimationFrame(frame)
    last=0
    if(!width||!stage.hasAttribute('data-map'))return
+   if(!running())for(const pet of pets)if(!pet.greeting?.still)pet.greeting=null
    map=Number(stage.dataset.map)
    night=layers.dataset.time==='night'
    scene()

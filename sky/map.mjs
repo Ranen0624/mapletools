@@ -55,7 +55,7 @@ for(const link of stage.querySelectorAll('a')){
  for(const event of ['pointerleave','blur','pointerup'])link.addEventListener(event,()=>requestAnimationFrame(schedule));
 }
 stage.addEventListener('touchstart',e=>{
- start=e.target.closest('button,.scene-controls,a')?null:e.touches[0];
+ start=e.touches.length!==1||e.target.closest('button:not(.friend-hit),.scene-controls,a')?null:e.touches[0];
  if(start)clearTimeout(timer)
 },{passive:true});
 stage.addEventListener('touchend',e=>{
