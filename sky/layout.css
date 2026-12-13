@@ -1,0 +1,204 @@
+/* Shared page edges, surfaces and reading rhythm. Keep dense form controls compact. */
+:root[data-time] {
+  --site-width:1180px;
+  --edge-space:24px;
+  --page:#0d1528;
+  --card:#17243d;
+  --subtle:#203452;
+  --rule:#334866;
+  --heading:#f4f7ff;
+  --copy:#c5d2e7;
+  --action:#ffc474;
+}
+:root[data-time=day] {
+  --page:#fffaf1;
+  --card:#fff;
+  --subtle:#fff0d6;
+  --rule:#eadbc5;
+  --heading:#3c302a;
+  --copy:#64574f;
+  --action:#a8410b;
+}
+@media(max-width:900px){:root[data-time]{--edge-space:16px}}
+@media(max-width:375px){:root[data-time]{--edge-space:12px}}
+html[data-time] body :is(main,footer.village-end) .container,
+html[data-time] main.reading.container {
+  width:min(var(--site-width),100% - 2 * var(--edge-space));
+  margin-inline:auto;
+}
+html[data-time] body .village-end .town-credits {line-height:1.56}
+html[data-time] .renew #download .download-footer .key-link {
+  display:inline-block;
+  margin-left:8px;
+  color:var(--action);
+  text-underline-offset:4px;
+  font-weight:700;
+}
+html[data-time] .renew #download .download-footer .key-link:hover {text-decoration:underline}
+html[data-time] .renew #download .download-footer {gap:8px 20px;flex-wrap:wrap}
+html[data-time] .renew #download .download-footer span {word-break:keep-all}
+html[data-time] .renew #guide .steps {align-items:stretch}
+html[data-time] .renew #guide .steps li {display:flex;flex-direction:column;align-items:flex-start}
+html[data-time] .renew #guide .steps .step-art {width:100%}
+html[data-time] .renew #guide .steps li>a {margin-top:auto;padding-top:12px}
+html[data-time] .renew #guide .steps li p {margin-bottom:0}
+html[data-time] body.trial {--max:var(--site-width);--bg:var(--page);--panel:var(--card)}
+html[data-time] .trial .trial-box {width:min(100%,var(--site-width))}
+@media(min-width:901px){
+  .trial .trial-home {padding:clamp(24px,4vh,44px) var(--edge-space)}
+  .trial .trial-panorama {aspect-ratio:3.5}
+  .trial .pc-titlebar {padding-inline:max(var(--edge-space),calc((100% - var(--site-width))/2))}
+  .trial .pc-app .pc-layout>.demo-main {padding-inline:var(--edge-space);max-width:calc(var(--site-width) + 2 * var(--edge-space))}
+}
+html[data-time]:has(body[data-book]) {background:var(--page);scroll-padding-top:calc(var(--mast) + 16px)}
+html[data-time] body[data-book] {
+  display:flex;flex-direction:column;min-height:100dvh;
+  --ink:var(--heading);--muted:var(--copy);--line:var(--rule);--accent:var(--action);
+  color:var(--heading);background:var(--page);
+  --scene:url(v0-night.webp);
+}
+html[data-time=day] body[data-book] {--scene:url(v0-day.webp)}
+html[data-time=night] body[data-book=terms] {--scene:url(v1-night.webp)}
+html[data-time=day] body[data-book=terms] {--scene:url(v1-day.webp)}
+html[data-time=night] body[data-book=updates] {--scene:url(v2-night.webp)}
+html[data-time=day] body[data-book=updates] {--scene:url(v2-day.webp)}
+html[data-time] main.reading {flex:1 0 auto;padding:26px 0 30px;max-width:none;word-break:keep-all;overflow-wrap:anywhere}
+.reading .book-cover {
+  border-radius:18px;
+  padding:28px clamp(22px,3vw,40px);
+  isolation:isolate;
+  position:relative;
+  overflow:hidden;
+  background:var(--card);
+  border:1px solid var(--rule);
+}
+.reading .book-cover::before {
+  content:"";
+  position:absolute;
+  inset:0 0 0 26%;
+  background:var(--scene) right 58% / cover no-repeat;
+  mask-image:linear-gradient(to right,transparent,#000 56%);
+  z-index:-1;
+}
+html[data-time] .reading .book-cover h1 {font-size:clamp(28px,3vw,36px);line-height:1.3;margin:0;color:var(--heading)}
+html[data-time] .reading .book-cover p {font-size:14px;line-height:1.6;margin:9px 0 0;color:var(--copy)}
+.reading .book-body {
+  display:grid;
+  align-items:start;
+  grid-template-columns:clamp(220px,21vw,260px) minmax(0,1fr);
+  gap:clamp(22px,3vw,40px);
+  margin-top:24px;
+}
+.reading .book-index {
+  position:sticky;
+  top:calc(var(--mast) + 18px);
+  max-height:calc(100dvh - var(--mast) - 36px);
+  overflow:auto;
+  padding:10px;
+  background:var(--card);
+  border:1px solid var(--rule);
+  border-radius:16px;
+  display:grid;
+  gap:2px;
+  margin:0;
+}
+html[data-time] .reading .book-index a {
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  border:none;border-radius:9px;
+  background:transparent;
+  padding:12px;
+  color:var(--copy);
+  line-height:1.5;
+  font-size:15px;
+  text-decoration:none;
+}
+.reading .book-index a::after {content:"";flex:none;width:6px;height:6px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+html[data-time] .reading .book-index a:is(:hover,:focus-visible,[aria-current]) {color:var(--action);background:var(--subtle)}
+html[data-time] .reading .document-main {padding:0;max-width:none;min-width:0}
+html[data-time] .reading .book-body section {scroll-margin-top:0;margin:0;padding:0;border:none}
+html[data-time] .reading .document-main>section,
+html[data-time] .reading .versions section article {
+  background:var(--card);
+  border:1px solid var(--rule);
+  border-radius:16px;
+  margin:0 0 16px;
+  padding:clamp(20px,2.2vw,30px);
+  box-shadow:0 3px 0 #24150b09;
+}
+html[data-time] .reading h2 {font-size:22px;line-height:1.45;color:var(--heading);margin:0 0 14px}
+html[data-time] .reading h3 {font-size:18px;line-height:1.5;color:var(--heading);margin:18px 0 8px}
+html[data-time] .reading .book-body :is(p,li,td,th) {font-size:15px;line-height:1.8;color:var(--copy)}
+html[data-time] .reading .book-body :is(th,strong) {color:var(--heading)}
+html[data-time] .reading .book-body :is(ul,ol) {margin:0;padding-left:21px}
+html[data-time] .reading .book-body li::marker {color:var(--action)}
+html[data-time] .reading .book-body li+li {margin-top:7px}
+html[data-time] .reading .document-main section :is(p,ul,table)+:is(p,ul,table) {margin-top:12px}
+html[data-time] .reading .document-main a {color:var(--action);text-underline-offset:4px}
+.reading .book-body a:focus-visible {outline:2px solid var(--action);outline-offset:2px}
+.reading table {table-layout:fixed;border-collapse:separate;border-spacing:0;border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.reading table :is(td,th) {padding:12px 14px;border-bottom:1px solid var(--rule)}
+.reading table th {background:var(--subtle);width:24%}
+.reading table tbody tr:last-child>* {border-bottom:none}
+.reading .api-compare :is(th,td) {text-align:center;vertical-align:middle;font-variant-numeric:tabular-nums}
+.reading .api-compare tr>:first-child {width:25%}
+.reading .api-compare tr>:not(:first-child) {width:37.5%}
+.reading .api-compare tbody th {background:none}
+html[data-time] .reading .api-compare tr>:last-child {background:var(--subtle);color:var(--action);font-weight:700}
+.reading .api-compare small {display:inline-block;font-size:13px;font-weight:400;line-height:1.5}
+.reading .usage-example {background:var(--page);border-radius:12px;margin-top:16px;padding:18px 20px}
+html[data-time] .reading .usage-example h3 {margin-top:0;font-size:17px}
+html[data-time] .reading .usage-example strong {color:var(--action)}
+html[data-time] .reading .book-body .api-source {font-size:13px;margin:16px 0 0}
+html[data-time] .reading .versions .notice {font-size:14px;margin:0 0 20px;color:var(--copy)}
+html[data-time] .reading .versions section+section {margin-top:34px}
+.reading .versions .meta {display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap;color:var(--copy);font-size:13px}
+html[data-time] .reading .versions .meta b {font-size:17px;color:var(--action)}
+html[data-time] .reading .versions .meta span {color:var(--copy)}
+.reading .versions h3 {margin:12px 0}
+@media(max-width:900px){
+  .reading .book-body {grid-template-columns:1fr;gap:16px;margin-top:16px}
+  .reading .book-index {position:static;display:flex;flex-wrap:wrap;max-height:none;gap:4px}
+  .reading .book-index a::after {display:none}
+  html[data-time] .reading .book-index a {padding:8px 12px;font-size:14px}
+  .reading .book-cover::before {left:36%}
+}
+@media(max-width:740px){
+  html[data-time] .renew #download .download-footer .key-link {display:block;margin:0;padding:6px 0}
+  html[data-time] .renew #download .download-footer {justify-content:center}
+  html[data-time] .renew #download .download-footer span {font-size:13px}
+  html[data-time] main.reading {padding:16px 0 22px}
+  .reading .book-cover {padding:20px 15px;border-radius:14px}
+  .reading .book-cover::before {left:52%;background-position:78% 65%;mask-image:linear-gradient(to right,transparent,#000 66%)}
+  html[data-time] .reading .book-cover h1 {font-size:clamp(21px,5.9vw,27px)}
+  html[data-time] .reading .book-cover p {font-size:12px;line-height:1.6;margin-top:5px}
+  .reading .book-body {display:block}
+  .reading .book-body .pocket-topic {scroll-margin-top:0}
+  .reading .book-index {display:none}
+  .changelog .reading .book-index {display:flex;padding:4px;margin:0 0 12px;border-radius:12px}
+  html[data-time] .reading .book-index a {justify-content:center;flex:1;min-height:40px}
+  html[data-time] .reading .document-main>section.pocket-topic,
+  html[data-time] .reading .versions section article.pocket-topic {padding:0 14px;margin:0 0 10px;border-radius:12px}
+  html[data-time] .reading .document-main>section:has(.fold-key[aria-expanded=true]),
+  html[data-time] .reading .versions section article:has(.fold-key[aria-expanded=true]) {padding-bottom:16px}
+  html[data-time] .reading .versions section article.pocket-topic {padding-top:12px}
+  html[data-time] .reading .book-body .fold-key {padding:11px 0;font-size:16px;line-height:1.5}
+  html[data-time] .reading .book-body :is(p,li,td,th) {font-size:14px;line-height:1.75}
+  html[data-time] .reading .versions .notice {font-size:13px;margin-bottom:18px}
+  html[data-time] .reading h2 {font-size:20px;margin-bottom:10px}
+  html[data-time] .reading .versions .meta {font-size:12px;gap:5px 9px}
+  .reading .usage-example {padding:14px}
+  html[data-time] .reading .api-compare :is(th,td) {font-size:13px;line-height:1.55;padding:10px 3px}
+  .reading .api-compare small {font-size:12px}
+  .reading .document-main table:not(.api-compare) :is(td,th) {padding:10px 8px}
+}
+
+html[data-time] .reading .book-body #font-notice {scroll-margin-top:0}
+html[data-time] .reading .document-main .api-guide .api-compare thead th {background:var(--page)}
+html[data-time] .reading .document-main .api-guide .api-compare thead th:last-child {background:var(--subtle)}
+html[data-time] .reading .document-main .api-guide .api-compare tr>:nth-child(2) {border-inline:1px solid var(--rule)}
+html[data-time] .reading .document-main .api-guide .api-compare :is(th,td) {text-wrap:balance}
+html[data-time] .reading .api-guide .usage-example h3 {line-height:1.45}
+@media(max-width:375px){
+  html[data-time] .reading .book-cover p {font-size:11px}
+  .reading .book-cover::before {left:54%}
+}
