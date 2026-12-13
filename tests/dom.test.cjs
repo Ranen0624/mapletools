@@ -69,6 +69,9 @@ for(const b of featureButtons){b.click();assert.equal(b.getAttribute('aria-selec
 const scene=w.document.querySelector('.map'),toggle=w.document.getElementById('motion-toggle');
 const villages=[...scene.querySelectorAll('.map-switch button')];
 assert.equal(scene.querySelectorAll('.character-float, .scene-sparks').length,0);
+const friends=scene.querySelector('canvas.village-friends[aria-hidden="true"]');
+assert(friends && !friends.closest('#layers'), 'Switching maps must preserve the decorative canvas');
+assert(w.document.querySelector('script[type="module"][src^="sky/friends.mjs"]'));
 assert.deepEqual(villages.map(b=>b.dataset.href),['demo.html?app=detailed','demo.html?app=union','coordi.html','mystery.html']);
 for(const css of fs.readdirSync('sky').filter(n=>n.endsWith('.css')))postcss.parse(fs.readFileSync(path.join('sky',css),'utf8'));
 const imgs=[],timers=new Map();let next=0;

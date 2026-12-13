@@ -130,3 +130,8 @@
   #home #sign b { font-size: 23px }
   #home .scene-controls { bottom: 10px; right: 16px }
 }
+
+#home .village-friends { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+@media(max-width:520px) {
+  .pocket-ready #home.map .scene-controls { bottom:2px }
+}
