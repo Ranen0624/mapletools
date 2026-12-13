@@ -1,8 +1,8 @@
 (() => {
-  if (window.self !== window.top) document.documentElement.classList.add('trial-framed');
+  if (document.body.classList.contains("trial") && window.self !== window.top) document.documentElement.classList.add('trial-framed');
   const nav = document.getElementById('main-nav');
   const toggle = document.querySelector('.menu-toggle');
-  const mobile = matchMedia('(max-width:900px)');
+  const mobile = window.matchMedia?.('(max-width:900px)');
   function show(open) {
     nav.classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', String(open));
@@ -19,5 +19,6 @@
       toggle.focus();
     }
   });
-  mobile.addEventListener('change', () => show(false));
+  window.addEventListener('pageshow', () => show(false));
+  mobile?.addEventListener('change', () => show(false));
 })();

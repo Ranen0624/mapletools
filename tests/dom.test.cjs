@@ -8,13 +8,16 @@ const page = name => new JSDOM(fs.readFileSync(path.join(root,name),'utf8'),{
 }).window;
 const home = page('index.html');
 const menuLinks = doc => [...doc.querySelectorAll('#main-nav a')].map(a=>[a.textContent,a.href]);
-for(const file of ['demo.html','coordi.html']){
+for(const file of ['index.html','demo.html','coordi.html','terms.html','privacy.html','updates.html','mystery.html']){
   const trial = page(file);
   trial.matchMedia = () => ({addEventListener(){}});
-  trial.eval(fs.readFileSync(path.join(root,'sky/trial-nav.js'),'utf8'));
+  trial.eval(fs.readFileSync(path.join(root,'sky/navigation.js'),'utf8'));
   const doc = trial.document;
   assert.deepEqual(menuLinks(doc),menuLinks(home.document));
-  assert.equal(doc.querySelector('#main-nav [aria-current]').textContent,'웹 체험');
+  assert(doc.querySelector('#site-header > .nav-viewport > .header-inner #main-nav'));
+  assert(doc.querySelector('link[href="sky/navigation.css"]'));
+  assert(doc.querySelector('script[src="sky/navigation.js"]'));
+  if(['demo.html','coordi.html'].includes(file)) assert.equal(doc.querySelector('#main-nav [aria-current]').textContent,'웹 체험');
   assert.equal(doc.querySelector('.header-cta').href,home.document.querySelector('.header-cta').href);
   const toggle = doc.querySelector('.menu-toggle');
   toggle.click();
@@ -29,10 +32,10 @@ for(const mode of ['day','night']){
   assert(fs.existsSync(path.join(root,img.getAttribute('src'))));
 }
 home.close();
-pass('Trial navigation matches home and Android previews cover both themes');
+pass('All pages share the same menu, destinations and controls. Android previews cover both themes');
 let dom=new JSDOM(fs.readFileSync(path.join(root,'index.html'),'utf8'),{url:'https://ranen0624.github.io/mapletools/',runScripts:'outside-only',pretendToBeVisual:true}),w=dom.window;
 let mq={matches:false,addEventListener(type,fn){this.change=fn;}};w.matchMedia=()=>mq;const observers=[];w.IntersectionObserver=class{constructor(fn){this.fn=fn;observers.push(this);}observe(el){this.el=el;}unobserve(){}};
-w.eval(fs.readFileSync(path.join(root,'app.js'),'utf8'));const menu=w.document.querySelector('.menu-toggle'),nav=w.document.getElementById('main-nav');menu.click();assert.equal(menu.getAttribute('aria-expanded'),'true');nav.querySelector('a').click();assert.equal(menu.getAttribute('aria-expanded'),'false');menu.click();w.document.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape'}));assert.equal(menu.getAttribute('aria-expanded'),'false');pass('Mobile menu navigation and Escape');
+w.eval(fs.readFileSync(path.join(root,'sky/navigation.js'),'utf8'));w.eval(fs.readFileSync(path.join(root,'app.js'),'utf8'));const menu=w.document.querySelector('.menu-toggle'),nav=w.document.getElementById('main-nav');menu.click();assert.equal(menu.getAttribute('aria-expanded'),'true');nav.querySelector('a').click();assert.equal(menu.getAttribute('aria-expanded'),'false');menu.click();w.document.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape'}));assert.equal(menu.getAttribute('aria-expanded'),'false');pass('Mobile menu navigation and Escape');
 for(const b of w.document.querySelectorAll('[data-feature]')){b.click();assert.equal(b.getAttribute('aria-selected'),'true');assert.equal(w.document.querySelectorAll('[role=tab][aria-selected=true]').length,1);}w.document.querySelector('[data-feature]').dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));assert.equal(w.document.getElementById('feature-tab-union').getAttribute('aria-selected'),'true');pass('Seven feature tabs and keyboard navigation');
 const scene=w.document.querySelector('.map'),toggle=w.document.getElementById('motion-toggle');
 const villages=[...scene.querySelectorAll('.map-switch button')];
@@ -103,6 +106,6 @@ api.showPage('settings');assert($('union-settings').hidden);$('configure-api').c
 api.openApp('union');api.showPage('settings');assert(!$('union-settings').hidden);assert($('speed-state').textContent.includes('고속'));$('perfect-only').checked=false;api.showPage('search');$('fill-example').click();api.showPage('settings');$('perfect-only').checked=false;api.showPage('search');submit('union-form');assert.equal($('union-results').querySelectorAll('tbody tr').length,2);pass('Shared settings state, safe API mock and union-specific filtering');
 
 w.close();
-for(const name of ['privacy.html','terms.html']){const x=new JSDOM(fs.readFileSync(path.join(root,name),'utf8'),{runScripts:'outside-only'});x.window.eval(fs.readFileSync(path.join(root,'app.js'),'utf8'));x.window.document.querySelector('.menu-toggle').click();assert.equal(x.window.document.querySelector('.menu-toggle').getAttribute('aria-expanded'),'true');x.window.close();}pass('Shared site navigation works on both guide pages');
+for(const name of ['privacy.html','terms.html']){const x=new JSDOM(fs.readFileSync(path.join(root,name),'utf8'),{runScripts:'outside-only'});x.window.eval(fs.readFileSync(path.join(root,'sky/navigation.js'),'utf8'));x.window.eval(fs.readFileSync(path.join(root,'app.js'),'utf8'));x.window.document.querySelector('.menu-toggle').click();assert.equal(x.window.document.querySelector('.menu-toggle').getAttribute('aria-expanded'),'true');x.window.close();}pass('Shared site navigation works on both guide pages');
 console.log(JSON.stringify({dom_checks:checks.length,checks,scope:'DOM integration and CSS syntax only. Not browser layout or visual QA.'}));
 })().catch(e=>{console.error(e);process.exit(1);});

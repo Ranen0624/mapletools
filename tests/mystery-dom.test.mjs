@@ -288,7 +288,8 @@ test('shared site navigation, exclusion explanation and filter reset are usable 
   const dom=await setup(core.emptySnapshot(),'https://example.test/mystery.html?min=295&max=299&group=eos-helios&job=렌'),d=dom.window.document;
   assert.equal(d.querySelector('header.site-header #main-nav a[aria-current=page]').textContent,'명예의 전당');assert.match(d.querySelector('.scope-explanation').textContent,/API.*현재 착용 전투력.*사냥 세팅.*정확도/s);
   d.getElementById('filter-reset').click();await flush();assert.equal(d.getElementById('min-level').value,'290');assert.equal(d.getElementById('max-level').value,'300');assert.equal(d.getElementById('job').value,'');assert.equal(d.getElementById('world-group').value,'regular');
-  const app=await readFile(new URL('../app.js',import.meta.url),'utf8');dom.window.matchMedia=()=>({matches:true,addEventListener(){}});dom.window.IntersectionObserver=class{observe(){} disconnect(){}};dom.window.eval(app);
+  const app=await readFile(new URL('../app.js',import.meta.url),'utf8');dom.window.matchMedia=()=>({matches:true,addEventListener(){}});dom.window.IntersectionObserver=class{observe(){} disconnect(){}};dom.window.eval(await readFile(new URL('../sky/navigation.js',import.meta.url),'utf8'));
+  dom.window.eval(app);
   const toggle=d.querySelector('.menu-toggle');toggle.click();assert.equal(toggle.getAttribute('aria-expanded'),'true');d.dispatchEvent(new dom.window.KeyboardEvent('keydown',{key:'Escape'}));assert.equal(toggle.getAttribute('aria-expanded'),'false');dom.window.close();
 });
 
