@@ -1,9 +1,9 @@
 const $=s=>document.querySelector(s);
-const stage=$('.map'),layers=$('#layers'),door=$('#door'),action=$('#go');
+const stage=$('.map'),layers=$('#layers'),door=$('#door');
 const choices=[...document.querySelectorAll('.map-switch button')];
 const copy=[
  ['스타포스부터 잠재능력까지','원하는 장비를 착용한 캐릭터를 찾아보세요.'],
- ['최대 여섯 명의 직업과 레벨로','원하는 유니온 챔피언 조합을 찾아보세요.'],
+ ['직업과 레벨을 골라','원하는 유니온 챔피언 조합을 찾아보세요.'],
  ['아이템과 헤어, 성형을 조합해','같은 코디를 입은 캐릭터를 찾아보세요.'],
  ['월드와 직업을 골라','전투력 상위 10명을 확인하세요.']
 ];
@@ -31,8 +31,7 @@ function switchTo(idx,redraw=false){
   sheet.style.setProperty("--panorama", `url("${image.src}")`);
   layers.replaceChildren(sheet);stage.dataset.map=idx;
   layers.dataset.time=dark?'night':'day';
-  action.href=door.href=b.dataset.href;door.setAttribute('aria-label',title+' 포털');door.querySelector('span').textContent=title;
-  action.querySelector('span').textContent=title+(idx===3?' 보기':' 체험');
+  door.href=b.dataset.href;door.setAttribute('aria-label',title+' 포털');door.querySelector('span').textContent=title;
   $('#mission').replaceChildren(copy[idx][0],document.createElement('br'),copy[idx][1]);
   if(old!==-1&&enabled()){
    sheet.animate?.([{opacity:.6,transform:'scale(1.014)'},{opacity:1,transform:'scale(1)'}],{duration:480,easing:'ease-out'});
