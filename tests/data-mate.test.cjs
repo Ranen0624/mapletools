@@ -6,7 +6,8 @@ const {JSDOM}=require('jsdom'),fs=require('fs'),assert=require('node:assert/stri
  w.eval(fs.readFileSync('data-mate.js','utf8'));
  const choose=async file=>{Object.defineProperty($('stats-csv'),'files',{configurable:true,value:[file]});$('stats-csv').dispatchEvent(new w.Event('change'));await new Promise(r=>setTimeout(r,0));};
  const file={name:'actual-results.csv',size:120,arrayBuffer:async()=>new ArrayBuffer(10)};
- assert.equal($('mate-message').querySelectorAll('.mate-line').length,2);assert(!w.document.querySelector('.mate-hint'));assert(!w.document.getElementById('updates'));assert(!w.document.querySelector('.intro-strip'));let greetings=0;$('data-mate').addEventListener('mate-react',e=>{if(e.detail.kind==='greet')greetings++;});$('data-mate').click();assert($('mate-message').textContent.includes('중복'));assert.equal(greetings,1);
+ assert(!w.document.querySelector('#data-mate, #mate-message, .mate-line'));assert(!w.document.querySelector('.mate-hint'));assert(!w.document.getElementById('updates'));assert(!w.document.querySelector('.intro-strip'));
+ assert(!$('data-playground').textContent.includes('집계 도움말'));
  observers[0].fn([{isIntersecting:true}]);assert.equal($('data-playground').dataset.awake,'true');
  await choose(file);assert.equal($('data-playground').getAttribute('aria-busy'),'true');
  workers[0].onmessage({data:{result:{total:3,rows:4,duplicates:1,skipped:0,unknownLevels:0,conflicts:0,job:[['<img src=x onerror=alert(1)>',2],['비숍',1]],world:[['루나',3]],level:[['280–289레벨',3]]}}});
@@ -17,7 +18,7 @@ const {JSDOM}=require('jsdom'),fs=require('fs'),assert=require('node:assert/stri
  await choose({...file,size:5*1024*1024+1});assert($('csv-status').textContent.includes('5MB'));assert.equal(workers.length,2);
  await choose(file);workers[2].onmessage({data:{error:'형식 오류'}});assert.equal($('csv-status').textContent,'형식 오류');assert(!$('data-playground').hasAttribute('aria-busy'));
  let release;await choose({...file,arrayBuffer:()=>new Promise(r=>release=r)});$('csv-clear').click();release(new ArrayBuffer(0));await new Promise(r=>setTimeout(r,0));assert.equal(workers.length,3);
- assert.equal($('csv-chart').children.length,0);assert.equal($('mate-message').querySelectorAll('.mate-line').length,2);const zone=$('csv-drop-zone');
+ assert.equal($('csv-chart').children.length,0);assert(!w.document.querySelector('#data-mate, #mate-message, .mate-line'));const zone=$('csv-drop-zone');
  const drag=(target,type,files=[],types=['Files'])=>{const e=new w.Event(type,{bubbles:true,cancelable:true});Object.defineProperty(e,'dataTransfer',{value:{files,types,dropEffect:'none'}});target.dispatchEvent(e);return e;};
  assert(drag(zone,'dragenter').defaultPrevented);assert(zone.classList.contains('is-dragging'));
  drag($('csv-empty'),'dragenter');drag($('csv-empty'),'dragleave');assert(zone.classList.contains('is-dragging'));drag(zone,'dragleave');assert(!zone.classList.contains('is-dragging'));
@@ -31,5 +32,5 @@ const {JSDOM}=require('jsdom'),fs=require('fs'),assert=require('node:assert/stri
  workers.at(-1).onmessage({data:{result:{total:1,rows:1,duplicates:0,skipped:0,unknownLevels:0,conflicts:0,job:[['아델',1]],world:[['루나',1]],level:[['291',1]]}}});assert.equal($('csv-total').textContent,'1');
  drag(zone,'drop',[{...file,name:'wrong.txt'}]);assert(!$('csv-summary').hidden);assert.equal($('csv-total').textContent,'1');
  $('csv-clear').click();assert($('csv-summary').hidden);assert.equal($('csv-chart').children.length,0);
- dom.window.close();console.log('PASS file drop, nested drag highlight, invalid/multiple/oversize files, outside drops, replacement races and clear');console.log('PASS local CSV load/group/reset, escaped labels, worker cancellation/races, file limits and character reaction');
+ dom.window.close();console.log('PASS file drop, nested drag highlight, invalid/multiple/oversize files, outside drops, replacement races and clear');console.log('PASS local CSV load/group/reset, escaped labels, worker cancellation/races, file limits and compact heading');
 })().catch(e=>{console.error(e);process.exit(1);});

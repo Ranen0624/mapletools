@@ -9,6 +9,8 @@ const homeLink = document.querySelector('#main-nav a[href="index.html"]');
 const featuresLink = document.querySelector('#main-nav a[href="#features"]');
 const features = document.querySelector('#features');
 const header = document.querySelector('#site-header');
+const download = document.querySelector('#download');
+const homeTitle = document.title;
 function highlightSection() {
   const section = features.getBoundingClientRect();
   const toggle = features.previousElementSibling;
@@ -16,6 +18,10 @@ function highlightSection() {
     ? toggle.getBoundingClientRect().top : section.top;
   const edge = header.getBoundingClientRect().bottom + 105;
   const selected = section.height > 0 && start <= edge && section.bottom > edge;
+  const box = download.getBoundingClientRect();
+  const title = selected ? '주요 기능 | 메이플툴즈'
+    : box.top <= edge && box.bottom > edge ? '다운로드 | 메이플툴즈' : homeTitle;
+  if (document.title !== title) document.title = title;
   if (selected === featuresLink.hasAttribute('aria-current')) return;
   (selected ? homeLink : featuresLink).removeAttribute('aria-current');
   (selected ? featuresLink : homeLink).setAttribute('aria-current', selected ? 'location' : 'page');
