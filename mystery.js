@@ -1,3 +1,4 @@
+import {JOBS} from './jobs.js?v=20261213-1';
 import {MIN_LEVEL,MAX_LEVEL,MAX_CSV_BYTES,WORLD_GROUPS,worldGroup,jobExcluded,emptySnapshot,filterRank,parseLocalImport,collectionStatus,snapshotCSV,validDate,ammunitionHoldNotice,AMMUNITION_LIMITATION,AMMUNITION_POLICY,AMMUNITION_ASSUMPTION,SELECTION_POLICY,SELECTION_NOTICE} from './mystery-core.js?v=20261111-v20.1';
 import {loadRankingSource} from './mystery-source.js?v=20261111-v20.1';
 import {loadCharacterDetail} from './mystery-details.js?v=20261111-v20.1';
@@ -6,7 +7,8 @@ let downloadURLs=[];
 let snapshot=emptySnapshot(),local=false,failure='',busy=false,importVersion=0;
 let currentRanked=[],profileIndex=-1,detailVersion=0,profileTrigger=null;
 let localSnapshots=[];
-const jobs=['아델','히어로','팔라딘','다크나이트','소울마스터','미하일','아란','블래스터','데몬슬레이어','데몬어벤져','카이저','제로','렌','비숍','아크메이지(불,독)','아크메이지(썬,콜)','플레임위자드','에반','루미너스','배틀메이지','키네시스','일리움','라라','보우마스터','신궁','패스파인더','윈드브레이커','메르세데스','와일드헌터','카인','나이트로드','섀도어','듀얼블레이더','나이트워커','팬텀','카데나','호영','칼리','바이퍼','캡틴','캐논마스터','스트라이커','은월','메카닉','엔젤릭버스터','아크','제논'];
+const jobs=JOBS.filter(name=>!jobExcluded(name));
+$('mystery-job-list').replaceChildren(...jobs.map(name=>new Option(name,name)));
 function el(tag,className='',text='') { const n=document.createElement(tag); n.className=className; n.textContent=text; return n; }
 function options() { return {min:$('min-level').value,max:$('max-level').value,job:$('job').value.trim(),group:$('world-group').value,world:$('world').value,date:$('data-date').value}; }
 function urlFor(o) { const u=new URL(location.href); u.search=''; for(const [k,v] of Object.entries(o)) if(v) u.searchParams.set(k,v); return u; }
@@ -16,7 +18,6 @@ function addDataOptions() {
   if(selected&&!dates.includes(selected)) $('data-date').add(new Option(selected+(snapshot.uncollectedDate?' · 미수집':''),selected));
   $('data-date').value=selected;
 
-  $('mystery-job-list').replaceChildren(...[...new Set([...jobs,...(snapshot.availableJobs||[]),...snapshot.characters.map(r=>r.job)])].filter(j=>!jobExcluded(j)).sort((a,b)=>a.localeCompare(b,'ko')).map(n=>new Option(n,n)));
   updateWorlds();
 }
 function updateWorlds() {
@@ -128,7 +129,10 @@ const params=new URL(location.href).searchParams;
 for(const [key,id] of [['min','min-level'],['max','max-level'],['job','job'],['group','world-group'],['world','world'],['date','data-date']]) {
   const value=params.get(key); if(!value) continue;
   if(id==='data-date'&&validDate(value)) { $(id).add(new Option(value,value)); $(id).value=value; }
-  else if(id==='job') $(id).value=value.slice(0,50);
+  else if(id==='job') {
+    if(jobs.includes(value)||jobExcluded(value)) $(id).value=value;
+    else $('feedback').textContent='목록에 없는 직업이라 전체 직업으로 표시합니다.';
+  }
   else if([...$(id).options].some(o=>o.value===value)) $(id).value=value;
   else if(key==='world'&&value.length<=100) { $(id).add(new Option(value,value)); $(id).value=value; }
   else $('feedback').textContent='링크의 잘못된 조건을 기본 범위로 바꿨습니다. 최소 레벨은 290입니다.';
@@ -137,7 +141,12 @@ if(!params.has('group')&&$('world').value) $('world-group').value=worldGroup($('
 if(Number($('min-level').value)>Number($('max-level').value)) { $('min-level').value=String(MIN_LEVEL); $('max-level').value=String(MAX_LEVEL); $('feedback').textContent='링크의 레벨 범위가 올바르지 않아 290~300으로 표시합니다.'; }
 addDataOptions();
 $('world-group').addEventListener('change',updateWorlds);
-$('mystery-form').addEventListener('submit',async e=>{ e.preventDefault(); $('feedback').textContent=''; if(jobExcluded(options().job)) {render();return;} try { filterRank([],options()); } catch(err) { $('feedback').textContent=err.message; return; } const ok=local?render():await loadPublic(); if(ok) { history.replaceState(null,'',urlFor(options())); $('feedback').textContent='검색 조건을 적용했습니다.'; } });
+$('mystery-form').addEventListener('submit',async e=>{ e.preventDefault(); $('feedback').textContent=''; if(jobExcluded(options().job)) {render();return;}
+  if(options().job && !jobs.includes(options().job)) {
+    $('feedback').textContent='6차 전직이 가능한 직업을 목록에서 선택해 주세요.';
+    $('job').focus(); return;
+  }
+  try { filterRank([],options()); } catch(err) { $('feedback').textContent=err.message; return; } const ok=local?render():await loadPublic(); if(ok) { history.replaceState(null,'',urlFor(options())); $('feedback').textContent='검색 조건을 적용했습니다.'; } });
 $('filter-reset').addEventListener('click',async()=>{
   $('min-level').value=String(MIN_LEVEL);$('max-level').value=String(MAX_LEVEL);$('job').value='';$('world-group').value='regular';$('world').value='';$('data-date').value='';updateWorlds();
   $('share-fallback').hidden=true;$('feedback').textContent='';

@@ -1,7 +1,7 @@
 // Fictional fixtures and small local predicates for the website demo.
 // This module is not the desktop combat engine and never requests game data.
 export const WORLDS=['루나','스카니아','크로아','에오스','핼리오스'];
-export const GROUPS={전사:['아델','히어로','팔라딘','다크나이트','소울마스터','미하일','아란','블래스터','데몬슬레이어','데몬어벤져','카이저','제로','렌'],마법사:['비숍','아크메이지(불,독)','아크메이지(썬,콜)','플레임위자드','에반','루미너스','배틀메이지','키네시스','일리움','라라'],궁수:['보우마스터','신궁','패스파인더','윈드브레이커','메르세데스','와일드헌터','카인'],도적:['나이트로드','섀도어','듀얼블레이더','나이트워커','팬텀','카데나','호영','칼리'],해적:['바이퍼','캡틴','캐논마스터','스트라이커','은월','메카닉','엔젤릭버스터','아크','제논']};
+export {JOBS,GROUPS} from './jobs.js?v=20261213-1';
 const base={stars:22,totalStars:360,arcane:1350,authentic:660,union:9500,artifact:55,guild:'별빛길드',year:2018,liberation:'제네시스 해방',access:'최근 7일 접속',hexa:'마스터리 코어',hexaLevel:30,erda:100,fragments:12000,scissors:5,exceptional:0,soul:'위대한 루시드',scroll:81,potential:[{family:'STR',unit:'%',value:12},{family:'STR',unit:'%',value:9},{family:'STR',unit:'%',value:9}],additional:[{family:'공격력',unit:'%',value:12},{family:'STR',unit:'%',value:9},{family:'STR',unit:'%',value:6}],flame:{STR:150},preset:1,potentialGrade:'레전드리',additionalGrade:'레전드리',soulAmp:3,soulActive:'활성',soulAttack:15,soulMagic:0,soulOption:'공격력 +3%',soulGrade:'유니크',soulPotential:['공격력 +3%','STR +10','HP +100'],statErda:10,statFragments:150,statFragmentMin:100,statFragmentMax:200,scrollOptions:{Str:50,Dex:0,Int:0,Luk:0,Magic:0,Hp:0,Mp:0,Armor:0,Speed:0,Jump:0}};
 export const EQUIPMENT=[
  {...base,id:1,name:'별빛아델',world:'루나',job:'아델',level:291,combat:340000000,item:'제네시스 튜너'},

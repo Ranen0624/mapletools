@@ -1,6 +1,6 @@
 import {bindDemoSettings} from './shared-demo-settings.js?v=ui-2267-1';
-import {WORLDS,GROUPS,EQUIPMENT,CHAMPIONS,TIMELINE,parseNumber,validateRange,searchEquipment,searchUnion,statistics,csv} from './demo-engine.js?v=ui-2267-1';
-const $=id=>document.getElementById(id),allJobs=Object.values(GROUPS).flat(),form=$('search-form');
+import {WORLDS,GROUPS,JOBS,EQUIPMENT,CHAMPIONS,TIMELINE,parseNumber,validateRange,searchEquipment,searchUnion,statistics,csv} from './demo-engine.js?v=20261213-1';
+const $=id=>document.getElementById(id),allJobs=JOBS,form=$('search-form');
 // Join the portrait targets to the cards, including their upward hover motion.
 const homeGallery=$('pc-home'),portraitTargets=document.querySelector('.home-portrait-actions'),homeCards=document.querySelector('.home-apps');
 function joinHomeHoverTargets(){

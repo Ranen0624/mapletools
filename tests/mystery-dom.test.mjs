@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {JSDOM} from 'jsdom';
+import {JOBS,GROUPS} from '../jobs.js';
 import * as core from '../mystery-core.js';
 const html=await readFile(new URL('../mystery.html',import.meta.url),'utf8');
 const code=(await readFile(new URL('../mystery.js',import.meta.url),'utf8')).replace(/^import .*;\r?\n/gm,'');
@@ -9,7 +10,7 @@ const flush=()=>new Promise(r=>setTimeout(r,0));
 const row=(n=0,extra={})=>({name:'검증전용'+n,world:'루나',job:'아델',level:290+Math.min(n,10),combat:100+n,observedAt:'2026-10-19',...extra});
 async function setup(source=core.emptySnapshot(),url='https://example.test/mystery.html',detail=async()=>null) {
   const dom=new JSDOM(html,{url,runScripts:'outside-only'}),w=dom.window;
-  Object.assign(w,core,{TextDecoder,loadCharacterDetail:detail,loadRankingSource:async options=>{if(source instanceof Error) throw source;return typeof source==='function'?source(options):source;}});
+  Object.assign(w,core,{JOBS,TextDecoder,loadCharacterDetail:detail,loadRankingSource:async options=>{if(source instanceof Error) throw source;return typeof source==='function'?source(options):source;}});
   const dialog=w.document.getElementById('outfit-dialog');dialog.showModal=()=>dialog.open=true;dialog.close=()=>{dialog.open=false;dialog.dispatchEvent(new w.Event('close'));};
   w.eval(code); await flush(); return dom;
 }
@@ -319,3 +320,22 @@ test('partial API-only ranks disclose champion failure and unknown training gear
   assert.match(d.getElementById('profile-power').textContent,/100/);
   dom.window.close();
  });
+
+test('only final job names appear in KMS release order across sources and links', async()=>{
+  const s=core.prepareSnapshot([row(0,{job:'매지션'}),row(1,{job:'루미너스'})]);
+  const dom=await setup({...s,availableJobs:['초보자','시티즌','레테','렌']},'https://example.test/mystery.html?min=294&max=297&job=루미너스&group=regular');
+  const d=dom.window.document, w=dom.window;
+  const names=()=>[...d.querySelectorAll('#mystery-job-list option')].map(o=>o.value);
+  assert.equal(d.getElementById('job').value,'루미너스');
+  assert.equal(names().length,46);
+  assert.deepEqual(names().slice(0,6),['히어로','팔라딘','다크나이트','아크메이지(불,독)','아크메이지(썬,콜)','비숍']);
+  assert.deepEqual(names().slice(-6),['아델','카인','라라','칼리','렌','레테']);
+  assert.deepEqual(names(),JOBS.filter(j=>!core.jobExcluded(j)));
+  assert.equal(new Set(Object.values(GROUPS).flat()).size,48);
+  assert.equal(GROUPS.마법사.at(-1),'레테');
+  d.getElementById('job').value='매지션';
+  d.getElementById('mystery-form').dispatchEvent(new w.Event('submit',{cancelable:true}));await flush();
+  assert.match(d.getElementById('feedback').textContent,/6차/);
+  d.getElementById('filter-reset').click();await flush();
+  assert.deepEqual(names(),JOBS.filter(j=>!core.jobExcluded(j))); dom.window.close();
+});

@@ -1,14 +1,15 @@
 import {bindPicker,stage,catalogReady} from './coordi-picker.js?v=motion-1';
 import {bindDemoSettings} from './shared-demo-settings.js?v=release-203';
-import {GROUPS} from './demo-engine.js?v=release-203';
+import {JOBS,GROUPS} from './jobs.js?v=20261213-1';
 import {COORDI_CHARACTERS,SAMPLE_DATE,searchCoordi,coordiCsv} from './coordi-engine.js?v=release-203';
 const $=id=>document.getElementById(id),form=$('coordi-form'),field=name=>form.elements.namedItem(name);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let results=[],selected=null,logs=[],lastButton=null;
 if(window.self!==window.top||new URLSearchParams(location.search).get('embedded')==='1')document.documentElement.classList.add('is-embedded');
 for(const group of Object.keys(GROUPS))$('coordi-group').add(new Option(group,group));
-function updateJobs(){$('coordi-job').innerHTML='<option value="">전체</option>';for(const job of GROUPS[field('group').value]||[])$('coordi-job').add(new Option(job,job));}
+function updateJobs(){$('coordi-job').innerHTML='<option value="">전체</option>';for(const job of GROUPS[field('group').value]||JOBS)$('coordi-job').add(new Option(job,job));}
 $('coordi-group').addEventListener('change',updateJobs);
+updateJobs();
 const names=[...new Set(COORDI_CHARACTERS.flatMap(c=>c.configs.flatMap(conf=>conf.items.map(i=>i.aliases[0]))))];
 for(const name of names){const b=document.createElement('button');b.type='button';b.textContent='+ '+name;b.addEventListener('click',()=>{field('query').value+=(field('query').value.trim()?', ':'')+name;field('query').focus();refreshPicker();});$('coordi-samples').append(b);}
 const refreshPicker=bindPicker(field('query'));
