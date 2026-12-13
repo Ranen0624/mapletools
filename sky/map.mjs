@@ -21,7 +21,7 @@ function switchTo(idx,redraw=false){
  const token=++version;
  const dark=document.documentElement.dataset.time==='night';
  if(idx===active&&!redraw&&layers.dataset.time===(dark?'night':'day')){schedule();return}
- const image=new Image();image.alt='';image.fetchPriority='high';
+ const image=new Image();image.alt='';image.draggable=false;image.fetchPriority='high';
  const sheet=document.createElement('div');sheet.className='sheet';sheet.append(image);
  image.onload=()=>{
   if(token!==version)return;
