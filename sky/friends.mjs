@@ -328,7 +328,7 @@ function mount(){
        c.scale(p.dir*scale*width,scale*height)
        draw(i,walk,air,wave,(t+i*.76)%3.8<.125,air>.64||laugh>0,p)
      })
-     if(laugh)giggle(x,floor-bob-38*(scale-1),laugh)
+     if(laugh&&air<.05)giggle(x,floor-bob-38*(scale-1),laugh)
      else if(air>.3)for(const j of [-1,1])star(x+scale*j*(24+clamp(u)*6),floor-bob-scale*(j===1?34:13)+clamp(u)*8,air*(j===1?1.05:.72),j===1?'#fff8a9':'#fff')
    }
    effects(ground)
@@ -350,12 +350,13 @@ function mount(){
    baseY=theatre.offsetTop/unit
    artHeight=theatre.clientHeight/unit
    controlTop=controls.offsetTop/unit
-   const island=(theatre.offsetLeft+theatre.clientWidth*.48)/unit
    const left=stage.getBoundingClientRect().left
-   const startX=small?width*.23:max(476,(lastLink.getBoundingClientRect().right-left)/unit+56)
+   const rightEdge=(lastLink.getBoundingClientRect().right-left)/unit
+   const island=max((theatre.offsetLeft+theatre.clientWidth*.48)/unit,small?0:rightEdge+65)
+   const startX=small?width*.23:max(476,rightEdge+56)
    const endX=small?width*.60:startX+235
    const span=small?width*.18:137
-   const gap=(first.getBoundingClientRect().left-left)/unit
+   const gap=w<760?76:(first.getBoundingClientRect().left-left)/unit
    pets[0].size=!small&&gap<92 ? .78 : .94
    const routes=[
      small?[42,width*.135]:[34,max(34,gap-48)],
