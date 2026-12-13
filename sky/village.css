@@ -131,6 +131,12 @@
   #home .scene-controls { bottom: 10px; right: 16px }
 }
 
+/* Repeated clicks in the village must not select the artwork or lettering. */
+#home, #home * {
+  -webkit-user-select:none;
+  user-select:none;
+}
+#home img { -webkit-user-drag:none }
 #home .village-friends { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
 @media(max-width:520px) {
   .pocket-ready #home.map .scene-controls { bottom:2px }
@@ -141,7 +147,7 @@
   position:absolute; top:0; left:0; border:0; background:transparent;
   padding:0; margin:0; min-width:28px; min-height:28px; border-radius:50%;
   cursor:pointer; transition:none; touch-action:pan-y pinch-zoom;
-  -webkit-tap-highlight-color:transparent; user-select:none;
+  -webkit-tap-highlight-color:transparent;
 }
 #home .friend-hit:focus-visible {
   outline:2px solid #fff; outline-offset:2px; box-shadow:0 0 0 5px #823908;

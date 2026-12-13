@@ -87,6 +87,7 @@ assert.equal(scene.querySelector('#go').getAttribute('href'),'demo.html');
 assert.equal(scene.querySelector('.choose a:last-child').getAttribute('href'),'#download');
 const load=()=>{
   imgs.at(-1).onload();
+  assert.equal(scene.querySelector('.sheet img').draggable,false);
   assert.deepEqual(fixedBanner(),initialBanner);
   assert.equal(scene.querySelector('#door').getAttribute('href'),villages[Number(scene.dataset.map)].dataset.href);
 };
