@@ -7,11 +7,12 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
    await p.setViewportSize({width,height});
    const metrics=[];
    for(const url of ['demo.html?app=detailed','demo.html?app=union','coordi.html']){
-    await p.goto(base+url);await p.waitForFunction(()=>[...document.images].filter(i=>i.closest('.pc-sidebar,.coordi-art')).every(i=>i.complete&&i.naturalWidth));
-    metrics.push(await p.evaluate(()=>{const header=document.querySelector('.pc-titlebar').getBoundingClientRect(),footer=document.querySelector('.pc-status').getBoundingClientRect(),side=document.querySelector('.pc-sidebar,.coordi-art').getBoundingClientRect();return {header:header.height,footerBottom:footer.bottom,sidebar:side.width,overflow:document.documentElement.scrollWidth-innerWidth};}));
+    await p.goto(base+url);await p.locator('.pc-titlebar').waitFor();
+    assert.equal(await p.locator('.pc-sidebar,.coordi-art').count(),0);
+    metrics.push(await p.evaluate(()=>{const header=document.querySelector('.pc-titlebar').getBoundingClientRect(),footer=document.querySelector('.pc-status').getBoundingClientRect();return {header:header.height,footerBottom:footer.bottom,overflow:document.documentElement.scrollWidth-innerWidth};}));
    }
    assert(metrics.every(x=>x.overflow===0));
-   if(width>900){assert.equal(metrics[0].sidebar,metrics[2].sidebar);assert.equal(metrics[0].header,metrics[2].header);assert(Math.abs(metrics[0].footerBottom-metrics[2].footerBottom)<3);}
+   if(width>900){assert.equal(metrics[0].header,metrics[2].header);assert(Math.abs(metrics[0].footerBottom-metrics[2].footerBottom)<3);}
    for(const page of ['settings','logs','help','search']){await p.click('#module-nav [data-page='+page+']');assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);}
    if(width===1536){await p.screenshot({path:'tests/evidence/hero-coordi-ui-2265.png'});}
    sizes.push({width,height,metrics});
