@@ -1,7 +1,7 @@
 /* Shared compact footer. The notice itself stays with the original fonts. */
 footer.village-end{margin:0;--sky:#101d36}
 .daylight footer.village-end{--sky:#f0f7fa}
-.village-end .town-credits{padding:15px 0 8px;gap:10px clamp(16px,3vw,40px);grid-template-columns:minmax(251px,.85fr) minmax(0,2fr) auto;align-items:center}
+.village-end .town-credits{padding:15px 0;gap:10px clamp(16px,3vw,40px);grid-template-columns:minmax(251px,.85fr) minmax(0,2fr) auto;align-items:center}
 .village-end .town-owner{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center}
 .village-end .town-owner .maple-brand{margin:0}
 html[data-time] .village-end .town-owner .maple-brand span{font-size:21px}
@@ -11,10 +11,9 @@ html[data-time] .village-end .town-owner small{grid-area:1/2;margin:0;white-spac
 .village-end .town-notice nav{display:flex;gap:0 18px;margin:0 0 3px;border:none;padding:0}
 .village-end .town-notice nav a{font-size:14px;min-height:28px}
 html[data-time] footer.village-end :is(p,small){font-size:12px;line-height:1.56;margin:0}
-.village-end .town-up{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.village-end .town-up{display:flex;flex-direction:column;gap:6px;align-items:stretch}
 .village-end .town-up a{min-height:34px;padding:5px 12px}
-body .village-end .hills{height:clamp(44px,4.5vw,70px);background-size:100% auto;background-position:center 99%;mask-image:linear-gradient(transparent,#000 68%)}
-body .village-end .shared-motion-toggle{right:1.5%;bottom:7px;font-size:12px;min-height:29px;padding:4px 10px}
+.village-end .town-up .shared-motion-toggle{position:static;font-size:12px;min-height:32px;padding:4px 10px}
 @media(max-width:1020px){
  .village-end .town-notice{grid-column:2}
  .village-end .town-up{grid-row:auto;grid-column:auto}
@@ -28,14 +27,12 @@ body .village-end .shared-motion-toggle{right:1.5%;bottom:7px;font-size:12px;min
  .village-end .town-notice nav{gap:4px 18px}
 }
 @media(max-width:740px){
- .village-end .town-credits{display:block;padding:16px 0 6px}
+ .village-end .town-credits{padding:12px 0}
  .village-end .town-owner{display:grid;grid-template-columns:auto 1fr;column-gap:8px}
  .village-end .town-owner p{margin-top:4px}
- .village-end .town-up{top:14px}
  .village-end .town-up a{font-size:12px;gap:4px;padding:5px 9px}
  .village-end .town-notice nav{margin:6px 0 5px;gap:0 15px}
  .village-end .town-notice nav a{font-size:13px;min-height:32px}
- body .village-end .hills{height:43px;background-size:max(100%,540px) auto;background-position:center bottom}
 }
 @media(max-width:400px){
  .village-end .town-owner{display:flex;flex-wrap:wrap;gap:7px}

@@ -83,7 +83,6 @@ body :is(.fold-key,.pocket-launch,.pocket-date,.pocket-note,.pocket-os){display:
  .hall.pocket-ready .wrap .lower-ranks{margin-top:20px}
  .hall.pocket-ready .wrap .ceremony-spot.uncollected{cursor:auto;min-height:105px;display:flex}
  html[data-time] .village-end .town-credits{padding-top:12px}
- .village-end .town-up{top:10px}
  html[data-time] footer.village-end .town-notice p{font-size:12px;line-height:1.48}
  .village-end .town-notice .font-rights{margin-block:0}
  .village-end .town-owner{display:flex;flex-wrap:wrap;gap:4px 10px}
@@ -111,9 +110,6 @@ body :is(.fold-key,.pocket-launch,.pocket-date,.pocket-note,.pocket-os){display:
  .hall.pocket-ready .wrap #rank-rows tr td:nth-child(4){text-align:center}
  .pocket-ready .village-end .town-notice nav{margin:2px 0;gap:0 15px}
  .pocket-ready .village-end .town-notice nav a{font-size:13px}
- .pocket-ready .village-end .town-credits{padding-bottom:0}
- .pocket-ready .village-end .hills{height:39px}
- .pocket-ready .village-end .shared-motion-toggle{bottom:4px}
  .pocket-ready .village-end .town-owner{gap:0 9px}
  .pocket-ready .village-end .town-owner .maple-brand{margin:0 0 4px}
  .pocket-ready .village-end .town-notice p:last-child{text-wrap:balance}

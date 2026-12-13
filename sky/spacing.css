@@ -179,10 +179,6 @@ html[data-time] .village-end small{font-size:12px;margin-top:3px}
 .village-end nav a:hover{color:var(--link);text-decoration:underline;text-underline-offset:4px}
 .town-up a,.village-end .shared-motion-toggle{display:inline-flex;justify-content:center;gap:6px;align-items:center;border-radius:22px;background:var(--endbtn);border:1px solid var(--border);padding:7px 14px;font-size:13px;color:var(--fg);white-space:nowrap}
 .town-up a:hover,.village-end .shared-motion-toggle:hover{color:var(--link);border-color:currentColor}
-.village-end .shared-motion-toggle{position:absolute;right:max(calc((100% - var(--max))/2),25px);bottom:12px;color:white;background:#142038d9;border-color:#ffffff88;z-index:2}
-.village-end .shared-motion-toggle:hover{color:#ffdc89}
-.hills{height:clamp(135px,15.75vw,340px);background:url(hills-night.webp) center bottom/100% auto no-repeat;mask-image:linear-gradient(transparent,#000 33%);pointer-events:none}
-.daylight .hills{background-image:url(hills-day.webp);height:clamp(142px,18.8vw,390px);mask-image:linear-gradient(transparent,#000 31%)}
 @media(max-width:1020px){
  .village-end .town-credits{grid-template-columns:1fr auto;gap:15px 10px}
  .village-end .town-notice{grid-column:1/-1}
@@ -190,15 +186,12 @@ html[data-time] .village-end small{font-size:12px;margin-top:3px}
  .village-end .town-notice nav{margin-bottom:6px}
 }
 @media(max-width:740px){
- .hills,.daylight .hills{background-size:auto 182%;background-position:72% bottom;height:130px}
- .village-end .town-credits{display:block;position:relative;padding-top:22px}
- .village-end .town-up{position:absolute;top:22px;right:0}
+ .village-end .town-credits{padding-top:22px}
  .town-up a{padding:6px 10px}
  .village-end .town-notice nav{gap:0 14px;margin:13px 0 9px}
  .village-end .town-notice nav a{font-size:14px}
  html[data-time] .village-end :is(small,p){font-size:12px}
  .village-end .town-notice p+p{margin-top:5px}
- .village-end .shared-motion-toggle{right:12px}
 }
 @media(max-width:440px){
  .village-end .town-notice nav{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;border-block:1px solid var(--border);padding-block:6px}
@@ -209,7 +202,6 @@ html[data-time] .village-end small{font-size:12px;margin-top:3px}
  #android .android-art{overflow:clip;padding-block:25px}
  #android .android-specs>div{gap:6px}
 }
-@media(min-width:2180px){.hills,.daylight .hills{background-size:100% 184%}}
 @media(max-width:740px){
  html[data-time] #features .feature-nav{gap:5px;min-width:0;padding:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
  html[data-time] #features .feature-nav button{padding:9px 5px;min-height:44px;font-size:14px;line-height:1.4;min-width:0}

@@ -101,7 +101,7 @@
   }
   #home .theatre {
     left: auto;
-    right: -12px;
+    right: 6px;
     width: min(calc(100% + 24px), calc(var(--scene-height) * 3.024));
   }
   #home .sheet::before {
@@ -113,7 +113,16 @@
     background: var(--panorama) left top / 417% 100% no-repeat;
     mask-image: linear-gradient(to right, black 85%, transparent);
   }
-  #home .map-info { top: 47%; width: max(45%, 310px); left: 3% }
+  /* Carry the outermost scenery past the edge during the 5px parallax drift. */
+  #home .sheet::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 calc(100% - 1px);
+    width: 14px;
+    background: var(--panorama) right center / calc(var(--scene-height) * 11) 100% no-repeat;
+    transform: scaleX(-1);
+  }
+  #home .map-info { top: 47%; width: max(45%, 310px); left: 1.8% }
   #home .map-info h1 { font-size: clamp(45px, 4.4vw, 56px) }
   #home #mission { font-size: clamp(15px, 1.4vw, 17px); line-height: 1.45; min-height: 2.9em; margin: 11px 0 14px }
   #home .choose a { font-size: clamp(14px, 1.3vw, 16px); height: 44px; padding-inline: clamp(12px, 1.4vw, 18px) }
