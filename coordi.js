@@ -15,6 +15,7 @@ for(const name of names){const b=document.createElement('button');b.type='button
 const refreshPicker=bindPicker(field('query'));
 function status(text){$('coordi-status').textContent=text;}
 function showPage(page){
+ document.documentElement.dataset.trialPage=page;document.querySelector('.demo-main').scrollTop=0;
  const resultPage=page==='results'||page==='logs';
  for(const key of ['search','results','settings','help'])$('coordi-'+key+'-page').hidden=key==='results'?!resultPage:key!==page;
  document.querySelectorAll('[data-page]').forEach(b=>{if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
@@ -23,7 +24,7 @@ function showPage(page){
 }
 function tab(log=false){showPage(log?'logs':'results');}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-bindDemoSettings({status,navigate:key=>{if(key==='coordi')showPage('search');else location.href='demo.html?app='+key+'&v=release-203';}});
+bindDemoSettings({status,navigate:key=>{if(key==='coordi')showPage('search');else location.href='demo.html?app='+key;}});
 function itemsHtml(items){return '<ul class="item-list">'+items.map(i=>`<li><span>${esc(i.part)}</span><b>${esc(i.name)}</b></li>`).join('')+'</ul>';}
 function source(conf){return conf.label+(conf.current?' · 사용중':'');}
 function selectRow(index){selected=results[index];const r=selected;if(!r)return;document.querySelectorAll('#coordi-rows tr').forEach((tr,i)=>tr.setAttribute('aria-selected',String(i===index)));
@@ -36,7 +37,10 @@ $('coordi-detail-close').addEventListener('click',()=>window.MapleMotion?window.
 function render(){
  $('coordi-count').textContent=results.length+'명';$('coordi-export').disabled=!results.length;
  $('coordi-rows').innerHTML=results.map((r,i)=>`<tr aria-selected="false"><td><button type="button" data-result="${i}">${esc(r.name)}</button></td><td>${esc(r.world)}</td><td>${r.level}</td><td>${esc(r.job)}</td><td>${r.matches.map(c=>esc(source(c))).join('<br>')}</td><td>${r.chosen.items.length}</td><td>${r.chosen.label.startsWith('추가')?'추가 외형':'기본 외형'}</td><td>${esc(r.chosen.items.map(i=>i.name).join(' · '))}</td></tr>`).join('');
- for(const b of document.querySelectorAll('[data-result]')){b.addEventListener('click',()=>selectRow(Number(b.dataset.result)));b.closest('tr').addEventListener('dblclick',()=>{selectRow(Number(b.dataset.result));openDetail();});}
+ for(const b of document.querySelectorAll('[data-result]')){b.closest('tr').addEventListener('click',()=>{
+    selectRow(Number(b.dataset.result));
+    if(window.matchMedia?.('(max-width: 655px)').matches)$('coordi-preview').scrollIntoView?.({block:'nearest'});
+  });b.closest('tr').addEventListener('dblclick',()=>{selectRow(Number(b.dataset.result));openDetail();});}
  $('coordi-empty').hidden=!!results.length;$('coordi-empty').textContent='이 조건과 일치하는 가상 캐릭터가 없어요. 이름이나 검색 방식을 바꿔 보세요.';
  $('coordi-preview').innerHTML='<h2>선택 결과 미리보기</h2><p class="hint">결과에서 캐릭터를 선택하면 일치한 코디 구성을 볼 수 있어요.</p>';
 }
