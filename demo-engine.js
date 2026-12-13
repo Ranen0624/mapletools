@@ -14,7 +14,7 @@ export const EQUIPMENT=[
  {...base,id:8,name:'숲의영웅',world:'핼리오스',job:'히어로',level:298,combat:620000000,item:'데스티니 투핸드소드',liberation:'데스티니 1차 해방',guild:'숲속길드',year:2012}
 ];
 export const CHAMPIONS=[
- {name:'별빛아델',world:'루나',job:'아델',level:291,members:[{job:'아델',level:291},{job:'비숍',level:280},{job:'나이트로드',level:275},{job:'메르세데스',level:260},{job:'은월',level:260},{job:'제로',level:250}]},
+ {name:'별빛아델',world:'루나',job:'아델',level:291,members:[{job:'아델',level:291},{job:'비숍',level:280},{job:'나이트로드',level:275}]},
  {name:'달빛여행',world:'스카니아',job:'아델',level:292,members:[{job:'아델',level:292},{job:'비숍',level:280},{job:'히어로',level:275}]},
  {name:'반짝조합',world:'크로아',job:'아델',level:291,members:[{job:'아델',level:291},{job:'비숍',level:280},{job:'히어로',level:270}]}
 ];
@@ -62,7 +62,8 @@ export function searchEquipment(filters,data=EQUIPMENT){
  });
 }
 export function searchUnion(requests,{world='',worldType='',perfect=true}={},data=CHAMPIONS){
- if(requests.length<2||requests.length>6)throw Error('조합 조건을 2~6개 입력하세요.');
+ if(requests.length<2)throw Error('두 캐릭터 이상의 직업과 레벨을 입력해 주세요.');
+ if(requests.length>6)throw Error('입력 가능한 조합 조건 수를 초과했습니다.');
  for(const r of requests)if(!r.job||!Number.isInteger(r.level)||r.level<1||r.level>300)throw Error('유니온 직업과 1~300 레벨을 함께 입력하세요.');
  const main=requests.reduce((a,b)=>a.level>=b.level?a:b);
  return data.filter(r=>(!world||r.world===world)&&(!worldType||(worldType==='special')===['에오스','핼리오스'].includes(r.world))&&r.job===main.job&&r.level===main.level).map(r=>{

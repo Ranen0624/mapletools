@@ -59,12 +59,25 @@ w.setTimeout=(fn,ms)=>{timers.set(++next,{fn,ms});return next;};w.clearTimeout=i
 w.eval(fs.readFileSync('ui-motion.js','utf8'));
 w.document.documentElement.dataset.time='day';
 w.eval(fs.readFileSync('sky/map.mjs','utf8'));
-const load=()=>imgs.at(-1).onload();
+const fixedBanner=()=>[...scene.querySelectorAll('.map-info h1, .choose a')].map(el=>el.outerHTML);
+const initialBanner=fixedBanner();
+assert.equal(scene.querySelector('#go').textContent.trim(),'웹 체험하기');
+assert.equal(scene.querySelector('#go').getAttribute('href'),'demo.html');
+assert.equal(scene.querySelector('.choose a:last-child').getAttribute('href'),'#download');
+const load=()=>{
+  imgs.at(-1).onload();
+  assert.deepEqual(fixedBanner(),initialBanner);
+  assert.equal(scene.querySelector('#door').getAttribute('href'),villages[Number(scene.dataset.map)].dataset.href);
+};
 const scheduled=()=>[...timers.values()].find(t=>t.ms===10000);
 load();assert.equal(scene.dataset.map,'0');assert(scheduled());
 scheduled().fn();load();assert.equal(scene.dataset.map,'1');
+assert.doesNotMatch(scene.querySelector('#mission').textContent,/여섯|6명/);
+villages[2].click();load();assert.equal(scene.dataset.map,'2');
+villages[1].click();load();
 villages[2].click();const stale=imgs.at(-1);villages[3].click();load();stale.onload();
-assert.equal(scene.dataset.map,'3');assert.equal(scene.querySelector('#go').getAttribute('href'),'mystery.html');
+assert.equal(scene.dataset.map,'3');assert.equal(scene.querySelector('#door').getAttribute('href'),'mystery.html');
+assert.deepEqual(fixedBanner(),initialBanner);
 assert.equal(villages.filter(b=>b.getAttribute('aria-pressed')==='true').length,1);
 w.document.documentElement.dataset.time='night';w.dispatchEvent(new w.Event('mt-time'));load();
 assert.match(imgs.at(-1).src,/v3-night.webp$/);
