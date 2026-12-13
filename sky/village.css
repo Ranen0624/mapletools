@@ -31,12 +31,11 @@
  [data-time=night] .map:after{display:none}
  .map-info{left:0;top:25%}.map-info h1{font-size:clamp(48px,10.5vw,70px)}
  .map-info p{margin:14px 0}
- .theatre{width:clamp(735px,149vw,1040px);height:clamp(244px,49vw,345px);right:min(calc(50% - clamp(220.5px,44.7vw,312px)),calc(100% - 435px))}
+ .theatre{width:clamp(735px,149vw,1040px);height:clamp(244px,49vw,345px);right:min(-8px,calc(100% - 435px))}
  #layers{mask-image:linear-gradient(transparent,#000 13%)}[data-time=night] .map{background:linear-gradient(#172967,#193477 50%,#38568c)}
  .map .motion-toggle{bottom:8px}
  #sign b{font-size:20px;-webkit-text-stroke-width:3px}
  .map .theatre a span{font-size:12px}
- .map[data-map="3"] .theatre{margin-right:clamp(0px,100vw - 420px,4vw)}
  .map .weather i{top:0}
 }
 @media(prefers-reduced-motion:reduce){.map .weather:after{animation:none}.theatre{transition:none}}
@@ -89,3 +88,35 @@
 .daylight.changelog main :is(a,.meta b,.meta span){color:#943e13}
 .daylight.changelog main :is(article,#android article,.notice){background:#fff;border-color:#dae2ee}
 .daylight.changelog main nav a{border-color:#dfcaae;background:#fff9ec}
+
+/* Align the map with the header and feature grid. Extend only the sky behind the title. */
+@media (min-width: 741px) {
+  #home.map {
+    container-type: inline-size;
+    --scene-height: clamp(264px, 24vw, 300px);
+    width: min(var(--site-width), 100% - 2 * var(--edge-space));
+    height: var(--scene-height);
+    margin: 24px auto 0;
+    border-radius: 22px;
+  }
+  #home .theatre {
+    left: auto;
+    right: -12px;
+    width: min(calc(100% + 24px), calc(var(--scene-height) * 3.024));
+  }
+  #home .sheet::before {
+    content: "";
+    position: absolute;
+    inset: 0 76% 0 -36%;
+    left: min(0px, calc(100% - 100cqw - 24px));
+    z-index: 1;
+    background: var(--panorama) left top / 417% 100% no-repeat;
+    mask-image: linear-gradient(to right, black 85%, transparent);
+  }
+  #home .map-info { top: 47%; width: max(45%, 310px); left: 3% }
+  #home .map-info h1 { font-size: clamp(45px, 4.4vw, 56px) }
+  #home #mission { font-size: clamp(15px, 1.4vw, 17px); line-height: 1.45; margin: 11px 0 14px }
+  #home .choose a { font-size: clamp(14px, 1.3vw, 16px); height: 44px; padding-inline: clamp(12px, 1.4vw, 18px) }
+  #home #sign b { font-size: 23px }
+  #home .scene-controls { bottom: 10px; right: 16px }
+}
