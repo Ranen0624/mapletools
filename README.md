@@ -9,8 +9,8 @@
 
 | 플랫폼 | 버전 | 배포 파일 |
 | --- | --- | --- |
-| Windows | **2.0.9** | [PC ZIP](downloads/MapleTools_PC_Public_2.0.9.zip) |
-| Android | **1.0.10** | [Android APK](downloads/MapleTools_Android_Public_1.0.10.apk) |
+| Windows | **2.0.10** | [PC ZIP](downloads/MapleTools_PC_Public_2.0.10.zip) |
+| Android | **1.0.11** | [Android APK](downloads/MapleTools_Android_Public_1.0.11.apk) |
 
 PC는 ZIP 전체를 풀고 `MapleTools.exe`를 실행합니다.
 Android는 Android 8.0 이상 ARM64를 지원합니다. 두 공개판 모두 사용자의 NEXON Open API 키를 설정해야 합니다.
@@ -43,8 +43,8 @@ GitHub Pages는 `main` 브랜치의 루트 디렉터리를 배포합니다. `CNA
 
 ## 검증
 
-- PC 회귀 27개·Qt 사용 흐름 8개와 컴파일된 EXE의 홈·장비·유니온·코디 화면 확인
-- Android 에뮬레이터의 네이티브 엔진·사용 흐름 28개 통과; 실물 ARM64 휴대폰 검색은 미검증
+- PC 자동 검사 68개와 컴파일된 EXE의 홈·장비·유니온·코디 화면 확인
+- Android 15 가상 기기에서 기존 공개 APK 업데이트, 설정 유지, 검색 엔진과 WebView 검사 통과. 실물 휴대폰은 미검증
 - 공개 ZIP/APK 무결성, 개인 키·애플리케이션 소스 제외, 홈페이지 다운로드 해시 검증
 - `npm test`: 웹 예시 검색·코디 판정·DOM·CSV·메이트 검사
 - `python -X utf8 tests/check_site.py`: 내부 링크·버전·공개 파일 해시·JavaScript 구문 검사
