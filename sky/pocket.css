@@ -1,6 +1,5 @@
 /* The enhanced navigation stays off on desktop. */
 body :is(.fold-key,.pocket-launch,.pocket-date,.pocket-note,.pocket-os){display:none}
-@media(min-width:741px){.hall .temple:after{background-position:right 15%}}
 @media(max-width:740px){
  .pocket-ready{--phone-line:#344864;--phone-ink:#f8faff;--phone-dim:#becee3;--phone-panel:#17243d;--phone-hot:#ffc577}
  .daylight.pocket-ready{--phone-line:#eadcca;--phone-ink:#3f332e;--phone-dim:#645851;--phone-panel:white;--phone-hot:#a34a14}
@@ -49,15 +48,13 @@ body :is(.fold-key,.pocket-launch,.pocket-date,.pocket-note,.pocket-os){display:
  .filter-key .filter-values{font-size:13px;color:var(--muted);margin-left:auto;text-align:right;font-weight:400;max-width:64%;word-break:keep-all;overflow-wrap:anywhere}
  .hall .filter-label{white-space:nowrap}
  .filter-key:after{margin-left:4px;color:var(--accent)}
- .hall .filter-key[aria-expanded=false]+form,.hall.pocket-ready .filter-head h2,.hall.pocket-ready .result-tip,.hall.pocket-ready .temple p{display:none}
+ .hall .filter-key[aria-expanded=false]+form,.hall.pocket-ready .filter-head h2,.hall.pocket-ready .result-tip{display:none}
  .hall.pocket-ready .filter-head{justify-content:center}
  .hall.pocket-ready .actions{flex-wrap:wrap;justify-content:center}
  .hall.pocket-ready .actions .btn.subtle{font-size:13px;min-height:39px;padding:6px 10px}
  .hall.pocket-ready .field :is(input,select){font-size:15px;min-height:43px}
  .hall.pocket-ready .filter-card{padding:7px 12px}
  .hall.pocket-ready .filter-card:has(.filter-key[aria-expanded=true]){padding-bottom:14px}
- html[data-time] body.hall.pocket-ready .temple h1 span{display:block;width:max-content;font-size:.72em}
- html[data-time] body.hall.pocket-ready .temple h1{font-size:clamp(28px,8.6vw,44px)}
  .hall .pocket-date{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px;padding-inline:4px}
  .hall .basis-key{font-size:13px;min-height:40px;color:var(--accent);width:auto;white-space:nowrap}
  .hall .basis-key:after{width:6px;height:6px}

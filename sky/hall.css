@@ -1,32 +1,14 @@
 /* Hall of Fame. Keep the public data, filter IDs and detail dialog intact. */
 html[data-time] body.hall{
  --bg:#0d1528;--panel:#17243d;--soft:#1d304f;--field:#111d34;--line:#354866;--text:#f3f7ff;--ink:var(--text);--muted:#bdcce5;
- --gold:#ffca65;--silver:#bfddff;--bronze:#ffad79;--accent:#ffbd68;--warning:#ffda95;--notice:#2c2b36;--temple:url(v3-night.webp);
+ --gold:#ffca65;--silver:#bfddff;--bronze:#ffad79;--accent:#ffbd68;--warning:#ffda95;--notice:#2c2b36;--scene:url(v3-night.webp);
  background:var(--bg);color:var(--text);line-height:1.55
 }
 html[data-time=day] body.hall{
  --bg:#fffaf1;--panel:#fff;--soft:#fff3dc;--field:#fffcf6;--line:#e5d7c3;--text:#3b302c;--muted:#6a5d57;--accent:#ab470a;
- --gold:#a85706;--silver:#395c8e;--bronze:#a54a22;--warning:#754513;--notice:#fff7e7;--temple:url(v3-day.webp)
+ --gold:#a85706;--silver:#395c8e;--bronze:#a54a22;--warning:#754513;--notice:#fff7e7;--scene:url(v3-day.webp)
 }
-.hall .temple{
- --height:clamp(184px,16.5vw,250px);
- height:var(--height);position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(165deg,#0b1e59,#284bae 85%);
-}
-.hall.daylight .temple{background:linear-gradient(#49a6ef,#b6edff)}
-.hall .temple:after,.hall .temple:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
-.hall .temple:before{background:var(--temple) left 30%/235% auto no-repeat;opacity:.72}
-.hall .temple:after{background:var(--temple) right 30%/auto 119% no-repeat;left:auto;width:calc(var(--height)*3.59);mask-image:linear-gradient(90deg,transparent 0%,#000 37%);right:max(0px,calc((100% - 1360px)/2))}
-@media(min-width:1361px){.hall .temple:after{mask-image:linear-gradient(90deg,transparent,#000 36%,#000 94%,transparent)}}
-.hall .temple-inner{position:relative;height:100%;display:flex;align-items:center;z-index:1;padding:0 0 7px 10px}
-html[data-time] body.hall .temple h1{font-size:clamp(40px,4.4vw,63px);line-height:1.25;margin:0;transform:rotate(-3deg);width:max-content;position:relative;filter:drop-shadow(0 3px 0 #55280d);color:#ffad2a}
-html[data-time] body.hall .temple h1 :is(span,strong){display:inline-block;position:relative;letter-spacing:-.045em;line-height:1.28;paint-order:stroke fill;-webkit-text-stroke:.13em #673219;text-shadow:0 .055em #f17518}
-.hall .temple h1 span{color:#fffada;margin-right:.18em}
-.hall .temple h1 span:before,.hall .temple h1 strong:before{content:attr(data-text);position:absolute;inset:0;z-index:-1;-webkit-text-stroke:.205em #fff3ce;text-shadow:0 .045em #fff5d7}
-.hall .temple h1 span:before{content:"전투력"}
-.hall .temple h1 strong:after{content:attr(data-text);color:#ffea88;position:absolute;inset:0;clip-path:inset(0 0 52%);text-shadow:none;-webkit-text-stroke:0}
-.hall .temple p{font-size:clamp(15px,1.4vw,19px);margin:16px 0 0 2px;text-shadow:0 2px 4px #102059;color:#fff}
-.hall.daylight .temple p{color:#20324c;text-shadow:0 1px 3px #fff,0 0 9px #fffe}
-.hall .container.wrap{padding:0 0 24px;position:relative;margin-top:-12px;z-index:1;max-width:1180px}
+.hall .container.wrap{padding:0 0 24px;position:relative;margin-top:0;z-index:1;max-width:1180px}
 .hall .wrap :is(.filter-card,.lower-ranks,.import-card,.local-analysis,.data-details){background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 0 #24150b0b}
 .hall .filter-card{padding:16px 22px 12px;scroll-margin-top:90px}
 .hall .filter-head{margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -110,7 +92,7 @@ html[data-time] body.hall .temple h1 :is(span,strong){display:inline-block;posit
 .hall #outfit-dialog{border:1px solid var(--line);background:var(--panel);color:var(--text)}
 .hall #outfit-dialog .profile-kicker,.hall #outfit-dialog #profile-power,.hall .outfit-label{color:var(--accent)}
 .hall #outfit-dialog .outfit-large{border:1px solid var(--line);border-radius:14px;background:radial-gradient(ellipse,var(--soft),var(--field))}
-.hall :is(.wrap,.temple) :focus-visible{outline:3px solid #fba42e;outline-offset:2px}
+.hall .wrap :focus-visible{outline:3px solid #fba42e;outline-offset:2px}
 
 @media(max-width:1050px){
  .hall .filter-grid{grid-template-columns:1.24fr .75fr .75fr 1fr 1.05fr 1.1fr 112px;gap:7px}
@@ -118,7 +100,6 @@ html[data-time] body.hall .temple h1 :is(span,strong){display:inline-block;posit
  .hall .btn.primary{padding-inline:7px;font-size:15px}
  .hall .criteria-notes{display:block}
  .hall .scope-explanation{margin-top:3px}
- .hall .temple:after{mask-image:linear-gradient(90deg,transparent 15%,#000 50%)}
 }
 @media(max-width:925px){
  .hall .container.wrap{width:calc(100% - 36px)}
@@ -127,7 +108,6 @@ html[data-time] body.hall .temple h1 :is(span,strong){display:inline-block;posit
  .hall .filter-grid .field:nth-child(5){grid-row:2;grid-column:2}
  .hall .filter-grid .field:nth-child(6){grid-row:2;grid-column:3}
  .hall #search-btn{grid-area:1/4/3/5;align-self:stretch;margin-block:22px 2px}
- .hall .temple{--height:163px}
  .hall .wrap .ceremony-board{gap:10px}
  .hall .ceremony-board .ceremony-spot{padding-inline:8px}
  .hall .ceremony-spot .medal{top:11px;left:11px}
@@ -136,12 +116,7 @@ html[data-time] body.hall .temple h1 :is(span,strong){display:inline-block;posit
  .hall .ceremony-spot .character-info,.hall .ceremony-spot .preset-info{font-size:11px}
 }
 @media(max-width:740px){
- .hall .temple{--height:144px}
- .hall .temple:after{background-size:auto 110%;background-position:right 3%;width:calc(var(--height)*3.33);mask-image:linear-gradient(90deg,transparent 37%,#000 61%)}
- .hall .temple-inner{padding:0 0 6px 5px}
- html[data-time] body.hall .temple h1{font-size:clamp(25px,5vw,37px)}
- .hall .temple p{font-size:13px;margin-top:11px}
- .hall .container.wrap{margin-top:-9px;width:calc(100% - 28px)}
+ .hall .container.wrap{width:calc(100% - 28px)}
  .hall .filter-card{padding:14px 15px 11px}
  .hall .filter-head h2{font-size:18px}
  .hall .actions .btn.subtle{font-size:12px;padding:5px 8px;gap:4px;flex:none}
@@ -171,12 +146,6 @@ html[data-time] body.hall .temple h1 :is(span,strong){display:inline-block;posit
  .hall .import-card summary span{display:block;margin:3px 0 0}
 }
 @media(max-width:560px){
- .hall .temple{--height:141px}
- .hall .temple:after{right:-42px;mask-image:linear-gradient(90deg,transparent 48%,#000 65%)}
- .hall .temple-inner{padding-left:2px}
- html[data-time] body.hall .temple h1{font-size:clamp(26px,6.8vw,34px)}
- html[data-time] .hall .temple h1 span{display:block;width:max-content;font-size:.72em}
- .hall .temple p{font-size:12px}
  .hall .filter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
  .hall .filter-grid .field:nth-child(4){grid-area:1/2}
  .hall .filter-grid .field:nth-child(5){grid-area:3/1}
@@ -198,9 +167,6 @@ html[data-time] body.hall .temple h1 :is(span,strong){display:inline-block;posit
  .hall .result-title .data-status[data-state=error]{grid-area:auto;grid-column:1/-1;max-width:none}
 }
 @media(max-width:400px){
- .hall .temple{--height:125px}
- .hall .temple:after{right:-41px;mask-image:linear-gradient(90deg,transparent 51%,#000 65%)}
- .hall .temple p{font-size:11px}
  .hall .container.wrap{width:calc(100% - 20px)}
  .hall .filter-card{padding:10px}
  .hall .actions .btn.subtle{font-size:11px;padding:5px 6px}
@@ -214,7 +180,6 @@ html[data-time] body.hall .temple h1 :is(span,strong){display:inline-block;posit
 @media(max-width:355px){
  .hall .filter-head{gap:2px}.hall .filter-head h2{font-size:15px}
  .hall .actions{gap:3px}.hall .actions .btn.subtle{padding:4px}
- .hall .temple:after{right:-55px}
  .hall .result-title .data-status{font-size:11px}
  .hall .wrap .ceremony-spot .portrait img{width:248px;height:248px}
 }
