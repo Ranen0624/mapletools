@@ -42,7 +42,7 @@
  window.MapleMotion={enabled,paused:()=>paused,animate,enter,fade,pulse,rows,closeDialog};
  let button=document.getElementById('motion-toggle');
  if(!button){
-  const host=document.querySelector('.demo-sitebar')||document.querySelector('.site-footer .container')||document.querySelector('footer');
+  const host=document.querySelector('.demo-sitebar')||document.querySelector('.site-footer .container')||document.querySelector('.village-end .town-up')||document.querySelector('footer');
   if(host){button=document.createElement('button');button.type='button';button.className='motion-toggle shared-motion-toggle';button.dataset.motionToggle='';host.append(button);}
  }
  button?.addEventListener('click',toggle);
