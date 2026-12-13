@@ -1,10 +1,10 @@
 {
   "updated": "2026-12-13",
   "public_windows": {
-    "version": "2.0.10",
-    "file": "downloads/MapleTools_PC_Public_2.0.10.zip",
-    "bytes": 54644711,
-    "sha256": "05327be099d5aa942b8a188c2876beb2fc5691c12031b00f9199a8351cc1cee2",
+    "version": "2.0.11",
+    "file": "downloads/MapleTools_PC_Public_2.0.11.zip",
+    "bytes": 54656481,
+    "sha256": "c13d19cb9fd46bc05ee5bacb9ba3e415b5d817676ed6761ef5b985fa9d145255",
     "public_download": true,
     "requires_user_key": true,
     "launcher": "MapleTools.exe",
@@ -13,19 +13,19 @@
     "validation": "Windows x64 compiled EXE ran home, equipment, union and styling screens. 68 PC regression tests, 15 native protocol checks, 200 shared appearance cases, 114 training cases and 4 combat baselines passed. Public credential and source scans passed."
   },
   "public_android": {
-    "version": "1.0.11",
-    "file": "downloads/MapleTools_Android_Public_1.0.11.apk",
-    "bytes": 26039557,
-    "sha256": "cb561e0a8bc00a27d3d93fbf70b8111d4e51987340c1eab279bd3552ae850b0e",
+    "version": "1.0.12",
+    "file": "downloads/MapleTools_Android_Public_1.0.12.apk",
+    "bytes": 26041061,
+    "sha256": "30fe852f530f4d179477964f26136c03b28408909121c3acef6e8654f1260c79",
     "public_download": true,
     "requires_user_key": true,
     "minimum_android": "8.0",
     "abi": "arm64-v8a",
     "package_type": "R8 optimized APK with 27 Cython ARM64 application modules",
     "device_tested": false,
-    "version_code": 22,
+    "version_code": 23,
     "emulator_tested": true,
-    "validation": "Signed ARM64 public APK upgraded 1.0.10 to 1.0.11 on an Android 15 emulator with settings preserved. Native and WebView tests, signature match, 16 KB alignment, source and credential scans passed. No physical phone test."
+    "validation": "Signed ARM64 public APK upgraded 1.0.11 to 1.0.12 on an Android 15 emulator with settings preserved. Native and WebView tests, signature match, 16 KB alignment, source and credential scans passed. No physical phone test."
   },
   "web_demo_reference_version": "2.0.4",
   "patch_notes": "updates.html"
