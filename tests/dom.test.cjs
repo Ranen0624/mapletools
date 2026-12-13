@@ -2,7 +2,7 @@
 const {JSDOM}=require('jsdom'),postcss=require('postcss'),fs=require('fs'),path=require('path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..');
 (async()=>{const checks=[];const pass=s=>{checks.push(s);console.log('PASS '+s);};
-for(const name of ['styles.css','demo.css']){const ast=postcss.parse(fs.readFileSync(path.join(root,name),'utf8'));assert(ast.nodes.some(n=>n.type==='atrule'&&n.name==='media'));}pass('CSS syntax, responsive and reduced-motion rules');
+for(const name of ['styles.css','demo.css','sky/layout.css']){const ast=postcss.parse(fs.readFileSync(path.join(root,name),'utf8'));assert(ast.nodes.some(n=>n.type==='atrule'&&n.name==='media'));}pass('CSS syntax, responsive and reduced-motion rules');
 const page = name => new JSDOM(fs.readFileSync(path.join(root,name),'utf8'),{
   url:'https://mapletools.kr/'+name,runScripts:'outside-only'
 }).window;
@@ -16,6 +16,17 @@ for(const file of ['index.html','demo.html','coordi.html','terms.html','privacy.
   assert.deepEqual(menuLinks(doc),menuLinks(home.document));
   assert(doc.querySelector('#site-header > .nav-viewport > .header-inner #main-nav'));
   assert(doc.querySelector('link[href="sky/navigation.css"]'));
+  assert(doc.querySelector('link[href="sky/layout.css"]'));
+  for(const link of doc.querySelectorAll('.book-index a'))assert(doc.getElementById(link.hash.slice(1)));
+  if(file==='terms.html'){
+    const rows=[...doc.querySelectorAll('#api .api-compare tbody tr')];
+    assert.deepEqual(rows.slice(0,2).map(row=>[...row.cells].map(cell=>cell.textContent)),[
+      ['초당 최대','5건','500건'],['하루 최대','1,000건','2,000만 건']
+    ]);
+    assert(doc.querySelector('#api a[href="https://openapi.nexon.com/ko/guide/prepare-in-advance/"]'));
+    assert.equal(doc.querySelectorAll('#api input').length,0);
+    assert.equal(home.document.querySelectorAll('a[href="terms.html#api"]').length,2);
+  }
   assert(doc.querySelector('script[src="sky/navigation.js"]'));
   if(['demo.html','coordi.html'].includes(file)) assert.equal(doc.querySelector('#main-nav [aria-current]').textContent,'웹 체험');
   assert.equal(doc.querySelector('.header-cta').href,home.document.querySelector('.header-cta').href);

@@ -115,7 +115,7 @@ function hall(){
 }
 if($('#home.map'))home()
 if($('#mystery-form'))hall()
-document.querySelectorAll('.document-main>section,.changelog main>section>article').forEach((box,i)=>{
+document.querySelectorAll('.document-main>section,.changelog .versions>section>article').forEach((box,i)=>{
  const h=box.querySelector('h2,h3')
  if(!h)return
  box.id ||= 'topic-'+i
@@ -152,3 +152,27 @@ document.addEventListener('click',event=>{
 document.body.classList.add('pocket-ready')
 reveal(location.hash.slice(1))
 small.addEventListener('change',()=>reveal(location.hash.slice(1)))
+
+// Follow the section under the sticky header, even on direct links to a topic.
+const chapterLinks=[...document.querySelectorAll('.book-index a')]
+if(chapterLinks.length){
+ const chapters=chapterLinks.map(a=>document.getElementById(a.hash.slice(1)))
+ let active=-1,scheduled=false
+ function markChapter(){
+   scheduled=false
+   const edge=$('#site-header').getBoundingClientRect().bottom+32
+   const last=window.scrollY+innerHeight>=document.documentElement.scrollHeight-2
+   const index=last?chapters.length-1:Math.max(0,chapters.findLastIndex(el=>el.getBoundingClientRect().top<=edge))
+   if(index===active)return
+   if(active>=0)chapterLinks[active].removeAttribute('aria-current')
+   active=index
+   chapterLinks[active].setAttribute('aria-current','location')
+ }
+ function queueChapter(){
+   if(!scheduled){scheduled=true;requestAnimationFrame(markChapter)}
+ }
+ window.addEventListener('scroll',queueChapter,{passive:true})
+ window.addEventListener('resize',queueChapter)
+ window.addEventListener('pageshow',queueChapter)
+ markChapter()
+}
