@@ -1,31 +1,31 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-17",
   "public_windows": {
-    "version": "2.0.11",
-    "file": "downloads/MapleTools_PC_Public_2.0.11.zip",
-    "bytes": 54656481,
-    "sha256": "c13d19cb9fd46bc05ee5bacb9ba3e415b5d817676ed6761ef5b985fa9d145255",
+    "version": "2.0.12",
+    "file": "downloads/MapleTools_PC_Public_2.0.12.zip",
+    "bytes": 54757899,
+    "sha256": "a93b0bbabfcc349805f5a0d1094895b63aae1ea5e787d843fae348b768262387",
     "public_download": true,
     "requires_user_key": true,
     "launcher": "MapleTools.exe",
     "package_type": "Nuitka native compiled Windows x64 standalone",
     "device_tested": true,
-    "validation": "Windows x64 compiled EXE ran home, equipment, union and styling screens. 68 PC regression tests, 15 native protocol checks, 200 shared appearance cases, 114 training cases and 4 combat baselines passed. Public credential and source scans passed."
+    "validation": "Windows x64 compiled EXE and extracted ZIP passed runtime checks. 71 PC tests, guild and preset calculations, 15 protocol checks, 200 appearance cases, 114 training cases and 4 combat baselines passed. Source and credential scans passed."
   },
   "public_android": {
-    "version": "1.0.12",
-    "file": "downloads/MapleTools_Android_Public_1.0.12.apk",
-    "bytes": 26041061,
-    "sha256": "30fe852f530f4d179477964f26136c03b28408909121c3acef6e8654f1260c79",
+    "version": "1.0.13",
+    "file": "downloads/MapleTools_Android_Public_1.0.13.apk",
+    "bytes": 26156013,
+    "sha256": "24ef34d85146a3ead71125c94383856b16f67f558f944def8d0cf4ee103512fd",
     "public_download": true,
     "requires_user_key": true,
     "minimum_android": "8.0",
     "abi": "arm64-v8a",
     "package_type": "R8 optimized APK with 27 Cython ARM64 application modules",
     "device_tested": false,
-    "version_code": 23,
+    "version_code": 24,
     "emulator_tested": true,
-    "validation": "Signed ARM64 public APK upgraded 1.0.11 to 1.0.12 on an Android 15 emulator with settings preserved. Native and WebView tests, signature match, 16 KB alignment, source and credential scans passed. No physical phone test."
+    "validation": "Signed ARM64 APK upgraded 1.0.12 to 1.0.13 on an Android 15 emulator with settings preserved. The x86_64 QA build passed native guild, preset and WebView checks. Signature, 16 KB alignment, source and credential checks passed. Physical phone untested."
   },
   "web_demo_reference_version": "2.0.4",
   "patch_notes": "updates.html"
