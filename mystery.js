@@ -1,7 +1,7 @@
 import {JOBS} from './jobs.js?v=20261213-1';
-import {MIN_LEVEL,MAX_LEVEL,MAX_CSV_BYTES,WORLD_GROUPS,worldGroup,jobExcluded,emptySnapshot,filterRank,parseLocalImport,collectionStatus,snapshotCSV,validDate,ammunitionHoldNotice,AMMUNITION_LIMITATION,AMMUNITION_POLICY,AMMUNITION_ASSUMPTION,SELECTION_POLICY,SELECTION_NOTICE} from './mystery-core.js?v=20261111-v20.1';
-import {loadRankingSource} from './mystery-source.js?v=20261111-v20.1';
-import {loadCharacterDetail} from './mystery-details.js?v=20261111-v20.1';
+import {groupMinLevel,MAX_LEVEL,MAX_CSV_BYTES,WORLD_GROUPS,worldGroup,jobExcluded,emptySnapshot,filterRank,parseLocalImport,collectionStatus,snapshotCSV,validDate,ammunitionHoldNotice,AMMUNITION_LIMITATION,AMMUNITION_POLICY,AMMUNITION_ASSUMPTION,SELECTION_POLICY,SELECTION_NOTICE} from './mystery-core.js?v=20261219-1';
+import {loadRankingSource} from './mystery-source.js?v=20261219-1';
+import {loadCharacterDetail} from './mystery-details.js?v=20261219-1';
 const $ = id => document.getElementById(id);
 let downloadURLs=[];
 let snapshot=emptySnapshot(),local=false,failure='',busy=false,importVersion=0;
@@ -23,7 +23,7 @@ function addDataOptions() {
 function updateWorlds() {
   const group=$('world-group').value,previous=$('world').value;
   const worlds=[...new Set([...WORLD_GROUPS[group].worlds,...(snapshot.availableWorlds||[]),...snapshot.characters.map(r=>r.world),...(previous?[previous]:[])])].filter(w=>worldGroup(w)===group);
-  $('world').replaceChildren(new Option('선택 분류 전체',''),...worlds.map(w=>new Option(w,w)));
+  $('world').replaceChildren(new Option('선택 분류 전체',''),...worlds.map(w=>new Option(w==='챌린저스'?'챌린저스1':w,w)));
   if(worlds.includes(previous)) $('world').value=previous;
 }
 function nameButton(character) {
@@ -66,7 +66,7 @@ function render() {
   const c=snapshot.coverage,span=values=>values.includes('*')?'전체':values.join(', ')||'미수집';
   $('snapshot-date').textContent=(c.data_date||'미수집')+(c.api_mode==='dated'?' · API 일일 기록':'');
   $('snapshot-updated').textContent=snapshot.updated_at?new Date(snapshot.updated_at).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',hour12:false})+' (한국시간)':local?'내 파일 미리보기':'등록 전';
-  $('snapshot-scope').textContent=`${c.level_min}~${c.level_max}레벨 · ${c.worlds.length}개 월드 · ${c.jobs.length}개 직업`;
+  $('snapshot-scope').textContent=`${groupMinLevel(o.group)}~${c.level_max}레벨 · ${c.worlds.length}개 월드 · ${c.jobs.length}개 직업`;
   $('snapshot-source').textContent=snapshot.source;
   $('history-retention').textContent=local?'내 파일은 공개 기록의 보관 기간과 관계없이 분석할 수 있습니다.':`최근 ${snapshot.historyRetentionDays||7}일의 기록을 제공합니다. 오래된 기록은 내 CSV 기록 분석을 이용하세요.`;
   const preset=c.combat_basis==='preset';
@@ -95,6 +95,20 @@ function render() {
   $('snapshot-exclusions').textContent=['제논·데몬어벤져 집계 제외',...collectionNotes].join(' · ');
   updateDownloads();
   $('coverage-note').textContent=excluded?'제논·데몬어벤져는 집계에서 제외합니다.':local?`${c.data_date} 내 파일 기준 순위 · 홈페이지 공개 데이터와 별개입니다.`:failure?'불러오지 못했습니다. 잠시 후 다시 검색해 주세요.':snapshot.uncollectedDate?'선택한 날짜는 미수집입니다. 다른 기준일을 선택하세요.':ranked.length?`${c.status==='partial'?'일부 수집·검증 · ':''}${['presets-and-owned-android','presets-owned-android-cash-plus'].includes(c.calculation_scope)?'확인된 안드로이드 장착 조합 포함 · ':preset?'프리셋 계산값 · ':''}수집본 내 순위입니다.`:'선택 조건의 기록이 아직 없습니다.';
+  if(!busy&&!excluded&&!failure&&!local&&!ranked.length&&o.group.startsWith('challengers-')&&snapshot.collection?.state==='scanned'&&c.data_date>='2026-12-18') {
+    $('data-status').textContent='조건에 맞는 캐릭터 없음';
+    const selected=o.world?[o.world]:WORLD_GROUPS[o.group].worlds;
+    const peak=Math.max(...selected.map(w=>snapshot.collection.challengers_highest?.[w]));
+    const label=o.world==='챌린저스'?'챌린저스1':o.world||WORLD_GROUPS[o.group].label;
+    $('coverage-note').textContent=Number.isInteger(peak)&&peak<groupMinLevel(o.group)
+      ?`${c.data_date} 기준 ${label}의 랭킹 최고 레벨은 ${peak}입니다. 280~300레벨에 해당하는 캐릭터가 없습니다.`
+      :`${c.data_date} 기준 ${label}에서 선택한 조건에 해당하는 공개 기록이 없습니다.`;
+    for(let i=1;i<=3;i++) {
+      const card=$('podium-'+i);
+      card.querySelector('.image-missing').textContent='—';
+      card.querySelector('.character-name').textContent='해당 캐릭터 없음';
+    }
+  }
   const ammoNotice=ammunitionHoldNotice(c,o.job,{local});
   if(!busy&&!failure&&!ranked.length&&ammoNotice){
     $('data-status').textContent='사용 탄약 정보 확인 불가 · 검증 보류';
@@ -123,11 +137,20 @@ async function loadPublic() {
   catch(e) { if(version!==importVersion) return; failure='공개 데이터 연결 실패'; if(e.message.includes('업데이트')) $('feedback').textContent=e.message; }
   if(version!==importVersion) return false; busy=false; render(); return !failure;
 }
-for(const id of ['min-level','max-level']) for(let n=MIN_LEVEL;n<=MAX_LEVEL;n++) $(id).add(new Option(String(n),String(n)));
-$('min-level').value=String(MIN_LEVEL); $('max-level').value=String(MAX_LEVEL);
+function setLevelRange(group,force=false) {
+  const floor=groupMinLevel(group);
+  if(!force&&$('min-level').options[0]?.value===String(floor))return;
+  for(const id of ['min-level','max-level']) {
+    $(id).replaceChildren();
+    for(let n=floor;n<=MAX_LEVEL;n++)$(id).add(new Option(String(n),String(n)));
+    $(id).value=String(id==='min-level'?floor:MAX_LEVEL);
+  }
+}
 const params=new URL(location.href).searchParams;
+const initialGroup=params.get('group')||worldGroup(params.get('world')||'');
+setLevelRange(initialGroup);
 for(const [key,id] of [['min','min-level'],['max','max-level'],['job','job'],['group','world-group'],['world','world'],['date','data-date']]) {
-  const value=params.get(key); if(!value) continue;
+  const raw=params.get(key),value=key==='world'&&raw==='챌린저스1'?'챌린저스':raw; if(!value) continue;
   if(id==='data-date'&&validDate(value)) { $(id).add(new Option(value,value)); $(id).value=value; }
   else if(id==='job') {
     if(jobs.includes(value)||jobExcluded(value)) $(id).value=value;
@@ -135,12 +158,12 @@ for(const [key,id] of [['min','min-level'],['max','max-level'],['job','job'],['g
   }
   else if([...$(id).options].some(o=>o.value===value)) $(id).value=value;
   else if(key==='world'&&value.length<=100) { $(id).add(new Option(value,value)); $(id).value=value; }
-  else $('feedback').textContent='링크의 잘못된 조건을 기본 범위로 바꿨습니다. 최소 레벨은 290입니다.';
+  else $('feedback').textContent=`링크의 잘못된 조건을 기본 범위로 바꿨습니다. 최소 레벨은 ${groupMinLevel(initialGroup)}입니다.`;
 }
 if(!params.has('group')&&$('world').value) $('world-group').value=worldGroup($('world').value);
-if(Number($('min-level').value)>Number($('max-level').value)) { $('min-level').value=String(MIN_LEVEL); $('max-level').value=String(MAX_LEVEL); $('feedback').textContent='링크의 레벨 범위가 올바르지 않아 290~300으로 표시합니다.'; }
+if(Number($('min-level').value)>Number($('max-level').value)) { setLevelRange($('world-group').value,true); $('feedback').textContent=`링크의 레벨 범위가 올바르지 않아 ${groupMinLevel($('world-group').value)}~300으로 표시합니다.`; }
 addDataOptions();
-$('world-group').addEventListener('change',updateWorlds);
+$('world-group').addEventListener('change',()=>{setLevelRange($('world-group').value);updateWorlds();});
 $('mystery-form').addEventListener('submit',async e=>{ e.preventDefault(); $('feedback').textContent=''; if(jobExcluded(options().job)) {render();return;}
   if(options().job && !jobs.includes(options().job)) {
     $('feedback').textContent='6차 전직이 가능한 직업을 목록에서 선택해 주세요.';
@@ -148,7 +171,7 @@ $('mystery-form').addEventListener('submit',async e=>{ e.preventDefault(); $('fe
   }
   try { filterRank([],options()); } catch(err) { $('feedback').textContent=err.message; return; } const ok=local?render():await loadPublic(); if(ok) { history.replaceState(null,'',urlFor(options())); $('feedback').textContent='검색 조건을 적용했습니다.'; } });
 $('filter-reset').addEventListener('click',async()=>{
-  $('min-level').value=String(MIN_LEVEL);$('max-level').value=String(MAX_LEVEL);$('job').value='';$('world-group').value='regular';$('world').value='';$('data-date').value='';updateWorlds();
+  $('world-group').value='regular';setLevelRange('regular',true);$('job').value='';$('world').value='';$('data-date').value='';updateWorlds();
   $('share-fallback').hidden=true;$('feedback').textContent='';
   if(local?render():await loadPublic()){history.replaceState(null,'',urlFor(options()));$('feedback').textContent='기본 조건으로 초기화했습니다.';}
 });
@@ -174,9 +197,9 @@ $('import-form').addEventListener('submit',async e=>{
     if(version!==importVersion) return;
     if($('outfit-dialog').open)$('outfit-dialog').close();
     localSnapshots=dates;snapshot=dates[0]; local=true; failure='';
-    $('min-level').value=String(MIN_LEVEL);$('max-level').value=String(MAX_LEVEL);$('job').value='';$('world').value='';
+    $('job').value='';$('world').value='';
     if(!snapshot.characters.some(r=>worldGroup(r.world)===$('world-group').value))$('world-group').value=worldGroup(snapshot.characters[0].world);
-    addDataOptions();$('data-date').value=snapshot.coverage.data_date; render(); $('feedback').textContent=`내 파일 ${dates.reduce((n,d)=>n+d.characters.length,0)}개 기록 분석 · 기기에서만 표시`;
+    setLevelRange($('world-group').value,true);addDataOptions();$('data-date').value=snapshot.coverage.data_date; render(); $('feedback').textContent=`내 파일 ${dates.reduce((n,d)=>n+d.characters.length,0)}개 기록 분석 · 기기에서만 표시`;
     $('result-section').scrollIntoView?.({block:'start'});
   } catch(e) { if(version===importVersion) { render(); $('feedback').textContent=e.message||'파일을 읽지 못했습니다.'; } }
 });

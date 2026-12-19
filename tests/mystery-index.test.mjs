@@ -140,6 +140,28 @@ test('streamed publication rejects unfinished scans, serves exact selected scope
   } finally { assert.ok(root.startsWith(join(tmpdir(),'mystery-index-'))); await rm(root,{recursive:true,force:true}); }
 });
 
+test('independent same-name rows require reconfirmed keys, distinct jobs and the same day',()=>{
+  const a={...rows[0],ocid:'mt_'+'a'.repeat(64)};
+  const b={...a,job:'비숍',ocid:'mt_'+'b'.repeat(64)};
+  const proof={data_date:date,policy:'dated-basic-stat-recheck-v1',pairs:[[a.ocid,b.ocid]]};
+  assert.throws(()=>queryAccumulator('2026-10-20',proof),/재확인/);
+  const strict=queryAccumulator(date);
+  strict.add(a);assert.throws(()=>strict.add(b),/충돌/);
+  for(const pair of [[a,b],[b,a]]) {
+    const acc=queryAccumulator(date,proof);
+    pair.forEach(acc.add);
+    assert.equal(acc.total,2);assert.equal(acc.confirmedPairs,1);
+    assert.equal(filterRank(pair).length,2);
+    assert.throws(()=>acc.add({...a,combat:123456}),/충돌/);
+    assert.throws(()=>acc.add({...b,job:'렌',ocid:'mt_'+'c'.repeat(64)}),/충돌/);
+    assert.throws(()=>filterRank([a,b,{...b,ocid:a.ocid}]),/충돌/);
+  }
+  const mismatch=queryAccumulator(date,proof);
+  mismatch.add(a);
+  assert.throws(()=>mismatch.add({...b,job:a.job}),/충돌/);
+  assert.throws(()=>mismatch.add({...b,ocid:'mt_'+'c'.repeat(64)}),/충돌/);
+});
+
 test('mixed dates and conflicting OCID records are rejected before publishing',()=>{
   const acc=queryAccumulator(date); acc.add(rows[0]); acc.add(rows[0]); assert.equal(acc.total,1);
   assert.throws(()=>acc.add({...rows[0],combat:999999}),/충돌/);
@@ -272,4 +294,26 @@ test('public identifiers are opaque, stable, idempotent and exclude raw account 
  assert.notEqual(publicCharacterId('different'),row.ocid);
  assert.deepEqual({...row,ocid:original.ocid},original);
  assert.throws(()=>publicCharacterId({}),/형식/);
+});
+
+test('daily pools and per-job counts separate Challengers 1–3 from 4',async()=>{
+  const root=await mkdtemp(join(tmpdir(),'mystery-challengers-'));
+  try {
+    const input=join(root,'input.jsonl'),audit=join(root,'audit.json');
+    await writeFile(join(root,'mystery-config.json'),'{"apiBase":""}');
+    const data=['챌린저스','챌린저스2','챌린저스3','챌린저스4','루나','에오스'].map((world,i)=>
+      ({...rows[i],world,level:i<4?280:290,job:'아델',combat:100+i}));
+    await writeFile(input,data.map(r=>JSON.stringify(r)).join('\n'));
+    await writeFile(audit,JSON.stringify({data_date:date,candidates:6,counts:{verified:6},
+      candidate_groups:{regular:1,'eos-helios':1,'challengers-1-3':3,'challengers-4':1}}));
+    await publishIndex({input,audit,root,archive:true});
+    const fetcher=async url=>({ok:true,text:()=>readFile(join(root,new URL(url).pathname.slice(1)),'utf8')});
+    for(const [group,world,expected] of [['challengers-1-3','',[102,101,100]],['challengers-4','',[103]],['challengers-1-3','챌린저스2',[101]],['regular','',[104]],['eos-helios','',[105]]]){
+      const options={date,group,world,job:'아델'};
+      const s=await loadRankingSource({fetcher,base:new URL('https://archive.test/'),options});
+      assert.equal(s.selectionCounts[group.startsWith('challengers')?280:290],expected.length);
+      assert.equal(Object.keys(s.selectionCounts).length,group.startsWith('challengers')?21:11);
+      assert.deepEqual(filterRank(s.characters,options).map(r=>r.combat),expected);
+    }
+  } finally {await rm(root,{recursive:true,force:true});}
 });

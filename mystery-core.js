@@ -7,6 +7,10 @@ export function calculatorMajorVersion(version) {
 // Shared by the browser, publisher and future Worker. No sample ranking data.
 import {parseCSV} from './csv-statistics.js';
 export const MIN_LEVEL = 290;
+export const CHALLENGERS_MIN_LEVEL = 280;
+export function groupMinLevel(group) {
+  return group==='challengers-1-3'||group==='challengers-4' ? CHALLENGERS_MIN_LEVEL : MIN_LEVEL;
+}
 export const MAX_LEVEL = 300;
 export const EXCLUDED_JOBS = Object.freeze(['제논','데몬어벤져']);
 export const jobExcluded = job => EXCLUDED_JOBS.includes(String(job).replaceAll(' ',''));
@@ -29,11 +33,15 @@ const calculationScopes = new Set(['presets-and-owned-android',CASH_SCOPE]);
 export const WORLD_GROUPS = {
   regular: {label:'일반 월드',worlds:['스카니아','베라','루나','제니스','크로아','유니온','엘리시움','이노시스','레드','오로라','아케인','노바']},
   'eos-helios': {label:'에오스·핼리오스',worlds:['에오스','핼리오스']},
+  'challengers-1-3': {label:'챌린저스 1~3',worlds:['챌린저스','챌린저스2','챌린저스3']},
+  'challengers-4': {label:'챌린저스 4',worlds:['챌린저스4']},
   other: {label:'기타·이벤트 월드',worlds:[]},
 };
 export function worldGroup(world) {
   if (WORLD_GROUPS.regular.worlds.includes(world)) return 'regular';
   if (WORLD_GROUPS['eos-helios'].worlds.includes(world) || world === '헬리오스') return 'eos-helios';
+  if (world === '챌린저스1' || WORLD_GROUPS['challengers-1-3'].worlds.includes(world)) return 'challengers-1-3';
+  if (world === '챌린저스4') return 'challengers-4';
   return 'other';
 }
 const ALIASES = {
@@ -71,7 +79,7 @@ export function normalizeCharacter(row, fallbackDate = '') {
   if (!/^\d{3}$/.test(levelText) || !/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(combatText)) return null;
   const level = Number(levelText), combat = Number(combatText.replaceAll(',', ''));
   const observedAt = String(get('date') || fallbackDate).trim();
-  if (!name || !world || !job || level < MIN_LEVEL || level > MAX_LEVEL ||
+  if (!name || !world || !job || level < groupMinLevel(worldGroup(world)) || level > MAX_LEVEL ||
       !Number.isSafeInteger(combat) || combat < 0 || !validDate(observedAt)) return null;
   const rawImage = String(get('image')).trim(), image = imageAllowed(rawImage);
   if (rawImage && !image) return null;
@@ -179,7 +187,12 @@ export function uniqueCharacters(rows) {
     const row = normalizeCharacter(raw);
     if (!row) continue;
     const key = JSON.stringify([row.world,row.name]);
-    const previous = byName.get(key) ?? (row.ocid ? byOcid.get(row.ocid) : undefined);
+    // A published same-day name may have been independently confirmed for two jobs.
+    // The same public ID must still go through the normal conflict check.
+    const named=byName.get(key), other=result[named];
+    const separate=other && other.observedAt===row.observedAt && other.job!==row.job &&
+      other.ocid!==row.ocid && [other.ocid,row.ocid].every(id=>/^mt_[a-f0-9]{64}$/.test(id));
+    const previous = (row.ocid ? byOcid.get(row.ocid) : undefined) ?? (separate ? undefined : named);
     if (previous !== undefined) {
       const old = result[previous];
       if (row.observedAt > old.observedAt) result[previous] = row;
@@ -198,13 +211,14 @@ export function uniqueCharacters(rows) {
   return result;
 }
 export function filterRank(rows, options = {}) {
-  const min = Number(options.min ?? MIN_LEVEL), max = Number(options.max ?? MAX_LEVEL);
   const job = String(options.job || '').trim(), world = String(options.world || '').trim();
   const group = options.group || (world ? worldGroup(world) : 'regular');
+  const floor=groupMinLevel(group);
+  const min=Number(options.min ?? floor),max=Number(options.max ?? MAX_LEVEL);
   if(jobExcluded(job)) throw Error('제논·데몬어벤져는 집계에서 제외합니다.');
   if (!Object.hasOwn(WORLD_GROUPS,group)) throw Error('월드 분류를 확인하세요.');
   if (world && worldGroup(world) !== group) throw Error('월드 분류와 선택한 월드가 일치하지 않습니다.');
-  if (!Number.isInteger(min) || !Number.isInteger(max) || min < MIN_LEVEL || max > MAX_LEVEL || min > max) throw Error('레벨은 290~300 사이에서 최소 ≤ 최대가 되도록 선택하세요.');
+  if (!Number.isInteger(min) || !Number.isInteger(max) || min < floor || max > MAX_LEVEL || min > max) throw Error(`레벨은 ${floor}~300 사이에서 최소 ≤ 최대가 되도록 선택하세요.`);
   const dates = new Set(rows.map(r => normalizeCharacter(r)?.observedAt).filter(Boolean));
   if (dates.size > 1) throw Error('서로 다른 기준일의 기록은 한 순위로 비교할 수 없습니다.');
   if(new Set(rows.map(r=>r.calculation?'preset':'equipped')).size>1) throw Error('착용 전투력과 프리셋 계산 전투력은 한 순위로 비교할 수 없습니다.');
@@ -225,7 +239,7 @@ export function prepareSnapshot(rawRows, {date='',source='PC 검색 결과 · NE
   if (!Array.isArray(rawRows) || rawRows.length > 50000) throw Error('캐릭터 배열은 50,000행 이하여야 합니다.');
   const normalized = rawRows.map((row,i) => {
     const result = normalizeCharacter(row,date);
-    if (!result) throw Error(`${i+1}번째 데이터의 닉네임·월드·직업·290~300레벨·정수 전투력·기준일·공식 이미지 URL을 확인하세요.`);
+    if (!result) throw Error(`${i+1}번째 데이터의 닉네임·월드·직업·290~300레벨(챌린저스 280~300)·정수 전투력·기준일·공식 이미지 URL을 확인하세요.`);
     return result;
   });
   const dates = [...new Set(normalized.map(r => r.observedAt))];
@@ -253,8 +267,9 @@ export function prepareSnapshot(rawRows, {date='',source='PC 검색 결과 · NE
   if(bases.size>1 || (coverage.combat_basis && !['preset','equipped'].includes(coverage.combat_basis)) ||
       (coverage.combat_basis && bases.size && !bases.has(coverage.combat_basis))) throw Error('전투력 집계 기준이 일치하지 않습니다.');
   const list = v => Array.isArray(v) ? [...new Set(v.map(x => clean(x)).filter(Boolean))] : [];
-  const min = Number(coverage.level_min ?? MIN_LEVEL), max = Number(coverage.level_max ?? MAX_LEVEL);
-  if (!Number.isInteger(min) || !Number.isInteger(max) || min < MIN_LEVEL || max > MAX_LEVEL || min > max) throw Error('수집 범위 레벨이 올바르지 않습니다.');
+  const defaultMin=characters.some(r=>groupMinLevel(worldGroup(r.world))===CHALLENGERS_MIN_LEVEL)?CHALLENGERS_MIN_LEVEL:MIN_LEVEL;
+  const min = Number(coverage.level_min ?? defaultMin), max = Number(coverage.level_max ?? MAX_LEVEL);
+  if (!Number.isInteger(min) || !Number.isInteger(max) || min < CHALLENGERS_MIN_LEVEL || max > MAX_LEVEL || min > max) throw Error('수집 범위 레벨이 올바르지 않습니다.');
   const jobs = list(coverage.jobs), worlds = list(coverage.worlds);
   if (characters.some(r => r.level < min || r.level > max || (jobs.length && !jobs.includes('*') && !jobs.includes(r.job)) || (worlds.length && !worlds.includes('*') && !worlds.includes(r.world)))) throw Error('수집 범위 밖의 캐릭터가 있습니다.');
   const status = characters.length ? (coverage.status === 'complete' ? 'complete' : 'partial') : 'uncollected';

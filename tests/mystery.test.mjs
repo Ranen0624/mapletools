@@ -182,11 +182,25 @@ test('cash effects require a consistent v15 scope and survive local export',()=>
   assert.throws(()=>prepareSnapshot([row(0,{calculation:c})],{coverage:{cash_effect_policy:'unknown'}}),/캐시/);
   assert.equal(prepareSnapshot([],{coverage:s.coverage}).coverage.cash_effect_policy,c.cash_effect_policy);
 });
+test('only Challengers 1–4 accept levels 280 through 289',()=>{
+  for(const world of ['챌린저스','챌린저스2','챌린저스3','챌린저스4']){
+    const s=prepareSnapshot([row(0,{world,level:280}),row(1,{world,level:289})]);
+    assert.equal(filterRank(s.characters,{world}).length,2);
+    assert.equal(filterRank(s.characters,{world,min:280,max:280}).length,1);
+    assert.throws(()=>prepareSnapshot([row(0,{world,level:279})]));
+    assert.throws(()=>filterRank([],{world,min:279}));
+  }
+  for(const world of ['루나','에오스','핼리오스','챌린저스5','이벤트'])assert.throws(()=>prepareSnapshot([row(0,{world,level:289})]));
+});
 test('regular, Eos/Helios and unknown event worlds never share a podium',()=>{
-  const rows=[row(0),row(1,{world:'에오스',combat:999}),row(2,{world:'핼리오스',combat:998}),row(3,{world:'챌린저스',combat:997})];
+  const rows=[row(0),row(1,{world:'에오스',combat:999}),row(2,{world:'핼리오스',combat:998}),row(3,{world:'챌린저스',combat:997}),row(4,{world:'챌린저스2',combat:998}),row(5,{world:'챌린저스3',combat:999}),row(6,{world:'챌린저스4',combat:1000}),row(7,{world:'이벤트'})];
   assert.deepEqual(filterRank(rows).map(r=>r.world),['루나']);
   assert.deepEqual(filterRank(rows,{group:'eos-helios'}).map(r=>r.world),['에오스','핼리오스']);
-  assert.deepEqual(filterRank(rows,{group:'other'}).map(r=>r.world),['챌린저스']);
+  assert.deepEqual(filterRank(rows,{group:'other'}).map(r=>r.world),['이벤트']);
+  assert.equal(worldGroup('챌린저스1'),'challengers-1-3');
+  assert.deepEqual(filterRank(rows,{group:'challengers-1-3'}).map(r=>r.world),['챌린저스3','챌린저스2','챌린저스']);
+  assert.deepEqual(filterRank(rows,{group:'challengers-4'}).map(r=>r.world),['챌린저스4']);
+  assert.throws(()=>filterRank(rows,{group:'challengers-1-3',world:'챌린저스4'}),/일치하지/);
   assert.equal(filterRank(rows,{world:'에오스'}).length,1);
   assert.equal(worldGroup('헬리오스'),'eos-helios');
   assert.throws(()=>filterRank(rows,{group:'regular',world:'에오스'}),/일치하지/);
