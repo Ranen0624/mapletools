@@ -1,4 +1,4 @@
-import {MAX_CSV_BYTES,MIN_LEVEL,MAX_LEVEL,WORLD_GROUPS,worldGroup,jobExcluded,prepareSnapshot,validateSnapshot,validDate} from './mystery-core.js?v=20261111-v20.1';
+import {MAX_CSV_BYTES,groupMinLevel,MAX_LEVEL,WORLD_GROUPS,worldGroup,jobExcluded,prepareSnapshot,validateSnapshot,validDate} from './mystery-core.js?v=20261219-1';
 const poolsByFetcher=new WeakMap();
 const historyPath=(file,date)=>typeof file==='string'&&new RegExp(`^data/mystery-history/${date}/[a-f0-9]{64}\\.json$`).test(file);
 async function readPool(pool,date,base,fetcher) {
@@ -72,11 +72,11 @@ export async function loadRankingSource({fetcher=fetch,base=new URL('.',import.m
     const extras={...(availableDates.length?{availableDates}:{}),availableDateModes,preferredApiMode:config.preferredApiMode,historyRetentionDays,availableJobs:index.jobs.filter(j=>!jobExcluded(j)),availableWorlds:index.worlds,selectionCounts:{},downloadJSON:null,downloadCSV:null,...(collection?{collection}:{} )};
     if(!query) return {...prepareSnapshot([],{date:index.data_date,source:index.source,coverage:index.coverage,updatedAt:index.updated_at}),...extras};
     if((index.schema_version===1&&!/^data\/mystery-cache\/[a-f0-9]{64}\.json$/.test(query.file)) || !Array.isArray(query.counts)) throw Error('공개 데이터 파일 정보를 확인하세요.');
-    const counts=new Map(query.counts);
-    if(counts.size!==MAX_LEVEL-MIN_LEVEL+1 || [...counts].some(([level,count])=>!Number.isInteger(level)||level<MIN_LEVEL||level>MAX_LEVEL||!Number.isSafeInteger(count)||count<0)) throw Error('공개 집계 수를 확인하세요.');
+    const counts=new Map(query.counts),floor=groupMinLevel(group);
+    if(counts.size!==MAX_LEVEL-floor+1 || [...counts].some(([level,count])=>!Number.isInteger(level)||level<floor||level>MAX_LEVEL||!Number.isSafeInteger(count)||count<0)) throw Error('공개 집계 수를 확인하세요.');
     let data;
     if(index.schema_version===2) {
-      if(!Array.isArray(index.pools)||!Array.isArray(query.refs)||new Set(query.refs).size!==query.refs.length||query.refs.length>(MAX_LEVEL-MIN_LEVEL+1)*10) throw Error('날짜별 상위 기록을 확인하세요.');
+      if(!Array.isArray(index.pools)||!Array.isArray(query.refs)||new Set(query.refs).size!==query.refs.length||query.refs.length>(MAX_LEVEL-floor+1)*10) throw Error('날짜별 상위 기록을 확인하세요.');
       let next=0;
       for(const p of index.pools) { if(!Number.isSafeInteger(p.first)||p.first!==next||!Number.isInteger(p.count)||p.count<1||p.count>700||!historyPath(p.file,index.data_date)) throw Error('날짜별 기록 목록을 확인하세요.'); next+=p.count; }
       if(query.refs.some(id=>!Number.isSafeInteger(id)||id<0||id>=next)) throw Error('날짜별 캐릭터 참조를 확인하세요.');

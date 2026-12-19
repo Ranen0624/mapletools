@@ -185,6 +185,15 @@ test('world category changes rebuild the selector and persist distinct ranking s
   assert.equal(d.getElementById('podium-1').querySelector('h3').textContent,'검증전용1');assert.match(w.location.search,/group=eos-helios/);
   d.getElementById('world-group').value='regular';d.getElementById('world-group').dispatchEvent(new w.Event('change'));assert.equal(d.getElementById('world').value,'');dom.window.close();
 });
+test('Challengers accepts a 280 link and shows the actual peak only for the queried group',async()=>{
+  const s=core.prepareSnapshot([],{date:'2026-12-18'});
+  s.collection={state:'scanned',candidates:10,verified:10,pending:0,failed:0,processed:10,challengers_highest:{'챌린저스':278,'챌린저스2':274,'챌린저스3':274,'챌린저스4':274}};
+  const dom=await setup(s,'https://example.test/mystery.html?group=challengers-4&min=280&max=289'),d=dom.window.document;
+  assert.equal(d.getElementById('min-level').value,'280');
+  assert.equal(d.getElementById('max-level').value,'289');
+  assert.match(d.getElementById('coverage-note').textContent,/챌린저스 4.*274.*280~300/);
+  dom.window.close();
+});
 test('old 280 links are clamped to 290 and a named Eos link infers its group',async()=>{
   const dom=await setup(core.emptySnapshot(),'https://example.test/mystery.html?min=280&max=300&world=%EC%97%90%EC%98%A4%EC%8A%A4');
   const d=dom.window.document;assert.equal(d.getElementById('min-level').value,'290');assert.equal(d.getElementById('world-group').value,'eos-helios');assert.equal(d.getElementById('world').value,'에오스');assert.match(d.getElementById('feedback').textContent,/290/);dom.window.close();
@@ -339,4 +348,26 @@ test('only final job names appear in KMS release order across sources and links'
   assert.match(d.getElementById('feedback').textContent,/6차/);
   d.getElementById('filter-reset').click();await flush();
   assert.deepEqual(names(),JOBS.filter(j=>!core.jobExcluded(j))); dom.window.close();
+});
+
+test('Challengers links, world menus and dated empty results stay in their own group',async()=>{
+  const s=core.prepareSnapshot([],{date:'2026-12-18'});
+  s.collection={state:'scanned',candidates:10,verified:10,pending:0,failed:0,processed:10};
+  const dom=await setup(s,'https://example.test/mystery.html?world=챌린저스1'),w=dom.window,d=w.document;
+  const group=d.getElementById('world-group'),world=d.getElementById('world');
+  assert.equal(group.value,'challengers-1-3');
+  assert.equal(d.getElementById('min-level').value,'280');
+  assert.equal(d.getElementById('max-level').options.length,21);
+  assert.equal(world.value,'챌린저스');
+  assert.deepEqual([...world.options].slice(1).map(o=>o.text),['챌린저스1','챌린저스2','챌린저스3']);
+  group.value='challengers-4';group.dispatchEvent(new w.Event('change'));
+  assert.deepEqual([...world.options].map(o=>o.value),['','챌린저스4']);
+  d.getElementById('mystery-form').dispatchEvent(new w.Event('submit',{cancelable:true}));await flush();
+  assert.match(w.location.search,/group=challengers-4/);
+  assert.match(d.getElementById('coverage-note').textContent,/챌린저스 4.*없습니다/);
+  assert.equal(d.querySelector('#podium-1 h3').textContent,'해당 캐릭터 없음');
+  group.value='regular';group.dispatchEvent(new w.Event('change'));
+  assert.equal(d.getElementById('min-level').value,'290');
+  assert.equal(d.getElementById('min-level').options.length,11);
+  dom.window.close();
 });
