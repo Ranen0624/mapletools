@@ -194,6 +194,16 @@ test('Challengers accepts a 280 link and shows the actual peak only for the quer
   assert.match(d.getElementById('coverage-note').textContent,/챌린저스 4.*274.*280~300/);
   dom.window.close();
 });
+test('a filtered empty result never denies a confirmed same-day Challengers promotion',async()=>{
+  const s=core.prepareSnapshot([],{date:'2026-12-19'});
+  s.availableWorlds=['챌린저스4'];
+  s.collection={state:'scanned',candidates:1,verified:1,pending:0,failed:0,processed:1,challengers_highest:{'챌린저스4':278}};
+  const dom=await setup(s,'https://example.test/mystery.html?group=challengers-4&min=290');
+  const note=dom.window.document.getElementById('coverage-note').textContent;
+  assert.doesNotMatch(note,/278/);
+  assert.match(note,/선택한 조건/);
+  dom.window.close();
+});
 test('old 280 links are clamped to 290 and a named Eos link infers its group',async()=>{
   const dom=await setup(core.emptySnapshot(),'https://example.test/mystery.html?min=280&max=300&world=%EC%97%90%EC%98%A4%EC%8A%A4');
   const d=dom.window.document;assert.equal(d.getElementById('min-level').value,'290');assert.equal(d.getElementById('world-group').value,'eos-helios');assert.equal(d.getElementById('world').value,'에오스');assert.match(d.getElementById('feedback').textContent,/290/);dom.window.close();
@@ -313,6 +323,8 @@ test('partial API-only ranks disclose champion failure and unknown training gear
    api_fallback:{policy:'dated-partial-api-v1',failed_endpoint:'user/union-champion',error_code:'OPENAPI00004',equipment_verified:false}};
  const dom=await setup({...core.prepareSnapshot([row(0,{job:'나이트로드',calculation})]),collection:{verified:1,pending:0,calculating:0,failed:0,unverified:0,api_only_from_partial:1}}),d=dom.window.document;
  assert.match(d.getElementById('snapshot-basis').textContent,/조회 실패 1명은 API 착용값만 반영/);
+ assert.match(d.getElementById('coverage-note').textContent,/유니온 챔피언.*API 착용 전투력만/);
+ assert.doesNotMatch(d.getElementById('coverage-note').textContent,/장착 조합 포함/);
  d.querySelector('#podium-1 .name-button').click();await flush();
  const text=d.getElementById('profile-facts').textContent;
  assert.match(text,/유니온 챔피언 조회 실패.*API 착용값만 반영/);assert.match(text,/장비·사냥 세팅 미확인.*프리셋 계산 안 함/);

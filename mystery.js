@@ -95,12 +95,17 @@ function render() {
   $('snapshot-exclusions').textContent=['제논·데몬어벤져 집계 제외',...collectionNotes].join(' · ');
   updateDownloads();
   $('coverage-note').textContent=excluded?'제논·데몬어벤져는 집계에서 제외합니다.':local?`${c.data_date} 내 파일 기준 순위 · 홈페이지 공개 데이터와 별개입니다.`:failure?'불러오지 못했습니다. 잠시 후 다시 검색해 주세요.':snapshot.uncollectedDate?'선택한 날짜는 미수집입니다. 다른 기준일을 선택하세요.':ranked.length?`${c.status==='partial'?'일부 수집·검증 · ':''}${['presets-and-owned-android','presets-owned-android-cash-plus'].includes(c.calculation_scope)?'확인된 안드로이드 장착 조합 포함 · ':preset?'프리셋 계산값 · ':''}수집본 내 순위입니다.`:'선택 조건의 기록이 아직 없습니다.';
+  if(!busy&&!failure&&!local&&currentRanked.length&&currentRanked.every(r=>r.calculation?.api_fallback)) {
+    $('coverage-note').textContent='표시된 캐릭터는 유니온 챔피언 정보를 조회할 수 없어 API 착용 전투력만 반영했습니다.';
+  }
   if(!busy&&!excluded&&!failure&&!local&&!ranked.length&&o.group.startsWith('challengers-')&&snapshot.collection?.state==='scanned'&&c.data_date>='2026-12-18') {
     $('data-status').textContent='조건에 맞는 캐릭터 없음';
     const selected=o.world?[o.world]:WORLD_GROUPS[o.group].worlds;
+    // A character can gain levels between the name ranking and the daily basic snapshot.
+    const hasEligibleWorld=selected.some(w=>snapshot.availableWorlds?.includes(w)||c.worlds.includes(w));
     const peak=Math.max(...selected.map(w=>snapshot.collection.challengers_highest?.[w]));
     const label=o.world==='챌린저스'?'챌린저스1':o.world||WORLD_GROUPS[o.group].label;
-    $('coverage-note').textContent=Number.isInteger(peak)&&peak<groupMinLevel(o.group)
+    $('coverage-note').textContent=!hasEligibleWorld&&Number.isInteger(peak)&&peak<groupMinLevel(o.group)
       ?`${c.data_date} 기준 ${label}의 랭킹 최고 레벨은 ${peak}입니다. 280~300레벨에 해당하는 캐릭터가 없습니다.`
       :`${c.data_date} 기준 ${label}에서 선택한 조건에 해당하는 공개 기록이 없습니다.`;
     for(let i=1;i<=3;i++) {
