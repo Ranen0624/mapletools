@@ -254,6 +254,15 @@ test('v19 requires exact equipped validation before any preset candidate, includ
   const valid=prepareSnapshot([row(0,{combat:120,calculation:make()})],{coverage:{equipped_validation_policy:'equipped-exact-v1'}});
   assert.equal(valid.coverage.equipped_validation_policy,'equipped-exact-v1');
   assert.deepEqual(parseImport(snapshotCSV(valid)).characters,valid.characters);
+  const trio={equipment:2,hyper:1,ability:1};
+  const three=make({version:'preset-api-v20.4',presets:trio});
+  for(const world of ['챌린저스','챌린저스2','챌린저스3','챌린저스4']){
+    const snapshot=prepareSnapshot([row(0,{world,combat:120,calculation:three})]);
+    assert.deepEqual(parseImport(snapshotCSV(snapshot)).characters[0].calculation.presets,trio);
+    assert.throws(()=>prepareSnapshot([row(0,{world,combat:120,calculation:make()})]));
+  }
+  for(const world of ['유니온','에오스','핼리오스'])
+    assert.throws(()=>prepareSnapshot([row(0,{world,combat:120,calculation:three})]));
   const patched=make({version:'preset-api-v20.1'});
   assert.equal(prepareSnapshot([row(0,{combat:120,calculation:patched})]).characters[0].calculation.version,'preset-api-v20.1');
   assert.throws(()=>prepareSnapshot([row(0,{combat:120,calculation:{...patched,baseline_combat:99,baseline_status:'mismatch'}})]));
