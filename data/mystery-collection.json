@@ -11,7 +11,7 @@
   "cash_effect_policy": "cash-base-and-confirmed-plus-v1",
   "value_basis": {
     "name_world_job_level_image": "character/basic",
-    "combat": "max(same-day character/stat API combat power, calculable assumed equipment/hyper/ability/union/Android/cash preset combinations); no fitted stat residuals; missing preset options remain uncomputed"
+    "combat": "max(same-day character/stat API combat power, calculable assumed equipment/hyper/ability/union (except Challengers)/Android/cash preset combinations); no fitted stat residuals; missing preset options remain uncomputed"
   },
   "ranking_basis": "max(actual same-day API combat power, preset candidates permitted only after exact independent equipped validation and consistent sources); unobserved ammunition is API-only",
   "excluded_jobs": [
@@ -59,16 +59,16 @@
     "scope_excluded": 0,
     "confirmed_name_pairs": 3,
     "duplicate_verified_rows": 0,
-    "as_of": "2026-12-21T04:31:07.970696+00:00",
+    "as_of": "2026-12-21T05:20:46.630709+00:00",
     "selected_sources": {
-      "api": 99493,
-      "preset": 114513
+      "api": 99245,
+      "preset": 114761
     },
-    "api_only_from_partial": 9275,
+    "api_only_from_partial": 4699,
     "equipped_validation": {
-      "matched": 162960,
-      "mismatch": 8585,
-      "unavailable": 42461
+      "matched": 163366,
+      "mismatch": 12059,
+      "unavailable": 38581
     },
     "error_breakdown": {
       "character/basic:OPENAPI00003": 13,

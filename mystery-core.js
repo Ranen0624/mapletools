@@ -91,7 +91,9 @@ export function normalizeCharacter(row, fallbackDate = '') {
     const major=calculatorMajorVersion(c?.version);
     const modern=major>=18;
     const power=v=>Number.isSafeInteger(v)&&v>=0;
-    const validPresets=p&&['equipment','hyper','ability','union'].every(k=>Number.isInteger(p[k])&&p[k]>=1&&p[k]<=(k==='union'?10:3));
+    const noUnion=worldGroup(world).startsWith('challengers-');
+    const slots=noUnion?['equipment','hyper','ability']:['equipment','hyper','ability','union'];
+    const validPresets=p&&(!noUnion||!Object.hasOwn(p,'union'))&&slots.every(k=>Number.isInteger(p[k])&&p[k]>=1&&p[k]<=(k==='union'?10:3));
     const policy=c?.equipment_policy,excluded=c?.excluded_equipment_presets;
     const trainingNames=new Set(['어비스 헌터 링','어비스 헌터스 링','정령의 펜던트','스페셜 정령의 펜던트']);
     let activeTraining=false;
@@ -108,7 +110,7 @@ export function normalizeCharacter(row, fallbackDate = '') {
         !Number.isSafeInteger(major)||
         typeof c.observed_at!=='string'||!/^\d{4}-\d{2}-\d{2}T/.test(c.observed_at)||Number.isNaN(Date.parse(c.observed_at))) return null;
     calculation={basis:'preset',api_combat:c.api_combat,baseline_combat:c.baseline_combat,
-      presets:p?Object.fromEntries(['equipment','hyper','ability','union'].map(k=>[k,p[k]])):null,
+      presets:p?Object.fromEntries(slots.map(k=>[k,p[k]])):null,
       version:c.version,observed_at:c.observed_at,combinations:c.combinations};
     if(modern) {
       const candidate=c.preset_combat,available=candidate!==null;

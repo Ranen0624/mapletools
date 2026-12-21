@@ -1,7 +1,7 @@
 import {JOBS} from './jobs.js?v=20261213-1';
-import {groupMinLevel,MAX_LEVEL,MAX_CSV_BYTES,WORLD_GROUPS,worldGroup,jobExcluded,emptySnapshot,filterRank,parseLocalImport,collectionStatus,snapshotCSV,validDate,ammunitionHoldNotice,AMMUNITION_LIMITATION,AMMUNITION_POLICY,AMMUNITION_ASSUMPTION,SELECTION_POLICY,SELECTION_NOTICE} from './mystery-core.js?v=20261219-1';
-import {loadRankingSource} from './mystery-source.js?v=20261219-1';
-import {loadCharacterDetail} from './mystery-details.js?v=20261219-1';
+import {groupMinLevel,MAX_LEVEL,MAX_CSV_BYTES,WORLD_GROUPS,worldGroup,jobExcluded,emptySnapshot,filterRank,parseLocalImport,collectionStatus,snapshotCSV,validDate,ammunitionHoldNotice,AMMUNITION_LIMITATION,AMMUNITION_POLICY,AMMUNITION_ASSUMPTION,SELECTION_POLICY,SELECTION_NOTICE} from './mystery-core.js?v=20261221-2';
+import {loadRankingSource} from './mystery-source.js?v=20261221-2';
+import {loadCharacterDetail} from './mystery-details.js?v=20261221-2';
 const $ = id => document.getElementById(id);
 let downloadURLs=[];
 let snapshot=emptySnapshot(),local=false,failure='',busy=false,importVersion=0;
@@ -48,7 +48,7 @@ function podium(rank,character) {
 }
 function render() {
   if(local&&localSnapshots.length)snapshot=localSnapshots.find(s=>s.coverage.data_date===$('data-date').value)||localSnapshots[0];
-  const o=options(),excluded=jobExcluded(o.job); let ranked;
+  const o=options(),excluded=jobExcluded(o.job),noUnion=o.group.startsWith('challengers-'); let ranked;
   try { ranked=excluded?[]:filterRank(snapshot.characters,o); } catch(e) { $('feedback').textContent=e.message; return false; }
   currentRanked=ranked.slice(0,10);
   $('result-section')?.setAttribute('aria-busy',String(busy));$('result-section')?.classList.toggle('is-loading',busy);
@@ -77,12 +77,16 @@ function render() {
   if(c.ammunition_policy===AMMUNITION_POLICY) $('snapshot-basis').textContent+=' '+AMMUNITION_ASSUMPTION;
   if(c.equipped_validation_policy==='equipped-exact-v1') $('snapshot-basis').textContent='착용 검산을 통과한 프리셋만 비교합니다. 불일치·탄약 미확인은 API 착용값만 반영합니다. '+$('snapshot-basis').textContent;
   else if(c.selection_policy===SELECTION_POLICY) $('snapshot-basis').textContent=SELECTION_NOTICE+' '+$('snapshot-basis').textContent.replace('장비·하이퍼·어빌리티·유니온 프리셋의 계산 전투력으로 비교합니다.','');
-  if(snapshot.collection?.api_only_from_partial) $('snapshot-basis').textContent+=` 유니온 챔피언 조회 실패 ${snapshot.collection.api_only_from_partial.toLocaleString('ko-KR')}명은 API 착용값만 반영했습니다. 해당 기록의 장비·사냥 세팅은 미확인입니다.`;
+  if(noUnion&&preset) {
+    $('snapshot-basis').textContent=$('snapshot-basis').textContent.replace('장비·하이퍼·어빌리티·유니온 프리셋의 계산 전투력으로 비교합니다.','')+' 챌린저스는 유니온 없이 장비·하이퍼·어빌리티 프리셋을 비교합니다.';
+  }
+  if(!noUnion&&snapshot.collection?.api_only_from_partial) $('snapshot-basis').textContent+=` 유니온 챔피언 조회 실패 ${snapshot.collection.api_only_from_partial.toLocaleString('ko-KR')}명은 API 착용값만 반영했습니다. 해당 기록의 장비·사냥 세팅은 미확인입니다.`;
   if(c.equipment_policy==='exclude-training-presets-v1') $('snapshot-basis').textContent+=' 어비스 헌터스 링·정령의 펜던트가 있는 사냥 장비 프리셋은 제외합니다.';
   if(c.cash_effect_policy==='cash-base-and-confirmed-plus-v1') $('snapshot-basis').textContent+=' 캐시 능력치는 실제 적용 슬롯으로 계산하고, 확인된 마스터라벨 전투 플러스의 코디 프리셋 조합을 포함합니다.';
   const errors=snapshot.collection?.error_breakdown||{},championErrors=Object.entries(errors).filter(([key])=>key.startsWith('user/union-champion:')).reduce((n,[,count])=>n+count,0);
   const basicErrors=Object.entries(errors).filter(([key])=>key.startsWith('character/basic:')).reduce((n,[,count])=>n+count,0);
-  if(championErrors||basicErrors)$('snapshot-basis').textContent+=` 날짜별 API 조회 불가: 유니온 챔피언 ${championErrors.toLocaleString('ko-KR')}명 · 기본 정보 ${basicErrors.toLocaleString('ko-KR')}명.`;
+  if(noUnion&&basicErrors)$('snapshot-basis').textContent+=' 기본 정보 조회 불가 '+basicErrors.toLocaleString('ko-KR')+'명.';
+  else if(!noUnion&&(championErrors||basicErrors))$('snapshot-basis').textContent+=` 날짜별 API 조회 불가: 유니온 챔피언 ${championErrors.toLocaleString('ko-KR')}명 · 기본 정보 ${basicErrors.toLocaleString('ko-KR')}명.`;
   const emptyBasic=errors['character/basic:empty_snapshot']||0,idErrors=Object.entries(errors).filter(([key])=>key.startsWith('id:')).reduce((n,[,count])=>n+count,0);
   if(emptyBasic)$('snapshot-basis').textContent+=` 기본 정보 중 ${emptyBasic.toLocaleString('ko-KR')}명은 기준일 응답의 캐릭터 항목이 비어 있습니다.`;
   if(idErrors)$('snapshot-basis').textContent+=` 현재 캐릭터 식별정보 조회 불가 ${idErrors.toLocaleString('ko-KR')}명.`;
@@ -96,7 +100,7 @@ function render() {
   updateDownloads();
   $('coverage-note').textContent=excluded?'제논·데몬어벤져는 집계에서 제외합니다.':local?`${c.data_date} 내 파일 기준 순위 · 홈페이지 공개 데이터와 별개입니다.`:failure?'불러오지 못했습니다. 잠시 후 다시 검색해 주세요.':snapshot.uncollectedDate?'선택한 날짜는 미수집입니다. 다른 기준일을 선택하세요.':ranked.length?`${c.status==='partial'?'일부 수집·검증 · ':''}${['presets-and-owned-android','presets-owned-android-cash-plus'].includes(c.calculation_scope)?'확인된 안드로이드 장착 조합 포함 · ':preset?'프리셋 계산값 · ':''}수집본 내 순위입니다.`:'선택 조건의 기록이 아직 없습니다.';
   if(!busy&&!failure&&!local&&currentRanked.length&&currentRanked.every(r=>r.calculation?.api_fallback)) {
-    $('coverage-note').textContent='표시된 캐릭터는 유니온 챔피언 정보를 조회할 수 없어 API 착용 전투력만 반영했습니다.';
+    $('coverage-note').textContent=noUnion?'이 수집본은 API 착용 전투력만 반영했습니다.':'표시된 캐릭터는 유니온 챔피언 정보를 조회할 수 없어 API 착용 전투력만 반영했습니다.';
   }
   if(!busy&&!excluded&&!failure&&!local&&!ranked.length&&o.group.startsWith('challengers-')&&snapshot.collection?.state==='scanned'&&c.data_date>='2026-12-18') {
     $('data-status').textContent='조건에 맞는 캐릭터 없음';
@@ -239,7 +243,7 @@ function showOutfit(character,trigger) {
     $('profile-facts').append(fact('프리셋 계산값',c.preset_combat===null?(c.equipped_validation_policy==='equipped-exact-v1'?'미반영':'계산 가능한 조합 없음'):c.preset_combat.toLocaleString('ko-KR')),
       fact('반영 기준',c.selected_source==='api'?'API 착용값 선택':'가정 프리셋 계산값 선택'));
     if(c.api_fallback) {
-      $('profile-facts').append(fact('자료 상태','유니온 챔피언 조회 실패 · API 착용값만 반영'),
+      $('profile-facts').append(fact('자료 상태',worldGroup(character.world).startsWith('challengers-')?'프리셋 자료 미수집 · API 착용값만 반영':'유니온 챔피언 조회 실패 · API 착용값만 반영'),
         fact('장비 확인',c.review_reasons.includes('partial_training_equipment_observed')?'일부 사냥 장비 확인 · 전체 프리셋 미확인':'장비·사냥 세팅 미확인 · 프리셋 계산 안 함'));
     } else if(c.review_reasons.includes('training_presets_only'))$('profile-facts').append(fact('비교 범위','사냥 프리셋은 계산 제외 · API 착용값만 반영'));
     else if(!c.search_complete&&(c.equipped_validation_policy!=='equipped-exact-v1'||c.preset_combat!==null))$('profile-facts').append(fact('비교 범위','계산 가능한 프리셋만 비교'));
@@ -297,7 +301,7 @@ function presetInfo(character) {
   const p=character.calculation.presets;
   if(character.calculation.selected_source==='api')return 'API 착용 상태';
   if(!p)return '프리셋 계산 불가';
-  return `장비 ${p.equipment} · 하이퍼 ${p.hyper} · 어빌 ${p.ability} · 유니온 ${p.union}`+(character.calculation.android?.manual_equip?' · 안드로이드 장착':'')+(character.calculation.cash_plus?` · 코디 ${character.calculation.cash_plus.preset===0?'기본':character.calculation.cash_plus.preset}`:'');
+  return `장비 ${p.equipment} · 하이퍼 ${p.hyper} · 어빌 ${p.ability}`+(worldGroup(character.world).startsWith('challengers-')?'':` · 유니온 ${p.union}`)+(character.calculation.android?.manual_equip?' · 안드로이드 장착':'')+(character.calculation.cash_plus?` · 코디 ${character.calculation.cash_plus.preset===0?'기본':character.calculation.cash_plus.preset}`:'');
 }
 function powerLabel(character) {
   if(character.calculation?.selection_policy===SELECTION_POLICY)return character.calculation.selected_source==='api'?'API 착용 전투력':'가정 프리셋 전투력';

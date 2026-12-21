@@ -321,6 +321,12 @@ test('partial API-only ranks disclose champion failure and unknown training gear
    configuration_scope:'presets-owned-android-cash-plus',cash_effect_policy:'cash-base-and-confirmed-plus-v1',ammunition_policy:core.AMMUNITION_POLICY,
    ammunition:{name:'플레임 표창',attack:29,inventory_confirmed:false},
    api_fallback:{policy:'dated-partial-api-v1',failed_endpoint:'user/union-champion',error_code:'OPENAPI00004',equipment_verified:false}};
+ const ch=await setup({...core.prepareSnapshot([row(0,{world:'챌린저스4',job:'나이트로드',calculation})]),collection:{verified:1,pending:0,calculating:0,failed:0,unverified:0,api_only_from_partial:1}},'https://example.test/mystery.html?group=challengers-4');
+ const doc=ch.window.document;
+ assert.doesNotMatch(doc.getElementById('snapshot-basis').textContent,/챔피언 조회 실패/);
+ doc.querySelector('#podium-1 .name-button').click();await flush();
+ assert.doesNotMatch(doc.getElementById('profile-facts').textContent,/챔피언 조회 실패|유니온 undefined/);
+ ch.window.close();
  const dom=await setup({...core.prepareSnapshot([row(0,{job:'나이트로드',calculation})]),collection:{verified:1,pending:0,calculating:0,failed:0,unverified:0,api_only_from_partial:1}}),d=dom.window.document;
  assert.match(d.getElementById('snapshot-basis').textContent,/조회 실패 1명은 API 착용값만 반영/);
  assert.match(d.getElementById('coverage-note').textContent,/유니온 챔피언.*API 착용 전투력만/);
