@@ -59,15 +59,15 @@
     "scope_excluded": 0,
     "confirmed_name_pairs": 3,
     "duplicate_verified_rows": 0,
-    "as_of": "2026-12-21T06:16:36.133333+00:00",
+    "as_of": "2026-12-21T07:31:05.368163+00:00",
     "selected_sources": {
-      "api": 97600,
-      "preset": 116406
+      "api": 97502,
+      "preset": 116504
     },
     "api_only_from_partial": 4699,
     "equipped_validation": {
-      "matched": 166209,
-      "mismatch": 9216,
+      "matched": 166436,
+      "mismatch": 8989,
       "unavailable": 38581
     },
     "error_breakdown": {
