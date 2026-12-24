@@ -77,7 +77,7 @@ test('inclusive level boundaries, jobs/worlds, deterministic ties and top ten',(
   assert.equal(filterRank(rows,{job:'비숍'}).length,0);
   assert.equal(filterRank(rows,{world:'크로아'}).length,0);
   assert.equal(filterRank(rows).slice(3,10).length,7);
-  for(const options of [{min:289},{max:301},{min:299,max:290},{min:290.5}]) assert.throws(()=>filterRank(rows,options));
+  for(const options of [{min:289},{max:351},{min:299,max:290},{min:290.5}]) assert.throws(()=>filterRank(rows,options));
   const tied=[row(0,{name:'나',combat:100}),row(1,{name:'가',combat:100})];
   assert.equal(filterRank(tied)[0].name,'가');
 });

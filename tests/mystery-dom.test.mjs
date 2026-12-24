@@ -191,7 +191,7 @@ test('Challengers accepts a 280 link and shows the actual peak only for the quer
   const dom=await setup(s,'https://example.test/mystery.html?group=challengers-4&min=280&max=289'),d=dom.window.document;
   assert.equal(d.getElementById('min-level').value,'280');
   assert.equal(d.getElementById('max-level').value,'289');
-  assert.match(d.getElementById('coverage-note').textContent,/챌린저스 4.*274.*280~300/);
+  assert.match(d.getElementById('coverage-note').textContent,/챌린저스 4.*274.*280~350/);
   dom.window.close();
 });
 test('a filtered empty result never denies a confirmed same-day Challengers promotion',async()=>{
@@ -306,7 +306,7 @@ test('personal CSV older than seven days provides date-isolated statistics witho
 test('shared site navigation, exclusion explanation and filter reset are usable on the ranking page',async()=>{
   const dom=await setup(core.emptySnapshot(),'https://example.test/mystery.html?min=295&max=299&group=eos-helios&job=렌'),d=dom.window.document;
   assert.equal(d.querySelector('header.site-header #main-nav a[aria-current=page]').textContent,'명예의 전당');assert.match(d.querySelector('.scope-explanation').textContent,/API.*현재 착용 전투력.*사냥 세팅.*정확도/s);
-  d.getElementById('filter-reset').click();await flush();assert.equal(d.getElementById('min-level').value,'290');assert.equal(d.getElementById('max-level').value,'300');assert.equal(d.getElementById('job').value,'');assert.equal(d.getElementById('world-group').value,'regular');
+  d.getElementById('filter-reset').click();await flush();assert.equal(d.getElementById('min-level').value,'290');assert.equal(d.getElementById('max-level').value,'350');assert.equal(d.getElementById('job').value,'');assert.equal(d.getElementById('world-group').value,'regular');
   const app=await readFile(new URL('../app.js',import.meta.url),'utf8');dom.window.matchMedia=()=>({matches:true,addEventListener(){}});dom.window.IntersectionObserver=class{observe(){} disconnect(){}};dom.window.eval(await readFile(new URL('../sky/navigation.js',import.meta.url),'utf8'));
   dom.window.eval(app);
   const toggle=d.querySelector('.menu-toggle');toggle.click();assert.equal(toggle.getAttribute('aria-expanded'),'true');d.dispatchEvent(new dom.window.KeyboardEvent('keydown',{key:'Escape'}));assert.equal(toggle.getAttribute('aria-expanded'),'false');dom.window.close();
@@ -375,7 +375,7 @@ test('Challengers links, world menus and dated empty results stay in their own g
   const group=d.getElementById('world-group'),world=d.getElementById('world');
   assert.equal(group.value,'challengers-1-3');
   assert.equal(d.getElementById('min-level').value,'280');
-  assert.equal(d.getElementById('max-level').options.length,21);
+  assert.equal(d.getElementById('max-level').options.length,71);
   assert.equal(world.value,'챌린저스');
   assert.deepEqual([...world.options].slice(1).map(o=>o.text),['챌린저스1','챌린저스2','챌린저스3']);
   group.value='challengers-4';group.dispatchEvent(new w.Event('change'));
@@ -386,6 +386,23 @@ test('Challengers links, world menus and dated empty results stay in their own g
   assert.equal(d.querySelector('#podium-1 h3').textContent,'해당 캐릭터 없음');
   group.value='regular';group.dispatchEvent(new w.Event('change'));
   assert.equal(d.getElementById('min-level').value,'290');
-  assert.equal(d.getElementById('min-level').options.length,11);
+  assert.equal(d.getElementById('min-level').options.length,61);
   dom.window.close();
+});
+test('level 350 links keep their filter and distinguish a 300-only archive', async()=>{
+  const date='2026-12-23';
+  const url='https://example.test/mystery.html?min=301&max=350&date='+date;
+  for(const limit of [300,350]){
+    const s=core.prepareSnapshot([row(0,{observedAt:date,level:limit})],{date,coverage:{level_max:limit}});
+    const dom=await setup(s,url), d=dom.window.document;
+    assert.equal(d.getElementById('min-level').value,'301');
+    assert.equal(d.getElementById('max-level').value,'350');
+    if(limit===300) {
+      assert.match(d.getElementById('coverage-note').textContent,/300레벨까지만/);
+      assert.equal(d.querySelector('#podium-1 h3').textContent,'미수집');
+    } else {
+      assert.equal(d.querySelector('#podium-1 h3').textContent,s.characters[0].name);
+    }
+    dom.window.close();
+  }
 });
