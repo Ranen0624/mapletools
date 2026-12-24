@@ -8,11 +8,12 @@ import {resolve,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {writeHistory} from './mystery-history.mjs';
 import {pruneOrphans} from './mystery-orphans.mjs';
-import {calculatorMajorVersion,MIN_LEVEL,MAX_LEVEL,CHALLENGERS_MIN_LEVEL,groupMinLevel,WORLD_GROUPS,EXCLUDED_JOBS,jobExcluded,normalizeCharacter,worldGroup,prepareSnapshot,snapshotCSV,MAX_CSV_BYTES,AMMUNITION_JOBS,AMMUNITION_LIMITATION,AMMUNITION_POLICY,AMMUNITION_ASSUMPTION,SELECTION_POLICY,SELECTION_NOTICE} from '../mystery-core.js';
+import {calculatorMajorVersion,MIN_LEVEL,levelCeiling,CHALLENGERS_MIN_LEVEL,groupMinLevel,WORLD_GROUPS,EXCLUDED_JOBS,jobExcluded,normalizeCharacter,worldGroup,prepareSnapshot,snapshotCSV,MAX_CSV_BYTES,AMMUNITION_JOBS,AMMUNITION_LIMITATION,AMMUNITION_POLICY,AMMUNITION_ASSUMPTION,SELECTION_POLICY,SELECTION_NOTICE} from '../mystery-core.js';
 
 const compare=(a,b)=>b.combat-a.combat || a.name.localeCompare(b.name,'ko') || a.world.localeCompare(b.world,'ko');
 const requiresAmmoSource=version=>{const n=calculatorMajorVersion(version);return n>=11&&n<17;};
 export function queryAccumulator(date,proof) {
+  const ceiling=levelCeiling(date);
   const confirmed=new Set(),resolved=new Set();
   if(proof!==undefined) {
     if(proof?.policy!=='dated-basic-stat-recheck-v1'||proof.data_date!==date||!Array.isArray(proof.pairs)) throw Error('동명이인 재확인 기준을 확인하세요.');
@@ -51,7 +52,7 @@ export function queryAccumulator(date,proof) {
     const group=worldGroup(row.world),floor=groupMinLevel(group);
     for(const world of ['',row.world]) for(const job of ['',row.job]) {
       const key=JSON.stringify([group,world,job]);
-      if(!queries.has(key)) queries.set(key,{group,world,job,counts:new Map(Array.from({length:MAX_LEVEL-floor+1},(_,i)=>[floor+i,0])),levels:new Map()});
+      if(!queries.has(key)) queries.set(key,{group,world,job,counts:new Map(Array.from({length:ceiling-floor+1},(_,i)=>[floor+i,0])),levels:new Map()});
       const q=queries.get(key); q.counts.set(row.level,q.counts.get(row.level)+1);
       const top=q.levels.get(row.level)||[]; top.push(row); top.sort(compare); top.length=Math.min(10,top.length); q.levels.set(row.level,top);
     }
@@ -84,6 +85,7 @@ export async function publishIndex({input,audit,root,allowPartial=false,archive=
   if(incomplete&&!allowPartial) throw Error('전체 후보 API 검증과 오류 재확인이 끝난 작업만 공개할 수 있습니다. 중간 공개는 --allow-partial을 명시하세요.');
   const proof=progress.confirmed_name_reuse;
   if(proof!==undefined&&progress.api_mode!=='dated') throw Error('동명이인은 일일 기록으로만 확인합니다.');
+  const ceiling=levelCeiling(progress.data_date);
   const acc=queryAccumulator(progress.data_date,proof);
   const maximumAmmo=calculatorMajorVersion(progress.calculator_version)>=17;
   const exactEquipped=calculatorMajorVersion(progress.calculator_version)>=19;
@@ -115,7 +117,7 @@ export async function publishIndex({input,audit,root,allowPartial=false,archive=
   const highest=progress.challengers_highest;
   const challengers=['challengers-1-3','challengers-4'].flatMap(g=>WORLD_GROUPS[g].worlds);
   if(highest!==undefined && (!highest||progress.api_mode!=='dated'||Object.keys(highest).length!==challengers.length||
-      !challengers.every(w=>Number.isInteger(highest[w])&&highest[w]>0&&highest[w]<=MAX_LEVEL))) throw Error('챌린저스 월드별 랭킹을 확인하세요.');
+      !challengers.every(w=>Number.isInteger(highest[w])&&highest[w]>0&&highest[w]<=ceiling))) throw Error('챌린저스 월드별 랭킹을 확인하세요.');
   const coversChallengers=!!highest || [...acc.worlds].some(w=>groupMinLevel(worldGroup(w))===CHALLENGERS_MIN_LEVEL);
   const collection={...(highest?{challengers_highest:highest}:{}),state:counts.pending||counts.collected?'collecting':'scanned',candidates:progress.candidates,
     processed:progress.candidates-(counts.pending||0)-(counts.skipped||0),pending:counts.pending||0,failed:counts.error||0,skipped:counts.skipped||0,
@@ -126,7 +128,7 @@ export async function publishIndex({input,audit,root,allowPartial=false,archive=
     ...(exactEquipped?{equipped_validation:acc.baselineCounts}:{}),
     error_breakdown:Object.fromEntries(Object.entries(progress.error_breakdown||{}).filter(([k,v])=>/^(?:(?:user\/union-champion|character\/basic|id):OPENAPI\d{5}|character\/basic:empty_snapshot)$/.test(k)&&Number.isSafeInteger(v)&&v>=0))};
   const source=exactEquipped?'NEXON Open API · API 착용값·착용 검증 통과 프리셋 최댓값':selectMaximum?'NEXON Open API · API 착용값·가정 프리셋 최댓값':preset?`NEXON Open API · ${progress.api_mode==='dated'?'API 일일 기록 · ':''}${ownedAndroid?'프리셋·안드로이드':'프리셋'} 조합 계산`:'NEXON character/basic · character/stat API';
-  const coverage={status:'partial',level_min:coversChallengers?CHALLENGERS_MIN_LEVEL:MIN_LEVEL,level_max:MAX_LEVEL,jobs:[...acc.jobs].sort(),worlds:[...acc.worlds].sort(),
+  const coverage={status:'partial',level_min:coversChallengers?CHALLENGERS_MIN_LEVEL:MIN_LEVEL,level_max:ceiling,jobs:[...acc.jobs].sort(),worlds:[...acc.worlds].sort(),
     combat_basis:preset?'preset':'equipped',excluded_jobs:[...EXCLUDED_JOBS],...(['dated','live'].includes(progress.api_mode)?{api_mode:progress.api_mode}:{}),
     ...(ownedAndroid?{calculation_scope:scope}:{}),
     ...(cashPlus?{cash_effect_policy:'cash-base-and-confirmed-plus-v1'}:{}),
@@ -134,7 +136,7 @@ export async function publishIndex({input,audit,root,allowPartial=false,archive=
     ...(selectMaximum?{selection_policy:SELECTION_POLICY}:{}),
     ...(exactEquipped?{equipped_validation_policy:'equipped-exact-v1'}:{}),
     ...(combatOnly?{equipment_policy:'exclude-training-presets-v1'}:{}),
-    description:`${incomplete?'중간 공개본. ':''}290~300레벨${coversChallengers?' · 챌린저스 280~300레벨':''} ${acc.total.toLocaleString('ko-KR')}명 · ${ownedAndroid?'프리셋·안드로이드 조합':preset?'프리셋 계산':'API 착용'} 전투력 · 제논·데몬어벤져 제외`,
+    description:`${incomplete?'중간 공개본. ':''}290~${ceiling}레벨${coversChallengers?` · 챌린저스 280~${ceiling}레벨`:''} ${acc.total.toLocaleString('ko-KR')}명 · ${ownedAndroid?'프리셋·안드로이드 조합':preset?'프리셋 계산':'API 착용'} 전투력 · 제논·데몬어벤져 제외`,
     limitations:[...(cashPlus?['캐시 개별 능력치는 실제 적용 슬롯으로 검산하며, API에 활성화가 확인된 마스터라벨 전투 플러스의 코디 프리셋 조합을 포함합니다.']:[]),...(incomplete?[`아직 조회하지 않은 후보 ${collection.pending.toLocaleString('ko-KR')}명과 재확인 오류 ${collection.failed.toLocaleString('ko-KR')}건이 있습니다. 이후 수집으로 순위가 바뀔 수 있습니다.`]:[]),
       ...(acc.apiFallbackCount?[`유니온 챔피언 조회 실패 ${acc.apiFallbackCount.toLocaleString('ko-KR')}명은 같은 날짜의 기본정보·API 착용 전투력으로 포함합니다. 해당 기록은 프리셋을 계산하지 않았으며 장비·사냥 세팅과 코디 착용 목록은 미확인입니다.`]:[]),
       '이름 목록 확보에 사용한 랭킹 순위·레벨로 전투력 시상 순위를 결정하지 않습니다.',
@@ -185,7 +187,7 @@ export async function publishIndex({input,audit,root,allowPartial=false,archive=
     candidate_discovery:'ranking/overall API for names only; includes level 289 as a date-boundary buffer',
     candidates:progress.candidates,candidate_groups:discovery.candidate_groups,per_level_candidate_cap:null,
     ...(coversChallengers?{challengers_level_min:CHALLENGERS_MIN_LEVEL,challengers_discovery_min:CHALLENGERS_MIN_LEVEL-1}:{}),
-    display_level_min:MIN_LEVEL,display_level_max:MAX_LEVEL,published_characters:acc.total,api_verified_groups:groups,
+    display_level_min:MIN_LEVEL,display_level_max:ceiling,published_characters:acc.total,api_verified_groups:groups,
     collection,discovery_coverage:discovery.discovery_coverage,
     error_breakdown:progress.error_breakdown||{},
     notes:[...(exactEquipped?['equipped-exact-v1: only an exact independent equipped baseline with consistent sources permits a preset candidate; unobserved ammunition remains API-only.']:[]),...(!exactEquipped&&maximumAmmo?['Maximum projectile ownership is assumed: arrows +9, throwing stars +29, bullets +22. Inventory is not observed.'+(selectMaximum?' API CP is unchanged and compared with calculable assumed presets; exact baseline agreement is not required.':' Exact equipped baseline and all other preset checks remain required.')]:[]),...(progress.api_mode==='dated'?['All game data uses the requested API calendar date; collection.as_of is the publication cutoff, not a minute-specific game snapshot.']:[]),'Interim rankings compare published API-backed records as of collection.as_of; pending candidates are not included.',

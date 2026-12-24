@@ -317,3 +317,34 @@ test('daily pools and per-job counts separate Challengers 1–3 from 4',async()=
     }
   } finally {await rm(root,{recursive:true,force:true});}
 });
+test('new level ranges preserve dated group boundaries and reject incomplete counts',async()=>{
+  const root=await mkdtemp(join(tmpdir(),'mystery-350-'));
+  try {
+    const day='2026-12-23',input=join(root,'input.jsonl'),audit=join(root,'audit.json');
+    const high=rows.slice(0,4).map((row,i)=>({...row,world:['루나','에오스','챌린저스','챌린저스4'][i],
+      level:[301,350,350,301][i],observedAt:day}));
+    assert.throws(()=>queryAccumulator(day).add({...high[0],level:351}));
+    assert.throws(()=>queryAccumulator('2026-12-16').add({...high[0],observedAt:'2026-12-16'}));
+    await writeFile(join(root,'mystery-config.json'),'{"apiBase":""}');
+    await writeFile(input,high.map(row=>JSON.stringify(row)).join('\n'));
+    await writeFile(audit,JSON.stringify({data_date:day,candidates:4,counts:{verified:4}}));
+    await publishIndex({input,audit,root,archive:true});
+    let corrupt=false;
+    const fetcher=async url=>({ok:true,text:async()=>{
+      const raw=await readFile(join(root,new URL(url).pathname.slice(1)),'utf8');
+      const body=JSON.parse(raw);
+      if(corrupt&&body.queries)for(const q of body.queries)q.counts.pop();
+      return JSON.stringify(body);
+    }});
+    const load=group=>loadRankingSource({fetcher,base:new URL('https://archive.test/'),options:{date:day,group}});
+    for(const [i,group] of ['regular','eos-helios','challengers-1-3','challengers-4'].entries()){
+      const s=await load(group);
+      assert.equal(s.coverage.level_max,350);
+      assert.equal(Object.keys(s.selectionCounts).length,i<2?61:71);
+      assert.equal(s.selectionCounts[high[i].level],1);
+      assert.equal(filterRank(s.characters,{min:301,max:350,group})[0].level,high[i].level);
+    }
+    corrupt=true;
+    await assert.rejects(load('regular'),/공개 집계 수/);
+  } finally {await rm(root,{recursive:true,force:true});}
+});

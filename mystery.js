@@ -1,7 +1,7 @@
 import {JOBS} from './jobs.js?v=20261213-1';
-import {groupMinLevel,MAX_LEVEL,MAX_CSV_BYTES,WORLD_GROUPS,worldGroup,jobExcluded,emptySnapshot,filterRank,parseLocalImport,collectionStatus,snapshotCSV,validDate,ammunitionHoldNotice,AMMUNITION_LIMITATION,AMMUNITION_POLICY,AMMUNITION_ASSUMPTION,SELECTION_POLICY,SELECTION_NOTICE} from './mystery-core.js?v=20261221-2';
-import {loadRankingSource} from './mystery-source.js?v=20261221-2';
-import {loadCharacterDetail} from './mystery-details.js?v=20261221-2';
+import {groupMinLevel,MAX_LEVEL,MAX_CSV_BYTES,WORLD_GROUPS,worldGroup,jobExcluded,emptySnapshot,filterRank,parseLocalImport,collectionStatus,snapshotCSV,validDate,ammunitionHoldNotice,AMMUNITION_LIMITATION,AMMUNITION_POLICY,AMMUNITION_ASSUMPTION,SELECTION_POLICY,SELECTION_NOTICE} from './mystery-core.js?v=20261224-350';
+import {loadRankingSource} from './mystery-source.js?v=20261224-350';
+import {loadCharacterDetail} from './mystery-details.js?v=20261224-350';
 const $ = id => document.getElementById(id);
 let downloadURLs=[];
 let snapshot=emptySnapshot(),local=false,failure='',busy=false,importVersion=0;
@@ -110,7 +110,7 @@ function render() {
     const peak=Math.max(...selected.map(w=>snapshot.collection.challengers_highest?.[w]));
     const label=o.world==='챌린저스'?'챌린저스1':o.world||WORLD_GROUPS[o.group].label;
     $('coverage-note').textContent=!hasEligibleWorld&&Number.isInteger(peak)&&peak<groupMinLevel(o.group)
-      ?`${c.data_date} 기준 ${label}의 랭킹 최고 레벨은 ${peak}입니다. 280~300레벨에 해당하는 캐릭터가 없습니다.`
+      ?`${c.data_date} 기준 ${label}의 랭킹 최고 레벨은 ${peak}입니다. 280~${c.level_max}레벨에 해당하는 캐릭터가 없습니다.`
       :`${c.data_date} 기준 ${label}에서 선택한 조건에 해당하는 공개 기록이 없습니다.`;
     for(let i=1;i<=3;i++) {
       const card=$('podium-'+i);
@@ -123,6 +123,15 @@ function render() {
     $('data-status').textContent='사용 탄약 정보 확인 불가 · 검증 보류';
     $('coverage-note').textContent=ammoNotice;
     for(let i=1;i<=3;i++){const card=$('podium-'+i);card.querySelector('.image-missing').textContent='검증 보류';card.querySelector('.character-name').textContent='검증 보류';}
+  }
+  if(!busy && !local && !failure && !excluded && c.data_date && Number(o.min)>c.level_max) {
+    $('data-status').textContent='선택 레벨 미수집';
+    $('coverage-note').textContent=`${c.data_date} 기록은 ${c.level_max}레벨까지만 수집했습니다.`;
+    for(let i=1;i<=3;i++) {
+      const card=$('podium-'+i);
+      card.querySelector('.image-missing').textContent='미수집';
+      card.querySelector('.character-name').textContent='미수집';
+    }
   }
   if(busy){$('snapshot-date').textContent=o.date||'최신 기록 확인 중';$('snapshot-progress').textContent='수집 기록 확인 중…';$('result-subtitle').textContent='조건에 맞는 기록을 확인하고 있습니다.';$('coverage-note').textContent='순위 기록을 불러오는 중입니다…';}
   const rows=ranked.slice(3,10).map((r,i)=>{ const row=el('tr'),name=el('td');name.append(nameButton(r));row.append(el('td','',String(i+4)),name);for(const v of [r.world,r.job,r.level])row.append(el('td','',String(v)));const combat=el('td','',r.combat.toLocaleString('ko-KR')); if(r.calculation) combat.append(el('small','preset-info',presetInfo(r))); row.append(combat);return row; });
@@ -170,7 +179,7 @@ for(const [key,id] of [['min','min-level'],['max','max-level'],['job','job'],['g
   else $('feedback').textContent=`링크의 잘못된 조건을 기본 범위로 바꿨습니다. 최소 레벨은 ${groupMinLevel(initialGroup)}입니다.`;
 }
 if(!params.has('group')&&$('world').value) $('world-group').value=worldGroup($('world').value);
-if(Number($('min-level').value)>Number($('max-level').value)) { setLevelRange($('world-group').value,true); $('feedback').textContent=`링크의 레벨 범위가 올바르지 않아 ${groupMinLevel($('world-group').value)}~300으로 표시합니다.`; }
+if(Number($('min-level').value)>Number($('max-level').value)) { setLevelRange($('world-group').value,true); $('feedback').textContent=`링크의 레벨 범위가 올바르지 않아 ${groupMinLevel($('world-group').value)}~${MAX_LEVEL}으로 표시합니다.`; }
 addDataOptions();
 $('world-group').addEventListener('change',()=>{setLevelRange($('world-group').value);updateWorlds();});
 $('mystery-form').addEventListener('submit',async e=>{ e.preventDefault(); $('feedback').textContent=''; if(jobExcluded(options().job)) {render();return;}
