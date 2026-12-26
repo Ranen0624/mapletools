@@ -348,3 +348,22 @@ test('new level ranges preserve dated group boundaries and reject incomplete cou
     await assert.rejects(load('regular'),/공개 집계 수/);
   } finally {await rm(root,{recursive:true,force:true});}
 });
+
+test('same-job name transfers require dated evidence for both IDs and distinct matching levels',()=>{
+  const ids=['a','b'].map(k=>'mt_'+k.repeat(64));
+  const a={...rows[0],ocid:ids[0]}, b={...a,ocid:ids[1],level:a.level+1};
+  const proof={data_date:date,policy:'dated-basic-stat-recheck-v1',pairs:[ids]};
+  const item={ids,levels:[a.level,b.level],policy:'distinct-names-previous-day-v1',previous:'2026-10-18'};
+  for(const order of [[a,b],[b,a]]){
+    const acc=queryAccumulator(date,{...proof,same_job:[item]});
+    order.forEach(acc.add);
+    assert.equal(acc.confirmedPairs,1);assert.equal(acc.total,2);
+  }
+  for(const same_job of [[],[{...item,levels:[a.level,a.level+2]}]]){
+    const acc=queryAccumulator(date,{...proof,same_job});
+    acc.add(a);assert.throws(()=>acc.add(b),/충돌/);
+  }
+  for(const bad of [{previous:date},{levels:[b.level,b.level]},{ids:[ids[0],ids[0]]},{policy:''}]){
+    assert.throws(()=>queryAccumulator(date,{...proof,same_job:[{...item,...bad}]}),/검증/);
+  }
+});
