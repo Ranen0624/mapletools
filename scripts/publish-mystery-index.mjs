@@ -14,12 +14,25 @@ const compare=(a,b)=>b.combat-a.combat || a.name.localeCompare(b.name,'ko') || a
 const requiresAmmoSource=version=>{const n=calculatorMajorVersion(version);return n>=11&&n<17;};
 export function queryAccumulator(date,proof) {
   const ceiling=levelCeiling(date);
-  const confirmed=new Set(),resolved=new Set();
+  const confirmed=new Set(),resolved=new Set(),sameJob=new Map();
   if(proof!==undefined) {
     if(proof?.policy!=='dated-basic-stat-recheck-v1'||proof.data_date!==date||!Array.isArray(proof.pairs)) throw Error('동명이인 재확인 기준을 확인하세요.');
     for(const pair of proof.pairs){
       if(!Array.isArray(pair)||pair.length!==2||!pair.every(isPublicCharacterId)||pair[0]===pair[1]) throw Error('동명이인 재확인 키를 확인하세요.');
       confirmed.add([...pair].sort().join('/'));
+    }
+    if(proof.same_job!==undefined){
+      if(!Array.isArray(proof.same_job)) throw Error('동명이인 추가 검증 형식 오류');
+      const prev=new Date(Date.parse(date+'T00:00:00Z')-86400000).toISOString().slice(0,10);
+      for(const item of proof.same_job){
+        const {ids,levels,policy,previous}=item;
+        if(policy!=='distinct-names-previous-day-v1'||previous!==prev||
+           !Array.isArray(ids)||ids.length!==2||!ids.every(isPublicCharacterId)||ids[0]>=ids[1]||
+           !confirmed.has(ids.join('/'))||sameJob.has(ids.join('/'))||
+           !Array.isArray(levels)||levels.length!==2||!levels.every(Number.isInteger)||levels[0]===levels[1])
+          throw Error('동명이인 추가 검증 근거를 확인하세요.');
+        sameJob.set(ids.join('/'),new Map(ids.map((id,i)=>[id,levels[i]])));
+      }
     }
   }
   const seen=new Map(),names=new Map(),queries=new Map(),jobs=new Set(),worlds=new Set(),bases=new Set(),scopes=new Set(),policies=new Set(),selectionCounts={api:0,preset:0},baselineCounts={matched:0,mismatch:0,unavailable:0}; let inputRows=0,scopeExcluded=0,apiFallbackCount=0;
@@ -40,11 +53,15 @@ export function queryAccumulator(date,proof) {
     const prior=names.get(nameKey);
     if(prior) {
       const pair=[publicCharacterId(prior.id),publicCharacterId(row.ocid)].sort().join('/');
-      if(!prior.id||!row.ocid||prior.job===row.job||prior.paired||!confirmed.has(pair))
+      const levels=sameJob.get(pair);
+      const independentlyConfirmed=levels
+        ? prior.job===row.job && levels.get(publicCharacterId(prior.id))===prior.level && levels.get(publicCharacterId(row.ocid))===row.level
+        : prior.job!==row.job;
+      if(!prior.id||!row.ocid||!independentlyConfirmed||prior.paired||!confirmed.has(pair))
         throw Error('같은 기준일 캐릭터의 식별자가 충돌합니다.');
       prior.paired=true;
       resolved.add(pair);
-    } else names.set(nameKey,{id:row.ocid,job:row.job});
+    } else names.set(nameKey,{id:row.ocid,job:row.job,level:row.level});
     seen.set(key,serialized); jobs.add(row.job); worlds.add(row.world);
     if(row.calculation?.selection_policy===SELECTION_POLICY)selectionCounts[row.calculation.selected_source]++;
     if(row.calculation?.equipped_validation_policy==='equipped-exact-v1')baselineCounts[row.calculation.baseline_status]++;
