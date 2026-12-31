@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "data_date": "2026-12-28",
+  "data_date": "2026-12-30",
   "publication_status": "interim",
   "selection_policy": "api-or-calculated-maximum-v1",
   "equipped_validation_policy": "equipped-exact-v1",
@@ -19,68 +19,68 @@
     "데몬어벤져"
   ],
   "candidate_discovery": "ranking/overall API for names only; includes level 289 as a date-boundary buffer",
-  "candidates": 435414,
+  "candidates": 490802,
   "candidate_groups": {
-    "challengers-1-3": 158070,
-    "challengers-4": 5949,
-    "eos-helios": 15111,
-    "regular": 256284
+    "challengers-1-3": 210639,
+    "challengers-4": 7702,
+    "eos-helios": 15166,
+    "regular": 257295
   },
   "per_level_candidate_cap": null,
   "challengers_level_min": 280,
   "challengers_discovery_min": 279,
   "display_level_min": 290,
   "display_level_max": 350,
-  "published_characters": 367284,
+  "published_characters": 396064,
   "api_verified_groups": {
-    "regular": 198789,
-    "eos-helios": 12679,
-    "challengers-1-3": 150110,
-    "challengers-4": 5706
+    "regular": 199135,
+    "eos-helios": 12694,
+    "challengers-1-3": 177616,
+    "challengers-4": 6619
   },
   "collection": {
     "challengers_highest": {
-      "챌린저스": 286,
-      "챌린저스2": 286,
-      "챌린저스3": 286,
+      "챌린저스": 287,
+      "챌린저스2": 287,
+      "챌린저스3": 287,
       "챌린저스4": 286
     },
     "state": "scanned",
-    "candidates": 435414,
-    "processed": 435414,
+    "candidates": 490802,
+    "processed": 490802,
     "pending": 0,
-    "failed": 763,
+    "failed": 833,
     "skipped": 0,
-    "outside": 34969,
-    "unavailable": 32398,
-    "verified": 367284,
+    "outside": 59255,
+    "unavailable": 34650,
+    "verified": 396064,
     "unverified": 0,
     "calculating": 0,
     "scope_excluded": 0,
     "confirmed_name_pairs": 3,
     "duplicate_verified_rows": 0,
-    "as_of": "2026-12-29T04:41:01.391518+00:00",
+    "as_of": "2026-12-31T05:00:18.717477+00:00",
     "selected_sources": {
-      "api": 176406,
-      "preset": 190878
+      "api": 193084,
+      "preset": 202980
     },
-    "api_only_from_partial": 3883,
+    "api_only_from_partial": 3783,
     "equipped_validation": {
-      "matched": 291249,
-      "mismatch": 13672,
-      "unavailable": 62363
+      "matched": 308212,
+      "mismatch": 21136,
+      "unavailable": 66716
     },
     "error_breakdown": {
-      "character/basic:OPENAPI00003": 13,
-      "character/basic:OPENAPI00004": 7,
-      "id:OPENAPI00004": 743
+      "character/basic:OPENAPI00003": 18,
+      "character/basic:OPENAPI00004": 10,
+      "id:OPENAPI00004": 805
     }
   },
   "discovery_coverage": [
     {
       "world_type": 0,
       "world_name": "",
-      "last_page": 1180,
+      "last_page": 1181,
       "last_level": 288,
       "max_pages": 1600,
       "initial_limit": 100,
@@ -99,9 +99,9 @@
     }
   ],
   "error_breakdown": {
-    "character/basic:OPENAPI00003": 13,
-    "character/basic:OPENAPI00004": 7,
-    "id:OPENAPI00004": 743
+    "character/basic:OPENAPI00003": 18,
+    "character/basic:OPENAPI00004": 10,
+    "id:OPENAPI00004": 805
   },
   "notes": [
     "equipped-exact-v1: only an exact independent equipped baseline with consistent sources permits a preset candidate; unobserved ammunition remains API-only.",

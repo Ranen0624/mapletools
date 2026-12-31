@@ -1,7 +1,14 @@
 {
   "schema_version": 1,
-  "latest": "2026-12-28",
+  "latest": "2026-12-30",
   "dates": [
+    {
+      "date": "2026-12-30",
+      "index": "data/mystery-history/2026-12-30/9e2b79d34b1b445111d3e1b9e1f9e49c3fb3794e7595186e4780b48da9ab7b56.json",
+      "verified": 396064,
+      "updated_at": "2026-12-31T05:01:17.192Z",
+      "api_mode": "dated"
+    },
     {
       "date": "2026-12-28",
       "index": "data/mystery-history/2026-12-28/e74fd665f8e1bb8f51e8db9e707239ed859f415b1a90647c9e568042a332bfa5.json",
@@ -36,22 +43,8 @@
       "verified": 268776,
       "updated_at": "2026-12-26T05:53:59.185Z",
       "api_mode": "dated"
-    },
-    {
-      "date": "2026-12-23",
-      "index": "data/mystery-history/2026-12-23/e98ba285ad93d8b7832d332721685fe6976e9e59d2c66526d7701556cece1dbc.json",
-      "verified": 240329,
-      "updated_at": "2026-12-24T06:35:58.988Z",
-      "api_mode": "dated"
-    },
-    {
-      "date": "2026-12-22",
-      "index": "data/mystery-history/2026-12-22/ecfd7e3d02f50faefb5c0428283dd60984652c718e990783df8b7385d51b79e8.json",
-      "verified": 234010,
-      "updated_at": "2026-12-23T06:41:32.653Z",
-      "api_mode": "dated"
     }
   ],
   "retention_days": 7,
-  "latest_dated": "2026-12-28"
+  "latest_dated": "2026-12-30"
 }
